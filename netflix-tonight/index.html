@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonight — Netflix feature prototype — Nikhil Lohia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E50914; --red-d:#B20710; --ink:#0B0B0C; --panel:#151517; --panel2:#1D1D20;
+    --cream:#F4EFE6; --cream2:#EAE3D7; --mut:#A7A198; --mut2:#6E6A64; --line:rgba(244,239,230,.14);
+    --line2:rgba(244,239,230,.24);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--cream);background:
+    radial-gradient(900px 600px at 88% -10%,rgba(229,9,20,.22),transparent 62%),
+    radial-gradient(700px 480px at -5% 40%,rgba(229,9,20,.08),transparent 60%),var(--ink);
+    -webkit-font-smoothing:antialiased;min-height:100vh}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  [hidden]{display:none !important}
+  a{color:inherit}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(11,11,12,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}
+  .topbar .left{display:flex;align-items:center;gap:11px;min-width:0}
+  .topbar .left img{height:19px;width:auto;display:block}
+  .topbar .slash{color:var(--mut2);font-weight:700}
+  .topbar .feat{font-size:12.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:var(--cream)}
+  .topbar .feat span{color:var(--red);font-weight:700}
+  .topbar .right{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}
+  .backlink{text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;background:rgba(244,239,230,.04);font-size:11.5px;font-weight:800;color:var(--cream)}
+  .backlink:hover{border-color:var(--cream)}
+  .flag{display:inline-flex;align-items:center;gap:6px}
+  .flag i{width:6px;height:6px;border-radius:50%;background:var(--red);display:block}
+  .wrap{max-width:1240px;margin:0 auto;padding:34px 28px 26px}
+  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:24px}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  h1{font-size:clamp(34px,4.5vw,54px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:10px 0 0;max-width:860px;color:var(--cream)}
+  h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--red);display:block}
+  .lede{font-size:15px;line-height:1.55;font-weight:500;color:#C9C2B7;max-width:780px;margin:14px 0 0}
+  .lede b{color:var(--cream);font-weight:800}
+  .hint{flex:none;max-width:248px;background:linear-gradient(160deg,#1B1B1E,#141416);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:12px;line-height:1.5;font-weight:600;color:var(--mut);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .hint b{display:block;color:var(--cream);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;font-weight:800}
+  .layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(270px,.78fr);gap:20px;align-items:start}
+  .tv{background:#0E0E10;border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 26px 70px rgba(0,0,0,.45)}
+  .tvtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 8px 10px}
+  .tvscreen-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2)}
+  .tvscreen-chip{font-size:10px;font-weight:800;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut)}
+  .tvframe{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(900px 480px at 82% -10%,rgba(229,9,20,.26),transparent 58%),linear-gradient(160deg,#17171A 0%,#101012 70%);border:1px solid rgba(244,239,230,.08);min-height:560px}
+  .app{padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
+  .appbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brandmini{display:flex;align-items:center;gap:9px}
+  .brandmini img{height:17px;width:auto;display:block}
+  .brandmini b{font-size:13px;font-weight:800;letter-spacing:.01em}
+  .brandmini span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);border-left:1px solid var(--line2);padding-left:9px}
+  .whos{font-size:11px;font-weight:700;color:var(--mut);text-align:right;line-height:1.35}
+  .whos b{color:var(--cream);font-weight:800}
+  .controls{display:flex;flex-direction:column;gap:10px;background:rgba(244,239,230,.035);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .ctlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ctlrow + .ctlrow{border-top:1px solid rgba(244,239,230,.08);padding-top:10px}
+  .ctl-label{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);width:92px;flex:none}
+  .seg{display:inline-flex;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .seg button{border:none;background:transparent;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+  .seg button[aria-pressed="true"]{background:var(--cream);color:#111}
+  .seg button:hover:not([aria-pressed="true"]){color:var(--cream)}
+  .profiles{display:flex;gap:6px;flex-wrap:wrap}
+  .pchip{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+  .pchip i{width:13px;height:13px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-style:normal;background:rgba(244,239,230,.12);color:transparent;line-height:1}
+  .pchip[aria-pressed="true"]{background:rgba(229,9,20,.16);border-color:rgba(229,9,20,.65);color:var(--cream)}
+  .pchip[aria-pressed="true"] i{background:var(--red);color:#fff}
+  .moods{display:flex;gap:7px;flex-wrap:wrap}
+  .moods button{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:8px;padding:7px 11px;font-size:11.5px;font-weight:800;color:var(--mut)}
+  .moods button[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:#111}
+  .picks-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 2px}
+  .picks-head h2{font-size:17px;letter-spacing:-.02em;margin:0;font-weight:800}
+  .picks-head h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red);font-size:19px;letter-spacing:0}
+  .picks-meta{font-size:10.5px;font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%;text-align:right}
+  .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+  .pick{position:relative;background:#1A1A1D;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .16s ease,transform .16s ease;animation:pop .22s ease both}
+  .pick.selected{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream),0 12px 30px rgba(0,0,0,.35)}
+  .pick:hover{transform:translateY(-1px)}
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .poster{position:relative;height:124px;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-bottom:1px solid rgba(0,0,0,.3)}
+  .poster:after{content:"";position:absolute;inset:0;background:radial-gradient(120px 90px at 85% 10%,rgba(255,255,255,.2),transparent 70%);pointer-events:none}
+  .poster .ptop{display:flex;justify-content:space-between;align-items:center;gap:6px;position:relative;z-index:2}
+  .poster .kind{font-size:8.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:3px 7px;backdrop-filter:blur(4px)}
+  .poster .num{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--cream);color:#111;border-radius:999px;padding:3px 7px}
+  .poster h3{position:relative;z-index:2;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:.95;letter-spacing:-.01em;color:#fff;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.35);text-wrap:balance}
+  .grad-g1{background:linear-gradient(135deg,#C2185B 0%,#F06292 46%,#F8BBD0 100%)}
+  .grad-g2{background:linear-gradient(135deg,#1A237E 0%,#3949AB 52%,#7986CB 100%)}
+  .grad-g3{background:linear-gradient(135deg,#00695C 0%,#00897B 55%,#4DB6AC 100%)}
+  .grad-g4{background:linear-gradient(135deg,#4A148C 0%,#7B1FA2 55%,#BA68C8 100%)}
+  .grad-g5{background:linear-gradient(135deg,#BF360C 0%,#E64A19 55%,#FF8A65 100%)}
+  .grad-g6{background:linear-gradient(135deg,#263238 0%,#455A64 55%,#90A4AE 100%)}
+  .pickmain{display:flex;flex-direction:column;gap:5px;text-align:left;flex:1;background:transparent;border:none;padding:10px 11px 8px;color:inherit}
+  .pickmain .ttl{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--cream)}
+  .pickmain .meta{font-size:10px;font-weight:700;color:var(--mut);line-height:1.35}
+  .pickmain .why{font-size:11px;font-weight:700;line-height:1.35;color:#E9E2D6;margin-top:2px;display:flex;gap:6px}
+  .pickmain .why:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);flex:none;margin-top:5px}
+  .pickfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px 9px 11px}
+  .fit{font-size:9px;font-weight:800;letter-spacing:.04em;color:var(--mut2);text-transform:uppercase}
+  .reject{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:800;color:var(--mut);white-space:nowrap}
+  .reject:hover{border-color:var(--mut);color:var(--cream)}
+  .empty{padding:26px 18px;border:1px dashed var(--line2);border-radius:14px;text-align:center;font-size:12.5px;line-height:1.5;font-weight:600;color:var(--mut);grid-column:1 / -1}
+  .empty b{display:block;color:var(--cream);font-size:14px;font-weight:800;margin-bottom:3px}
+  .actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:1px}
+  .playbtn{flex:1;min-width:190px;border:none;border-radius:12px;background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:12px 16px;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 22px rgba(229,9,20,.32);transition:background .15s ease,transform .12s ease}
+  .playbtn:hover{background:#F6121D}
+  .playbtn:active{transform:translateY(1px)}
+  .playbtn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+  .playbtn .tri{font-size:11px}
+  .shuffle{border:1px solid var(--line2);background:rgba(244,239,230,.04);border-radius:12px;padding:11px 13px;font-size:11.5px;font-weight:800;color:var(--cream);white-space:nowrap}
+  .shuffle:hover{border-color:var(--cream)}
+  .status{margin:0;padding:0 3px;min-height:16px;font-size:10.5px;line-height:1.4;font-weight:700;color:var(--mut)}
+  .status b{color:var(--cream);font-weight:800}
+  /* player */
+  .player{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .player .pback{position:relative;z-index:2;align-self:flex-start;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
+  .player .pback:hover{background:rgba(0,0,0,.6)}
+  .player .pcenter{position:relative;z-index:2;padding:0 6px}
+  .player .plabel{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+  .player h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,5vw,64px);line-height:.95;letter-spacing:-.02em;margin:8px 0 8px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+  .player p{margin:0;font-size:12px;font-weight:700;color:rgba(255,255,255,.86)}
+  .player .pnote{margin-top:8px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.65)}
+  .pbar{position:relative;z-index:2;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 13px;backdrop-filter:blur(8px)}
+  .ptrack{height:5px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-bottom:8px}
+  .ptrack i{display:block;height:100%;width:0%;background:var(--red);border-radius:99px;transition:width .2s linear}
+  .prow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10.5px;font-weight:800}
+  .prow .psource{font-size:10px;font-weight:700;color:rgba(255,255,255,.74)}
+  .ppause{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:800}
+  .ppause:hover{background:rgba(255,255,255,.12)}
+  /* side */
+  .side{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .card{background:linear-gradient(160deg,#1B1B1E 0%,#141416 100%);border:1px solid var(--line);border-radius:18px;padding:18px 18px 19px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+  .kicker{display:block;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+  h2.cardh{font-size:22px;letter-spacing:-.025em;line-height:1.1;margin:5px 0 0;font-weight:800;color:var(--cream)}
+  .sub{font-size:12px;line-height:1.5;font-weight:600;color:var(--mut);margin:8px 0 0}
+  .sub b{color:var(--cream);font-weight:800}
+  .memlist{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .mempty{font-size:11.5px;line-height:1.5;font-weight:600;color:var(--mut);background:rgba(244,239,230,.04);border:1px dashed var(--line2);border-radius:11px;padding:11px 12px}
+  .mempty b{color:var(--cream);font-weight:800}
+  .memitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(229,9,20,.08);border:1px solid rgba(229,9,20,.32);border-radius:11px;padding:9px 11px;animation:pop .2s ease both}
+  .memitem b{display:block;font-size:12px;font-weight:800;line-height:1.25;color:var(--cream)}
+  .memitem span{display:block;font-size:10px;font-weight:700;color:var(--mut);margin-top:2px}
+  .memitem .no{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FF8A92;white-space:nowrap}
+  .reset{margin-top:12px;width:100%;border:1px solid var(--line2);background:transparent;color:var(--cream);border-radius:10px;padding:9px 12px;font-size:11px;font-weight:800}
+  .reset:hover:not(:disabled){border-color:var(--cream)}
+  .reset:disabled{opacity:.38;cursor:not-allowed}
+  .memnote{font-size:10px;line-height:1.5;font-weight:600;color:var(--mut2);margin:9px 0 0}
+  .memnote b{color:var(--mut);font-weight:800}
+  .steplist{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .steplist li{display:flex;gap:10px;align-items:flex-start}
+  .steplist .n{width:22px;height:22px;border-radius:50%;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.45);color:#FF7B84;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .steplist b{display:block;font-size:12px;font-weight:800;line-height:1.3;color:var(--cream)}
+  .steplist span{display:block;font-size:11px;font-weight:600;line-height:1.45;color:var(--mut);margin-top:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .chip{font-size:10px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--mut)}
+  .keep{margin-top:12px;font-size:11px;line-height:1.5;font-weight:600;color:var(--mut);border-top:1px solid var(--line);padding-top:11px}
+  .keep b{color:var(--cream);font-weight:800}
+  footer{max-width:1240px;margin:0 auto;padding:6px 28px 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.5;font-weight:600;color:var(--mut2)}
+  footer a{color:var(--cream);font-weight:800;text-decoration-color:var(--mut2);text-underline-offset:2px}
+  @media (max-width:1040px){
+    .layout{grid-template-columns:1fr}
+    .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+    .intro{flex-direction:column;align-items:flex-start}
+    .hint{max-width:none}
+  }
+  @media (max-width:760px){
+    .picks{grid-template-columns:1fr}
+    .poster{height:108px}
+    .side{grid-template-columns:1fr}
+    .topbar{padding:12px 16px;flex-wrap:wrap}
+    .topbar .right{order:3;width:100%;justify-content:space-between;white-space:normal}
+    .wrap{padding:22px 16px 20px}
+    .app{padding:15px 13px 14px}
+    .ctl-label{width:100%}
+    .picks-meta{max-width:100%;text-align:left}
+    .picks-head{flex-direction:column;align-items:flex-start}
+    .whos{display:none}
+    footer{padding:6px 16px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="left">
+    <img src="../assets/netflix.svg" alt="Netflix">
+    <span class="slash">/</span>
+    <span class="feat">Tonight <span>· live prototype</span></span>
+  </div>
+  <div class="right">
+    <a class="backlink" href="../">← All four demos</a>
+    <span class="flag"><i></i> Independent concept · not affiliated with Netflix</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <div class="eyebrow">Netflix · Tonight · Feature prototype</div>
+      <h1>Netflix knows what you like. <em>It still doesn’t know what tonight is.</em></h1>
+      <p class="lede">One screen, three picks with a reason, one press to play — and a “not for us” that is remembered. <b>Try it:</b> set the time window and who’s watching, pick a mood, reject a title, or press play.</p>
+    </div>
+    <div class="hint"><b>What is clickable</b>Time, company and mood rebuild the three picks live. “Not for us” swaps the card and stores the rejection. Press play to start in one press.</div>
+  </div>
+
+  <div class="layout">
+    <section class="tv" aria-label="Tonight TV interface prototype">
+      <div class="tvtop">
+        <span class="tvscreen-label">Tonight · sample TV session · 9:20 PM</span>
+        <span class="tvscreen-chip">≤ 2 taps to play</span>
+      </div>
+      <div class="tvframe">
+        <div class="app" id="app">
+          <div class="appbar">
+            <div class="brandmini">
+              <img src="../assets/netflix.svg" alt="Netflix">
+              <b>Tonight</b>
+              <span>Sample screen</span>
+            </div>
+            <div class="whos" id="whosLine"></div>
+          </div>
+
+          <div class="controls" aria-label="Tonight filters">
+            <div class="ctlrow">
+              <span class="ctl-label" id="winLabel">How long?</span>
+              <div class="seg" role="group" aria-labelledby="winLabel" id="winSeg">
+                <button type="button" data-win="30" aria-pressed="false">30 min</button>
+                <button type="button" data-win="60" aria-pressed="true">About 1 hour</button>
+                <button type="button" data-win="any" aria-pressed="false">Anytime</button>
+              </div>
+            </div>
+            <div class="ctlrow">
+              <span class="ctl-label" id="whoLabel">Who’s watching?</span>
+              <div class="profiles" role="group" aria-labelledby="whoLabel" id="peopleChips">
+                <button type="button" class="pchip" data-person="maya" aria-pressed="true"><i>✓</i>Maya</button>
+                <button type="button" class="pchip" data-person="sam" aria-pressed="true"><i>✓</i>Sam</button>
+                <button type="button" class="pchip" data-person="noor" aria-pressed="false"><i>✓</i>Noor</button>
+              </div>
+            </div>
+            <div class="ctlrow">
+              <span class="ctl-label" id="moodLabel">Mood</span>
+              <div class="moods" role="group" aria-labelledby="moodLabel" id="moodTabs">
+                <button type="button" data-mood="light" aria-pressed="true">Something light</button>
+                <button type="button" data-mood="scare" aria-pressed="false">Scare me</button>
+                <button type="button" data-mood="family" aria-pressed="false">Family movie night</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="picks-head">
+            <h2 id="picksTitle">Tonight’s three. <em>Each with a why.</em></h2>
+            <span class="picks-meta" id="picksMeta" aria-live="polite"></span>
+          </div>
+          <div class="picks" id="picks"></div>
+
+          <div class="actions">
+            <button class="playbtn" id="playBtn" type="button"><span class="tri">▶</span> <span id="playLabel">Play pick 1</span></button>
+            <button class="shuffle" id="shuffleBtn" type="button">Shuffle the 3</button>
+          </div>
+          <p class="status" id="tvStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="player" id="player" hidden aria-label="Simulated playback">
+          <button class="pback" id="backBtn" type="button">← Back to Tonight</button>
+          <div class="pcenter">
+            <div class="plabel">Now playing · started from Tonight</div>
+            <h3 id="plTitle">—</h3>
+            <p id="plMeta">—</p>
+            <p class="pnote">1 press from the three picks. Simulated playback — no video stream in this prototype.</p>
+          </div>
+          <div class="pbar">
+            <div class="ptrack"><i id="pFill"></i></div>
+            <div class="prow">
+              <span><span id="pElapsed">0:00</span> / <span id="pTotal">0:00</span></span>
+              <span class="psource" id="pSource">Started in 1 press</span>
+              <button class="ppause" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-label="Rejection memory">
+        <span class="kicker">Rejection memory</span>
+        <h2 class="cardh">It remembers <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red)">the no.</em></h2>
+        <p class="sub">Reject → swap → remember. <b>Tonight starts from the same list AI Discover already keeps</b> in the tab, not a new one.</p>
+        <ul class="memlist" id="memList"></ul>
+        <button class="reset" id="resetMem" type="button">Reset tonight’s memory</button>
+        <p class="memnote"><b>Prototype memory:</b> saved in this browser only. In the proposal it lives on the member’s profile across sessions.</p>
+      </section>
+
+      <section class="card" aria-label="How Tonight works">
+        <span class="kicker">How it works</span>
+        <h2 class="cardh">Three questions. <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red)">One press.</em></h2>
+        <ol class="steplist">
+          <li><span class="n">1</span><div><b>Window and company</b><span>How long have you got, and who’s on the sofa? Two taps, at most.</span></div></li>
+          <li><span class="n">2</span><div><b>Three picks, each with a why</b><span>“Because you finished The Diplomat.” No rows, no sea of titles.</span></div></li>
+          <li><span class="n">3</span><div><b>Play one. Or tell us no.</b><span>One press starts. “Not for us” swaps it and teaches the next pick.</span></div></li>
+        </ol>
+        <div class="chips"><span class="chip">3 picks only</span><span class="chip">1 press to play</span><span class="chip">Reject → swap</span><span class="chip">≤ 2 min target</span></div>
+        <p class="keep"><b>The home screen stays.</b> Tonight is an extra door, not a replacement — browsing rows remain for the days you want to wander.</p>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Independent portfolio prototype by Nikhil Lohia · not affiliated with or endorsed by Netflix.</span>
+    <span>Single-feature demo, not a full streaming site. Titles, reasons and session data are illustrative. <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const MOODS = {
+    light:  {label:'Something light', short:'Light'},
+    scare:  {label:'Scare me', short:'Scare'},
+    family: {label:'Family movie night', short:'Family'}
+  };
+  const WINDOWS = {
+    '30':  {label:'30 min',       max:30,       phrase:'Fits a 30-minute window'},
+    '60':  {label:'About 1 hour', max:65,       phrase:'Fits about an hour'},
+    'any': {label:'Anytime',      max:Infinity, phrase:'No time limit'}
+  };
+  const PEOPLE = {maya:'Maya', sam:'Sam', noor:'Noor'};
+
+  // Illustrative sample catalogue: real show names, invented affinity + reasons.
+  const TITLES = [
+    {id:'emily',     title:'Emily in Paris',                mood:'light',  mins:34,  type:'Series', grad:'g1', ep:'S1 E1',  seed:1,  prof:{maya:1,    sam:.95, noor:.4},  why:'Because Maya finished The Diplomat'},
+    {id:'brooklyn',  title:'Brooklyn Nine-Nine',           mood:'light',  mins:22,  type:'Series', grad:'g2', ep:'S1 E1',  seed:2,  prof:{maya:.8,   sam:1,   noor:.8},  why:'Sam’s comfort rewatch'},
+    {id:'goodplace', title:'The Good Place',                mood:'light',  mins:24,  type:'Series', grad:'g3', ep:'S1 E1',  seed:3,  prof:{maya:.9,   sam:.9,  noor:.7},  why:'Smart, short, and nobody’s seen it yet'},
+    {id:'diplomat',  title:'The Diplomat',                  mood:'light',  mins:50,  type:'Series', grad:'g6', ep:'S3 E1',  seed:4,  prof:{maya:.95,  sam:.8,  noor:.3},  why:'New season · Maya watched S2'},
+    {id:'loveblind', title:'Love Is Blind',                 mood:'light',  mins:48,  type:'Series', grad:'g4', ep:'S8 E1',  seed:5,  prof:{maya:1,    sam:.4,  noor:.8},  why:'Maya’s guilty pleasure'},
+    {id:'modern',    title:'Modern Family',                 mood:'light',  mins:22,  type:'Series', grad:'g5', ep:'S1 E1',  seed:6,  prof:{maya:.8,   sam:.8,  noor:.7},  why:'Dinner-time comfort'},
+    {id:'kims',      title:'Kim’s Convenience',             mood:'light',  mins:22,  type:'Series', grad:'g3', ep:'S1 E1',  seed:7,  prof:{maya:.7,   sam:.8,  noor:.8},  why:'Easy laugh, 22 minutes'},
+    {id:'blackmirror',title:'Black Mirror',                 mood:'scare',  mins:52,  type:'Series', grad:'g6', ep:'S7 E1',  seed:11, prof:{maya:.9,   sam:1,   noor:.5},  why:'New season · Sam watched S6'},
+    {id:'stranger',  title:'Stranger Things',               mood:'scare',  mins:51,  type:'Series', grad:'g4', ep:'S5 E1',  seed:12, prof:{maya:.8,   sam:1,   noor:1},   why:'Everyone’s in for this one'},
+    {id:'hillhouse', title:'The Haunting of Hill House',    mood:'scare',  mins:58,  type:'Series', grad:'g6', ep:'S1 E1',  seed:13, prof:{maya:1,    sam:.6,  noor:.5},  why:'Maya’s slow-burn pick'},
+    {id:'twilight',  title:'The Twilight Zone',             mood:'scare',  mins:25,  type:'Series', grad:'g2', ep:'S1 E1',  seed:14, prof:{maya:.6,   sam:.8,  noor:.6},  why:'A 25-minute classic'},
+    {id:'goosebumps',title:'Goosebumps',                    mood:'scare',  mins:26,  type:'Series', grad:'g5', ep:'S1 E1',  seed:15, prof:{maya:.5,   sam:.8,  noor:.9},  why:'Noor’s pick'},
+    {id:'creeped',   title:'Creeped Out',                   mood:'scare',  mins:24,  type:'Series', grad:'g4', ep:'S1 E1',  seed:16, prof:{maya:.5,   sam:.7,  noor:.8},  why:'Short scare, no commitment'},
+    {id:'afraid',    title:'Are You Afraid of the Dark?',   mood:'scare',  mins:24,  type:'Series', grad:'g1', ep:'S1 E1',  seed:17, prof:{maya:.5,   sam:.7,  noor:.8},  why:'Campfire stories, one sitting'},
+    {id:'bluey',     title:'Bluey',                         mood:'family', mins:8,   type:'Series', grad:'g2', ep:'S1 E1',  seed:21, prof:{maya:.9,   sam:.9,  noor:.9},  why:'Eight minutes, everyone smiles'},
+    {id:'shaun',     title:'Shaun the Sheep',               mood:'family', mins:7,   type:'Series', grad:'g3', ep:'S1 E1',  seed:22, prof:{maya:.9,   sam:.9,  noor:.9},  why:'A seven-minute win'},
+    {id:'puffin',    title:'Puffin Rock',                   mood:'family', mins:24,  type:'Series', grad:'g1', ep:'S1 E1',  seed:23, prof:{maya:.8,   sam:.8,  noor:.9},  why:'Calm, gentle, winding down'},
+    {id:'gruffalo',  title:'The Gruffalo',                  mood:'family', mins:27,  type:'Film',   grad:'g5', ep:'Short film', seed:24, prof:{maya:.8, sam:.9, noor:.9}, why:'A bedtime classic in 27 minutes'},
+    {id:'stickman',  title:'Stick Man',                     mood:'family', mins:27,  type:'Film',   grad:'g6', ep:'Short film', seed:25, prof:{maya:.8, sam:.8, noor:.9}, why:'One more story before bed'},
+    {id:'broom',     title:'Room on the Broom',             mood:'family', mins:27,  type:'Film',   grad:'g4', ep:'Short film', seed:26, prof:{maya:.8, sam:.8, noor:.9}, why:'The whole sofa will like it'},
+    {id:'seabeast',  title:'The Sea Beast',                 mood:'family', mins:115, type:'Film',   grad:'g2', ep:'Feature film', seed:27, prof:{maya:.8, sam:.8, noor:.9}, why:'Everyone’s home tonight'},
+    {id:'paddington',title:'Paddington',                    mood:'family', mins:95,  type:'Film',   grad:'g5', ep:'Feature film', seed:28, prof:{maya:.8, sam:.8, noor:.9}, why:'A family-night sure thing'},
+    {id:'klaus',     title:'Klaus',                         mood:'family', mins:97,  type:'Film',   grad:'g1', ep:'Feature film', seed:29, prof:{maya:.8, sam:.9, noor:.8}, why:'Warm, funny, everyone stays awake'},
+    {id:'toystory',  title:'Toy Story 2',                   mood:'family', mins:92,  type:'Film',   grad:'g3', ep:'Feature film', seed:30, prof:{maya:.8, sam:.8, noor:.8}, why:'The safe family rewatch'}
+  ];
+
+  const byId = Object.fromEntries(TITLES.map(t => [t.id, t]));
+  const MEM_KEY = 'tonight-memory-v1';
+
+  const state = {
+    mood: 'light',
+    win: '60',
+    people: new Set(['maya','sam']),
+    selected: 0,
+    rejected: new Set()
+  };
+  try {
+    const stored = JSON.parse(localStorage.getItem(MEM_KEY) || '[]');
+    if (Array.isArray(stored)) stored.forEach(id => { if (byId[id]) state.rejected.add(id); });
+  } catch(e) { /* memory is best-effort in prototype */ }
+
+  const $ = id => document.getElementById(id);
+  const picksEl = $('picks'), playBtn = $('playBtn'), playLabel = $('playLabel');
+  const tvStatus = $('tvStatus'), memList = $('memList'), resetMem = $('resetMem');
+  const player = $('player');
+
+  const fmt = m => m >= 60 ? `${Math.floor(m/60)}h ${m % 60 ? (m%60)+'m' : ''}`.trim() : `${m} min`;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const peopleLabel = () => [...state.people].map(p => PEOPLE[p]);
+  const joinNames = arr => arr.length <= 1 ? (arr[0] || '') : arr.slice(0,-1).join(', ') + ' & ' + arr[arr.length-1];
+
+  function saveMemory(){
+    try { localStorage.setItem(MEM_KEY, JSON.stringify([...state.rejected])); } catch(e) {}
+  }
+
+  function computePicks(){
+    const max = WINDOWS[state.win].max;
+    const people = [...state.people];
+    return TITLES
+      .filter(t => t.mood === state.mood && t.mins <= max && !state.rejected.has(t.id))
+      .filter(t => people.length > 0 && people.every(p => (t.prof[p] ?? 0) >= 0.5))
+      .map(t => {
+        const score = people.length ? people.reduce((a,p) => a + (t.prof[p] ?? 0), 0) / people.length : 0;
+        return {t, score};
+      })
+      .sort((a,b) => (b.score - a.score) || (a.t.seed - b.t.seed))
+      .slice(0, 3)
+      .map(x => x.t);
+  }
+
+  let currentPicks = [];
+  let shuffleShift = 0;
+
+  function renderPicks(){
+    currentPicks = computePicks();
+    if(currentPicks.length > 1 && shuffleShift) shuffleShift %= currentPicks.length;
+    if(currentPicks.length > 1 && shuffleShift) currentPicks = [...currentPicks.slice(shuffleShift), ...currentPicks.slice(0, shuffleShift)];
+    state.selected = Math.min(state.selected, Math.max(currentPicks.length - 1, 0));
+    const max = WINDOWS[state.win].max;
+    const longest = currentPicks.reduce((m,t) => Math.max(m, t.mins), 0);
+    const names = peopleLabel();
+
+    $('whosLine').innerHTML = names.length
+      ? `Good evening, <b>${esc(joinNames(names))}</b><br>${esc(MOODS[state.mood].label)} · ${esc(WINDOWS[state.win].label)}`
+      : `Pick at least one viewer`;
+
+    const metaBits = currentPicks.length
+      ? [`${currentPicks.length} pick${currentPicks.length === 1 ? '' : 's'}`, longest ? `longest ${fmt(longest)}` : '', WINDOWS[state.win].label]
+      : ['No picks fit — widen the window or reset memory'];
+    $('picksMeta').textContent = metaBits.filter(Boolean).join(' · ');
+
+    if(!currentPicks.length){
+      picksEl.innerHTML = `<div class="empty"><b>Nothing left that fits.</b>${state.rejected.size ? 'You’ve said no to everything in this window or mood. Try another window, mood or reset tonight’s memory.' : 'Try a wider window, another mood, or add a viewer.'}</div>`;
+    } else {
+      picksEl.innerHTML = currentPicks.map((t,i) => {
+        const sel = i === state.selected;
+        const allIn = ['maya','sam','noor'].every(p => state.people.has(p) && (t.prof[p] ?? 0) >= 0.6);
+        const fit = t.mins <= max ? WINDOWS[state.win].phrase : '';
+        return `
+          <article class="pick ${sel ? 'selected' : ''}" style="animation-delay:${i*35}ms">
+            <div class="poster grad-${t.grad}">
+              <div class="ptop"><span class="kind">${esc(t.type)}</span><span class="num">${i === 0 ? 'Pick 1' : 'Pick ' + (i+1)}</span></div>
+              <h3>${esc(t.title)}</h3>
+            </div>
+            <button type="button" class="pickmain" data-pick="${i}" aria-pressed="${sel}" aria-label="Select ${esc(t.title)} as tonight’s pick">
+              <span class="ttl">${esc(t.title)}</span>
+              <span class="meta">${esc(MOODS[t.mood].label)} · ${esc(fmt(t.mins))} · ${esc(t.type)}</span>
+              <span class="why">${esc(t.why)}${allIn ? ' · everyone’s in' : ''}</span>
+            </button>
+            <div class="pickfoot">
+              <span class="fit">${esc(fit || 'Over the window')}</span>
+              <button type="button" class="reject" data-reject="${esc(t.id)}" aria-label="Not for us: swap ${esc(t.title)} and remember the no">Not for us</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    const selT = currentPicks[state.selected];
+    playBtn.disabled = !selT;
+    playLabel.textContent = selT ? `Play ${selT.title}` : 'Play pick 1';
+    $('shuffleBtn').disabled = currentPicks.length < 2;
+
+    document.querySelectorAll('#winSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.win === state.win)));
+    document.querySelectorAll('#peopleChips button').forEach(b => b.setAttribute('aria-pressed', String(state.people.has(b.dataset.person))));
+    document.querySelectorAll('#moodTabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mood === state.mood)));
+    renderMemory();
+  }
+
+  function renderMemory(){
+    const ids = [...state.rejected].filter(id => byId[id]);
+    resetMem.disabled = ids.length === 0;
+    if(!ids.length){
+      memList.innerHTML = `<li class="mempty"><b>No rejections yet.</b> Hit “Not for us” on any pick — it swaps instantly and the no is remembered here.</li>`;
+      return;
+    }
+    memList.innerHTML = ids.map(id => {
+      const t = byId[id];
+      return `<li class="memitem"><div><b>${esc(t.title)}</b><span>${esc(MOODS[t.mood].label)} · ${esc(fmt(t.mins))}</span></div><span class="no">Not tonight</span></li>`;
+    }).join('');
+  }
+
+  // Filters
+  $('winSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-win]'); if(!b) return;
+    state.win = b.dataset.win; state.selected = 0; shuffleShift = 0;
+    tvStatus.textContent = `Window set to ${WINDOWS[state.win].label}. Rebuilt the three picks.`;
+    renderPicks();
+  });
+  $('peopleChips').addEventListener('click', e => {
+    const b = e.target.closest('button[data-person]'); if(!b) return;
+    const p = b.dataset.person;
+    if(state.people.has(p)){
+      if(state.people.size === 1){
+        tvStatus.textContent = 'At least one viewer has to be watching.';
+        return;
+      }
+      state.people.delete(p);
+    } else {
+      state.people.add(p);
+    }
+    state.selected = 0; shuffleShift = 0;
+    tvStatus.textContent = `Watching: ${joinNames(peopleLabel())}. Rebuilt the three picks.`;
+    renderPicks();
+  });
+  $('moodTabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-mood]'); if(!b) return;
+    state.mood = b.dataset.mood; state.selected = 0; shuffleShift = 0;
+    tvStatus.textContent = `Tonight theme: ${MOODS[state.mood].label}. Three new picks.`;
+    renderPicks();
+  });
+
+  // Pick select + reject
+  picksEl.addEventListener('click', e => {
+    const rej = e.target.closest('[data-reject]');
+    if(rej){
+      const id = rej.dataset.reject;
+      const t = byId[id];
+      state.rejected.add(id);
+      saveMemory();
+      state.selected = 0; shuffleShift = 0;
+      renderPicks();
+      const next = currentPicks[0];
+      tvStatus.textContent = next
+        ? `Not for us: ${t.title}. Swapped for ${next.title} — and remembered.`
+        : `Not for us: ${t.title}. Nothing else fits this window right now.`;
+      return;
+    }
+    const main = e.target.closest('[data-pick]');
+    if(main){
+      state.selected = Number(main.dataset.pick);
+      renderPicks();
+      const t = currentPicks[state.selected];
+      if(t) tvStatus.textContent = `Selected ${t.title}. One press to play.`;
+    }
+  });
+
+  $('shuffleBtn').addEventListener('click', () => {
+    // Deterministic re-order of the current three; simulates a fresh set without inventing new titles.
+    if(currentPicks.length < 2) return;
+    shuffleShift = (shuffleShift + 1) % currentPicks.length;
+    state.selected = 0;
+    renderPicks();
+    tvStatus.textContent = 'Shuffled the three. Still three picks — no rows to browse.';
+  });
+
+  resetMem.addEventListener('click', () => {
+    state.rejected.clear(); saveMemory(); state.selected = 0; shuffleShift = 0;
+    tvStatus.textContent = 'Rejection memory cleared for this prototype.';
+    renderPicks();
+  });
+
+  // Player
+  let timer = null, elapsed = 0, paused = false;
+  function fmtClock(s){ const m = Math.floor(s/60); const r = Math.floor(s%60); return `${m}:${String(r).padStart(2,'0')}`; }
+  function stopTimer(){ if(timer){ clearInterval(timer); timer = null; } }
+  function startPlayer(t){
+    stopTimer();
+    elapsed = 0; paused = false;
+    $('plTitle').textContent = t.title;
+    $('plMeta').textContent = `${MOODS[t.mood].label} · ${fmt(t.mins)} · ${t.type} · ${t.ep}`;
+    $('pTotal').textContent = fmtClock(t.mins * 60);
+    $('pElapsed').textContent = '0:00';
+    $('pFill').style.width = '0%';
+    $('pSource').textContent = `Picked from 3 · 1 press`;
+    $('pauseBtn').textContent = 'Pause';
+    $('pauseBtn').setAttribute('aria-pressed','false');
+    $('app').hidden = true;
+    player.hidden = false;
+    // Simulated playback runs at ~60x so the demo finishes without waiting 34 real minutes.
+    const total = t.mins * 60;
+    timer = setInterval(() => {
+      if(paused) return;
+      elapsed = Math.min(total, elapsed + 60);
+      $('pElapsed').textContent = fmtClock(elapsed);
+      $('pFill').style.width = `${Math.min(100, (elapsed / total) * 100)}%`;
+      if(elapsed >= total){
+        stopTimer();
+        $('pSource').textContent = 'Simulated playthrough complete';
+      }
+    }, 250);
+    $('backBtn').focus();
+  }
+  function closePlayer(){
+    stopTimer();
+    player.hidden = true;
+    $('app').hidden = false;
+    playBtn.focus();
+  }
+  playBtn.addEventListener('click', () => {
+    const t = currentPicks[state.selected];
+    if(!t) return;
+    tvStatus.textContent = `Playing ${t.title}.`;
+    startPlayer(t);
+  });
+  $('backBtn').addEventListener('click', () => { closePlayer(); tvStatus.textContent = 'Back to Tonight. Still three picks.'; });
+  $('pauseBtn').addEventListener('click', () => {
+    paused = !paused;
+    $('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
+    $('pauseBtn').setAttribute('aria-pressed', String(paused));
+    $('pSource').textContent = paused ? 'Paused by viewer' : 'Picked from 3 · 1 press';
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && !player.hidden) { closePlayer(); return; }
+    if(player.hidden && (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.pick') && e.target === e.target.closest('.pick')) {
+      e.preventDefault();
+      e.target.querySelector('.pickmain')?.click();
+    }
+  });
+
+  renderPicks();
+})();
+</script>
+</body>
+</html>

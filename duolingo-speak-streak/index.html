@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speak Streak — Duolingo feature prototype — Nikhil Lohia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --g:#58CC02; --gd:#2E8B00; --gl:#89E219; --gs:#EAF9D9; --ink:#2B2B2B; --mut:#6C6C6C;
+    --line:#E4ECDD; --sky:#1CB0F6; --gold:#FFC800; --red:#FF4B4B; --bg:#F7FBF3; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--ink);background:
+    radial-gradient(720px 420px at 100% 0%,rgba(88,204,2,.13),transparent 65%),
+    radial-gradient(560px 400px at 0% 60%,rgba(28,176,246,.07),transparent 60%),var(--bg);
+    -webkit-font-smoothing:antialiased;min-height:100vh}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  [hidden]{display:none !important}
+  a{color:inherit}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 28px;background:rgba(247,251,243,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(10px)}
+  .topbar .left{display:flex;align-items:center;gap:11px;min-width:0}
+  .topbar .left img{width:27px;height:27px;display:block}
+  .topbar .slash{color:#B9C4B0;font-weight:900}
+  .topbar .feat{font-size:12.5px;font-weight:900;letter-spacing:.01em;white-space:nowrap;color:var(--ink)}
+  .topbar .feat span{color:var(--gd);font-weight:800}
+  .topbar .right{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;color:var(--mut);white-space:nowrap}
+  .backlink{text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;font-size:11.5px;font-weight:900;color:var(--ink)}
+  .backlink:hover{border-color:var(--ink)}
+  .flag{display:inline-flex;align-items:center;gap:6px}
+  .flag i{width:6px;height:6px;border-radius:50%;background:var(--g);display:block}
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 28px 24px}
+  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:22px}
+  .eyebrow{font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--gd)}
+  h1{font-size:clamp(34px,4.5vw,54px);line-height:1.01;letter-spacing:-.03em;font-weight:900;margin:9px 0 0;max-width:850px;color:var(--ink)}
+  .mark{background:linear-gradient(180deg,transparent 55%,#FFE45C 55%);padding:0 5px;border-radius:4px}
+  .lede{font-size:15px;line-height:1.55;font-weight:700;color:#545454;max-width:790px;margin:13px 0 0}
+  .lede b{color:var(--ink);font-weight:900}
+  .hint{flex:none;max-width:252px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px 15px;font-size:12px;line-height:1.5;font-weight:700;color:var(--mut);box-shadow:0 10px 26px rgba(64,96,40,.07)}
+  .hint b{display:block;color:var(--ink);font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px;font-weight:900}
+  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+  /* stage + phone */
+  .stage{position:relative;border-radius:28px;padding:24px 18px 16px;background:linear-gradient(158deg,#65D80B 0%,#4FC400 55%,#3DAE00 100%);box-shadow:0 22px 48px rgba(60,130,0,.24);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 1.6px);background-size:20px 20px;opacity:.7;pointer-events:none}
+  .stage:after{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;border:30px solid rgba(255,255,255,.1);pointer-events:none}
+  .phone{position:relative;z-index:2;width:360px;max-width:100%;border-radius:46px;padding:9px;background:#1F2A16;box-shadow:0 26px 50px rgba(20,60,0,.36),inset 0 0 0 1.5px rgba(255,255,255,.14)}
+  .screen{border-radius:38px;background:#fff;overflow:hidden;min-height:702px;display:flex;flex-direction:column;position:relative}
+  .pstatus{display:flex;justify-content:space-between;align-items:center;padding:13px 22px 2px;font-size:11.5px;font-weight:900;color:#3C3C3C;letter-spacing:.01em}
+  .pstatus .sig{display:flex;align-items:center;gap:5px;font-size:10px;color:#707070}
+  .pstatus .sig i{display:inline-block;width:14px;height:8px;border:1.5px solid #707070;border-radius:2px;position:relative}
+  .pstatus .sig i:after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:8px;background:#707070;border-radius:1px}
+  .appbar{display:flex;justify-content:space-between;align-items:center;padding:7px 18px 5px;gap:8px}
+  .coursepill{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:900;color:#4A4A4A;border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;background:#FBFDF9}
+  .coursepill img{width:17px;height:17px}
+  .streak{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;color:#FF8000;background:#FFF4DC;border:1.5px solid #FFE0A3;border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .pscroll{padding:8px 17px 17px;display:flex;flex-direction:column;gap:11px;flex:1}
+  .energy{background:#F8FCF4;border:2px solid var(--line);border-radius:18px;padding:10px 12px 11px}
+  .erow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#3D3D3D}
+  .erow .epill{font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:#F0F0F0;color:#777}
+  .erow .epill.ok{background:var(--gs);color:var(--gd)}
+  .erow .epill.ready{background:#FFF3CC;color:#8A6000}
+  .ebar{position:relative;height:13px;border-radius:99px;background:#E7EFE1;margin-top:8px;overflow:hidden}
+  .ebar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#58CC02,#89E219);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .ebar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 2px),rgba(255,255,255,.75) calc(20% - 2px),rgba(255,255,255,.75) 20%);pointer-events:none}
+  .esub{font-size:10.5px;font-weight:800;color:#7B8574;margin-top:6px;line-height:1.35}
+  .ph1{font-size:25px;line-height:1.06;font-weight:900;letter-spacing:-.02em;margin:3px 0 0;color:#2B2B2B}
+  .ph1 .hl{color:var(--gd)}
+  .lilybox{background:#F8FCF4;border:2px solid var(--line);border-radius:20px;padding:11px 11px 12px}
+  .lilyhead{display:flex;align-items:center;gap:9px}
+  .lav{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#58CC02,#2E8B00);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex:none;box-shadow:0 3px 0 #2A7B00}
+  .lav.sky{background:linear-gradient(145deg,#45C7FF,#1C8FD6);box-shadow:0 3px 0 #1377B4}
+  .lilyhead b{display:block;font-size:13.5px;font-weight:900;line-height:1.1}
+  .lilyhead span{display:block;font-size:10px;font-weight:800;color:#7B8574;margin-top:2px}
+  .bubble{background:#fff;border:2px solid var(--line);border-radius:4px 16px 16px 16px;padding:9px 11px;margin-top:9px;font-size:15px;font-weight:900;line-height:1.25;color:#2B2B2B}
+  .bubble small{display:block;font-size:10.5px;font-weight:800;color:#737D6C;margin-top:5px;line-height:1.45}
+  .micwrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 1px}
+  .mic{width:112px;height:112px;border-radius:50%;border:none;background:var(--g);border-bottom:6px solid #46A302;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 10px 22px rgba(88,204,2,.28);transition:transform .12s ease,filter .15s ease;position:relative}
+  .mic:hover{filter:brightness(1.04)}
+  .mic:active{transform:translateY(2px);border-bottom-width:4px}
+  .mic .mt{font-size:24px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .mic .ml{font-size:9.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+  .mic:disabled{background:#E3E9DE;border-bottom-color:#C9D2C2;color:#98A28F;box-shadow:none;cursor:not-allowed;filter:none}
+  .micsub{font-size:10px;font-weight:800;color:#7B8574;text-align:center;line-height:1.4}
+  .pbtn{width:100%;border:none;border-radius:14px;background:var(--g);border-bottom:4px solid #46A302;color:#fff;font-size:13px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;padding:11px 12px 9px;line-height:1.2;transition:filter .15s ease,transform .1s ease}
+  .pbtn:hover{filter:brightness(1.04)}
+  .pbtn:active{transform:translateY(2px);border-bottom-width:2px}
+  .pbtn small{display:block;font-size:8.5px;font-weight:900;letter-spacing:.08em;opacity:.9;margin-top:2px}
+  .pbtn.sky{background:var(--sky);border-bottom-color:#1387C4}
+  .pbtn.gold{background:var(--gold);border-bottom-color:#D9A400;color:#4A3700}
+  .pbtn:disabled{background:#E3E9DE;border-bottom-color:#C9D2C2;color:#8E9885;cursor:not-allowed;filter:none}
+  .plink{background:none;border:none;padding:6px 4px;font-size:11.5px;font-weight:900;color:#5E6B56;text-decoration:underline;text-underline-offset:2px;text-align:center}
+  .plink:hover{color:var(--gd)}
+  .pexits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;font-size:9.5px;font-weight:800;color:#8A9482;margin-top:1px}
+  .pexits button{border:1.5px solid var(--line);background:#FBFDF9;border-radius:999px;padding:4px 8px;font-size:9.5px;font-weight:900;color:#5B6654}
+  .pexits button:hover{border-color:#B5C2AB;color:var(--ink)}
+  .pexits b{color:#5B6654;font-weight:900;margin-left:2px}
+  .exittoast{font-size:10px;line-height:1.4;font-weight:800;color:#0D6B8F;background:#EAF7FE;border:1.5px solid #C6E8F9;border-radius:10px;padding:7px 9px;margin-top:2px}
+  .pnote{font-size:10px;line-height:1.45;font-weight:700;color:#8A9482;text-align:center;margin:0}
+  /* call phase */
+  .calltop{background:#F3FBEC;border:2px solid #D8ECC8;border-radius:20px;padding:12px 12px 13px;display:flex;align-items:center;gap:10px}
+  .calltop .ring{position:relative;flex:none}
+  .calltop .ring:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(88,204,2,.4);animation:pulse 1.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+  .calltop .ctxt{flex:1;min-width:0}
+  .calltop b{display:block;font-size:13px;font-weight:900;line-height:1.15}
+  .calltop span{display:block;font-size:10px;font-weight:800;color:#6F7C67;margin-top:2px}
+  .calltimer{text-align:right;flex:none}
+  .calltimer b{font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--gd);font-variant-numeric:tabular-nums}
+  .calltimer span{font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#88937F;margin-top:3px}
+  .taskbox{background:#FFF8E0;border:2px solid #F4E1A6;border-radius:14px;padding:8px 10px;font-size:11px;line-height:1.45;font-weight:800;color:#6E5400}
+  .taskbox b{font-weight:900;color:#4D3B00}
+  .transcript{display:flex;flex-direction:column;gap:8px;min-height:130px;flex:1}
+  .tline{max-width:88%;border-radius:16px;padding:8px 11px;font-size:12.5px;font-weight:800;line-height:1.35;animation:pop .2s ease both}
+  .tline.lily{background:#F1F8FF;border:2px solid #D6EBFA;border-radius:4px 16px 16px 16px;color:#28404F;align-self:flex-start}
+  .tline.you{background:var(--gs);border:2px solid #CFEAB6;border-radius:16px 4px 16px 16px;color:#2C4A15;align-self:flex-end}
+  .tline small{display:block;font-size:8.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.62;margin-bottom:2px}
+  @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .speaking{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#6C7B62;min-height:18px}
+  .speaking i{width:3px;border-radius:99px;background:var(--g);display:block;animation:eq .9s ease-in-out infinite}
+  .speaking i:nth-child(1){height:7px;animation-delay:0s}.speaking i:nth-child(2){height:13px;animation-delay:.15s}.speaking i:nth-child(3){height:9px;animation-delay:.3s}.speaking i:nth-child(4){height:14px;animation-delay:.45s}.speaking i:nth-child(5){height:6px;animation-delay:.6s}
+  @keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.15)}}
+  /* type phase */
+  .typefield{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 12px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);background:#FBFDF9;resize:none;min-height:82px;line-height:1.45}
+  .typefield::placeholder{color:#9AA792;font-weight:700}
+  .typefield:focus{border-color:var(--sky);background:#fff;outline:none}
+  /* feedback */
+  .rewardbox{display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,#F0FFDF,#E4F8CC);border:2px solid #C5E9A4;border-radius:18px;padding:11px 12px}
+  .rewardbox .rnum{width:46px;height:46px;border-radius:14px;background:var(--g);border-bottom:4px solid #46A302;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex:none}
+  .rewardbox b{display:block;font-size:14.5px;font-weight:900;line-height:1.15;color:#26410F}
+  .rewardbox span{display:block;font-size:10.5px;font-weight:800;color:#5C7449;margin-top:2px;line-height:1.4}
+  .saidbox{background:#F8FCF4;border:2px solid var(--line);border-radius:16px;padding:10px 11px}
+  .saidbox .stag{display:block;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7E8C73;margin-bottom:4px}
+  .saidbox p{margin:0;font-size:12.5px;font-weight:800;line-height:1.45;color:#33402C;white-space:pre-wrap;word-break:break-word}
+  .correction{background:#FFF9E6;border:2px solid #F2DF9E;border-radius:16px;padding:11px 12px}
+  .correction .cstag{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:#FFE45C;color:#5B4600;border-radius:999px;padding:3px 7px;margin-bottom:6px}
+  .correction b{display:block;font-size:13px;font-weight:900;line-height:1.25;color:#4E3B00}
+  .correction p{margin:4px 0 0;font-size:11.5px;line-height:1.5;font-weight:800;color:#6B5719}
+  .pstatus .streakmini{font-size:10.5px;font-weight:900;color:#6E7C65}
+  /* side */
+  .side{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:19px 20px 20px;box-shadow:0 12px 30px rgba(70,100,45,.06)}
+  .kicker{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
+  h2.cardh{font-size:24px;letter-spacing:-.025em;line-height:1.08;margin:5px 0 0;font-weight:900;color:var(--ink)}
+  h2.cardh .hl{background:linear-gradient(180deg,transparent 55%,#FFE45C 55%);padding:0 4px;border-radius:3px}
+  .sub{font-size:12.5px;line-height:1.55;font-weight:700;color:#616E5A;margin:8px 0 0}
+  .sub b{color:var(--ink);font-weight:900}
+  .checklist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;background:#FBFDF9;transition:background .2s ease,border-color .2s ease}
+  .checklist li .num{width:23px;height:23px;border-radius:50%;background:#EEF3EA;color:#86937D;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .checklist li b{display:block;font-size:12.5px;font-weight:900;line-height:1.25;color:#3D4837}
+  .checklist li span{display:block;font-size:10.5px;font-weight:700;line-height:1.42;color:#778270;margin-top:1px}
+  .checklist li.active{border-color:#A6E06B;background:#F3FBEA}
+  .checklist li.active .num{background:var(--g);color:#fff}
+  .checklist li.done{border-color:#D4EBC0;background:#F7FCF2}
+  .checklist li.done .num{background:var(--gs);color:var(--gd)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:10px;font-weight:900;border:1.5px solid var(--line);border-radius:999px;padding:5px 9px;color:#5C6955;background:#FBFDF9}
+  .progressline{margin-top:12px;font-size:11px;line-height:1.5;font-weight:800;color:#5E6B56;background:#F5FAF0;border:1.5px dashed #D6E4CB;border-radius:12px;padding:9px 11px}
+  .progressline b{color:var(--gd);font-weight:900}
+  .sidegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .sidegrid .card{display:flex;flex-direction:column;min-width:0}
+  /* passport */
+  .stamps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+  .stamp{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;background:#FBFDF9;border:1.5px solid var(--line);border-radius:13px;padding:9px 9px 10px;min-height:96px;transition:border-color .15s ease,transform .15s ease}
+  .stamp:hover{border-color:#C9D9BC;transform:translateY(-1px)}
+  .stamp .seal{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:2px dashed #C8D3BF;color:#B2BEAA;background:#fff}
+  .stamp b{display:block;font-size:10.5px;font-weight:900;line-height:1.3;color:#4A5643}
+  .stamp small{display:block;font-size:8.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#9AA592;margin-top:auto}
+  .stamp.unlocked{background:#FFF9E3;border-color:#F0DA9A}
+  .stamp.unlocked .seal{border:2px solid #E2A600;background:var(--gold);color:#4A3700}
+  .stamp.unlocked b{color:#3D3000}
+  .stamp.unlocked small{color:#9B7B12}
+  .stampnote{margin:10px 0 0;font-size:10.5px;line-height:1.45;font-weight:700;color:#778270;min-height:30px}
+  .digymeta{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:10px;font-weight:800;color:#7B8574}
+  .digymeta i{width:6px;height:6px;border-radius:50%;background:var(--g);display:block}
+  /* daily */
+  .dailycounter{display:flex;align-items:center;gap:9px;margin-top:12px;background:#F8FCF4;border:1.5px solid var(--line);border-radius:13px;padding:9px 10px}
+  .dailycounter .dfire{width:32px;height:32px;border-radius:10px;background:#FFF1D6;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .dailycounter b{display:block;font-size:11.5px;font-weight:900;line-height:1.2;color:#3D4837}
+  .dailycounter span{display:block;font-size:9.5px;font-weight:800;color:#7B8574;margin-top:2px}
+  .dailybtn{width:100%;margin-top:11px;border:none;border-radius:12px;background:var(--sky);border-bottom:4px solid #1387C4;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.02em;padding:10px 10px 8px;text-transform:uppercase}
+  .dailybtn:hover{filter:brightness(1.04)}
+  .dailybtn:disabled{background:#E3E9DE;border-bottom-color:#C9D2C2;color:#8E9885;cursor:not-allowed;filter:none}
+  .dailynote{font-size:10px;line-height:1.45;font-weight:700;color:#8A9482;margin:9px 0 0}
+  .stagecap{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px;font-size:9.5px;line-height:1.4;font-weight:800;color:rgba(255,255,255,.9)}
+  .resetdemo{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 10px;font-size:9.5px;font-weight:900;white-space:nowrap}
+  .resetdemo:hover{background:rgba(255,255,255,.24)}
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(23,38,12,.55);backdrop-filter:blur(4px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay.open{display:flex}
+  .modal{background:#fff;border-radius:24px;max-width:470px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(15,40,0,.35);border:2px solid #E4F0DA}
+  .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1.5px solid var(--line)}
+  .mhead h3{font-size:23px;font-weight:900;letter-spacing:-.025em;line-height:1.1;margin:4px 0 0}
+  .mhead p{margin:6px 0 0;font-size:11.5px;line-height:1.5;font-weight:700;color:var(--mut)}
+  .x{border:1.5px solid var(--line);background:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;color:var(--ink);flex:none;font-weight:900;line-height:1}
+  .mbody{padding:15px 20px 20px}
+  .dprogress{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:900;color:#5E6B56;margin-bottom:12px}
+  .dprogress .dbar{flex:1;height:9px;border-radius:99px;background:#EAF1E4;overflow:hidden}
+  .dprogress .dbar i{display:block;height:100%;width:0%;background:var(--sky);border-radius:99px;transition:width .3s ease}
+  .dtimer{font-variant-numeric:tabular-nums;color:#1C8FD6}
+  .dlily{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .dlily b{display:block;font-size:12.5px;font-weight:900}
+  .dlily span{display:block;font-size:10px;font-weight:800;color:#7B8574}
+  .dbubble{background:#F1F8FF;border:2px solid #D6EBFA;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:14px;font-weight:900;line-height:1.3;color:#28404F;margin-bottom:10px}
+  .dbubble small{display:block;font-size:10px;font-weight:800;color:#69808F;margin-top:4px}
+  .duser{background:var(--gs);border:2px solid #CFEAB6;border-radius:16px 4px 16px 16px;padding:9px 11px;font-size:13px;font-weight:800;line-height:1.35;color:#2C4A15;margin:0 0 10px}
+  .dusers{display:flex;flex-direction:column;gap:7px}
+  .dbtn{width:100%;border:none;border-radius:13px;background:var(--sky);border-bottom:4px solid #1387C4;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.02em;padding:11px 12px 9px;text-transform:uppercase}
+  .dbtn:hover{filter:brightness(1.04)}
+  .dnote{font-size:10px;line-height:1.45;font-weight:700;color:#8A9482;margin:9px 0 0}
+  .donebox{text-align:center;padding:8px 0 2px}
+  .donebox .big{width:66px;height:66px;border-radius:50%;background:var(--g);border-bottom:5px solid #46A302;color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 11px}
+  .donebox h4{font-size:23px;font-weight:900;letter-spacing:-.02em;margin:0 0 5px}
+  .donebox p{font-size:12px;line-height:1.55;font-weight:700;color:#616E5A;margin:0 0 13px}
+  .donebox p b{color:var(--ink);font-weight:900}
+  footer{max-width:1200px;margin:0 auto;padding:6px 28px 32px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.5;font-weight:700;color:#8A9482}
+  footer a{color:var(--ink);font-weight:900;text-decoration-color:#B9C8AE;text-underline-offset:2px}
+  @media (max-width:1000px){
+    .layout{grid-template-columns:1fr}
+    .stage{max-width:440px;margin:0 auto;width:100%}
+    .side{max-width:760px;margin:0 auto;width:100%}
+    .intro{flex-direction:column;align-items:flex-start}
+    .hint{max-width:none}
+  }
+  @media (max-width:560px){
+    .topbar{padding:12px 16px;flex-wrap:wrap}
+    .topbar .right{order:3;width:100%;justify-content:space-between;white-space:normal}
+    .wrap{padding:22px 14px 20px}
+    .sidegrid{grid-template-columns:1fr}
+    .stage{padding:16px 10px 12px;border-radius:22px}
+    .phone{border-radius:40px;padding:7px}
+    .screen{border-radius:34px;min-height:670px}
+    .card{padding:17px 16px 18px}
+    footer{padding:6px 16px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="left">
+    <img src="../assets/duolingo.svg" alt="Duolingo">
+    <span class="slash">/</span>
+    <span class="feat">Speak Streak <span>· live prototype</span></span>
+  </div>
+  <div class="right">
+    <a class="backlink" href="../">← All four demos</a>
+    <span class="flag"><i></i> Independent concept · not affiliated with Duolingo</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <div class="eyebrow">Duolingo · Speak Streak · Feature prototype</div>
+      <h1>Out of energy? <span class="mark">Say something.</span></h1>
+      <p class="lede">At the energy wall, one extra door: a 60-second roleplay with Lily. Finish it and refill <b>+10 Energy — once a day</b>. Wait, Ad, Gems and Super all stay exactly where they are. <b>Try it:</b> take the call, type instead, or press any of the old exits.</p>
+    </div>
+    <div class="hint"><b>What is clickable</b>Tap the mic to start Lily’s café call (or type your answer). Finish to collect +10 Energy and unlock a Can-Do stamp. The old exits still respond.</div>
+  </div>
+
+  <div class="layout">
+    <section class="stage" aria-label="Duolingo app prototype">
+      <div class="phone">
+        <div class="screen">
+          <div class="pstatus"><span>9:41</span><span class="sig"><span class="streakmini">5G</span><i></i></span></div>
+          <div class="appbar">
+            <span class="coursepill"><img src="../assets/duolingo.svg" alt="">Spanish · A2</span>
+            <span class="streak">🔥 <span id="streakCount">489</span></span>
+          </div>
+          <div class="pscroll" id="screenBody"></div>
+        </div>
+      </div>
+      <div class="stagecap">
+        <span>Illustrative mockup · sample learner, Energy and timer data</span>
+        <button class="resetdemo" id="resetDemo" type="button">↺ Reset prototype</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-label="How Speak-to-Refill works">
+        <span class="kicker">01 · Speak-to-Refill</span>
+        <h2 class="cardh">An added door, <span class="hl">not a lock.</span></h2>
+        <p class="sub">At the wall there is one extra option: a <b>60-second roleplay with Lily</b>. Finish the task and get <b>+10 Energy</b>, once a day. No penalty if the mic fails; one retry. <b>Wait, rewarded ad, gems and Super stay exactly where they are.</b></p>
+        <ol class="checklist" id="checklist"></ol>
+        <div class="chips"><span class="chip">Once a day</span><span class="chip">Optional</span><span class="chip">Text fallback</span><span class="chip">No penalty</span><span class="chip">Retry once</span></div>
+        <div class="progressline" id="progressLine"></div>
+      </section>
+
+      <div class="sidegrid">
+        <section class="card" aria-label="Can-Do Passport">
+          <span class="kicker">02 · Can-Do Passport</span>
+          <h2 class="cardh">Proof you can do things.</h2>
+          <p class="sub">Not a score. A list of things you can say. Stamps are private by default — never a public leaderboard.</p>
+          <div class="stamps" id="stamps"></div>
+          <p class="stampnote" id="stampNote" aria-live="polite">Complete the café roleplay to earn your first stamp.</p>
+          <div class="digymeta"><i></i>Phase 2 preview · private by default</div>
+        </section>
+
+        <section class="card" aria-label="Daily Speak Streak">
+          <span class="kicker">03 · Daily Speak Streak</span>
+          <h2 class="cardh">A 90-second call, every day.</h2>
+          <p class="sub">A parallel streak — never a replacement. Existing learners keep their current streak untouched.</p>
+          <div class="dailycounter">
+            <span class="dfire">🔥</span>
+            <div><b id="dailyTitle">Daily Speak Streak · 0 days</b><span id="dailySub">Optional · 90 seconds · CEFR-matched</span></div>
+          </div>
+          <button class="dailybtn" id="dailyBtn" type="button">Try a 90-second call</button>
+          <p class="dailynote">Your <b>489-day</b> lesson streak stays exactly where it is. This is an opt-in habit, not a reset.</p>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Independent portfolio prototype by Nikhil Lohia · not affiliated with or endorsed by Duolingo.</span>
+    <span>Single-feature demo, not a full language course. Energy, timer, learner data and roleplay are illustrative. <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+</main>
+
+<!-- DAILY CALL MODAL -->
+<div class="overlay" id="dailyOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
+    <div class="mhead">
+      <div>
+        <span class="kicker">Daily Speak Streak · optional</span>
+        <h3 id="dailyTitle">A 90-second call with Lily.</h3>
+        <p>Order coffee, meet Lily, make a plan. The prototype plays a short three-turn script.</p>
+      </div>
+      <button class="x" id="dailyClose" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="mbody" id="dailyBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const screen = $('screenBody');
+
+  const S = {
+    phase: 'wall',          // wall | call | type | feedback
+    energy: 0,
+    refilled: false,
+    stamp: false,
+    source: 'voice',
+    typed: '',
+    heard: '',
+    verdict: '',
+    correction: '',
+    exitMsg: '',
+    callTime: 60,
+    callLines: 0,
+    justCollected: false,
+    stampMsg: '',
+    stampKey: null,
+    dailyDone: false,
+    dailyTurn: 0,
+    dailyUserLines: [],
+    dailyTime: 90
+  };
+
+  let callTimer = null, callTimeouts = [], dailyTimer = null;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clearCallTimers = () => {
+    if(callTimer){ clearInterval(callTimer); callTimer = null; }
+    callTimeouts.forEach(clearTimeout); callTimeouts = [];
+  };
+
+  const VOICE_HEARD = 'Hola, un café con leche, por favor. ¿Cuál es la contraseña del wifi?';
+  const VOICE_CORRECTION = '“La contraseña” is right in Spain; in Latin America you’ll hear “la clave del wifi” more often.';
+  const SAMPLE_LINES = [
+    'Hola, buenos días.',
+    'Un café con leche, por favor.',
+    '¿Cuál es la contraseña del wifi?'
+  ];
+
+  function energyCard(){
+    const pct = Math.round((S.energy / 25) * 100);
+    let pill = '<span class="epill">empty</span>';
+    if(S.phase === 'feedback') pill = '<span class="epill ready">+10 ready</span>';
+    else if(S.refilled) pill = '<span class="epill ok">refilled ✓</span>';
+    else if(S.energy > 0) pill = '<span class="epill ok">' + S.energy + ' / 25</span>';
+    const sub = S.phase === 'feedback'
+      ? 'Finish the task and collect +10 Energy. Once a day.'
+      : S.refilled
+        ? 'Today’s refill is used. Another +10 tomorrow.'
+        : 'Speak once today to refill +10.';
+    return `<div class="energy">
+      <div class="erow"><span>⚡ <b id="energyNum">${S.energy}</b> / 25 Energy</span>${pill}</div>
+      <div class="ebar"><i id="energyFill" style="width:${S.phase==='feedback' ? 0 : pct}%"></i></div>
+      <div class="esub">${sub}</div>
+    </div>`;
+  }
+
+  function renderWall(){
+    const used = S.refilled;
+    const toast = S.exitMsg ? `<div class="exittoast" role="status">${esc(S.exitMsg)}</div>` : '';
+    return `
+      ${energyCard()}
+      <div class="ph1">${used ? 'You said it. <span class="hl">+10 Energy.</span>' : 'Out of energy? <span class="hl">Say something.</span>'}</div>
+      <div class="lilybox">
+        <div class="lilyhead">
+          <span class="lav">L</span>
+          <div><b>Lily · A2</b><span>Madrid café</span></div>
+        </div>
+        <div class="bubble">${used ? '“¡Muy bien! Mañana te toca otra vez.”' : '“Hola. ¿Qué te pongo?”'}
+          <small>${used ? 'Refill collected for today. Come back tomorrow for another +10 Energy.' : 'Order a coffee and ask for the wifi. 4–6 sentences.'}</small>
+        </div>
+      </div>
+      ${used ? `
+        <div class="micwrap">
+          <button class="mic" type="button" disabled aria-label="Refill used today"><span class="mt">DONE</span><span class="ml">TODAY</span></button>
+          <div class="micsub">Refill used today · another +10 tomorrow</div>
+        </div>
+        <button class="pbtn" type="button" disabled>Refill used today<small>Come back tomorrow · old exits still work</small></button>
+      ` : `
+        <div class="micwrap">
+          <button class="mic" type="button" data-action="start-call" aria-label="Start the 60-second call with Lily"><span class="mt">0:60</span><span class="ml">Speak</span></button>
+          <div class="micsub">Tap the mic to start · no wrong accent · retry once</div>
+        </div>
+        <button class="pbtn" type="button" data-action="start-call">Start 60-second call<small>Once a day · optional · +10 Energy</small></button>
+        <button class="plink" type="button" data-action="open-type">Type instead — same refill</button>
+      `}
+      <div class="pexits">
+        <button type="button" data-action="exit" data-exit="wait">Wait</button>
+        <button type="button" data-action="exit" data-exit="ad">Ad</button>
+        <button type="button" data-action="exit" data-exit="gems">Gems</button>
+        <button type="button" data-action="exit" data-exit="super">Super</button>
+        <b>still work</b>
+      </div>
+      ${toast}
+      <p class="pnote">Prototype roleplay · no microphone is recorded · Energy and timer are sample data.</p>`;
+  }
+
+  function renderCall(){
+    return `
+      ${energyCard()}
+      <div class="calltop">
+        <div class="ring"><span class="lav">L</span></div>
+        <div class="ctxt"><b>Lily · Madrid café</b><span>Listening… speak naturally</span></div>
+        <div class="calltimer"><b id="callTimer">0:${String(S.callTime).padStart(2,'0')}</b><span>left</span></div>
+      </div>
+      <div class="taskbox"><b>Your task:</b> order a coffee and ask for the wifi. 4–6 sentences. No wrong accent — one retry.</div>
+      <div class="transcript" id="transcript" aria-live="polite">
+        <div class="tline lily"><small>Lily</small>“Hola. ¿Qué te pongo?”</div>
+        ${SAMPLE_LINES.slice(0, S.callLines).map(l => `<div class="tline you"><small>You</small>${esc(l)}</div>`).join('')}
+      </div>
+      <div class="speaking"><i></i><i></i><i></i><i></i><i></i> <span>Simulated speech</span></div>
+      <button class="pbtn" type="button" data-action="finish-call">Finish sentence → +10 Energy<small>Once a day · optional</small></button>
+      <button class="plink" type="button" data-action="cancel-call">Cancel — back to the wall (no penalty)</button>`;
+  }
+
+  function renderType(){
+    const val = esc(S.typed);
+    return `
+      ${energyCard()}
+      <div class="ph1">No mic? <span class="hl">Type instead.</span></div>
+      <div class="lilybox">
+        <div class="lilyhead"><span class="lav">L</span><div><b>Lily · A2</b><span>Madrid café</span></div></div>
+        <div class="bubble">“Hola. ¿Qué te pongo?”<small>Order a coffee and ask for the wifi. Type your answer in Spanish — or English if you’re stuck.</small></div>
+      </div>
+      <textarea class="typefield" id="typeInput" rows="3" placeholder="Hola, un café con leche, por favor…" aria-label="Type your answer to Lily">${val}</textarea>
+      <button class="pbtn sky" type="button" data-action="submit-text">Send answer → +10 Energy<small>Same refill as the call · once a day</small></button>
+      <button class="plink" type="button" data-action="open-call">← Use the mic instead</button>
+      <p class="pnote">Prototype feedback checks for “café” and “wifi” — no real language grading.</p>`;
+  }
+
+  function renderFeedback(){
+    return `
+      ${energyCard()}
+      <div class="rewardbox">
+        <span class="rnum">+10</span>
+        <div><b>+10 Energy ready</b><span>${S.source === 'voice' ? 'You spoke out loud.' : 'You typed your answer.'} Collect it once today.</span></div>
+      </div>
+      <div class="saidbox">
+        <span class="stag">${S.source === 'voice' ? 'What you said' : 'What you typed'}</span>
+        <p>${esc(S.heard)}</p>
+      </div>
+      <div class="correction">
+        <span class="cstag">One useful correction</span>
+        <b>${esc(S.verdict)}</b>
+        <p>${esc(S.correction)}</p>
+      </div>
+      <button class="pbtn" type="button" data-action="collect">Collect +10 Energy<small>Once a day · resets tomorrow</small></button>
+      <p class="pnote">The correction is the only feedback — no streak loss, no score.</p>`;
+  }
+
+  function render(){
+    clearCallTimers();
+    let html = '';
+    if(S.phase === 'wall') html = renderWall();
+    else if(S.phase === 'call') html = renderCall();
+    else if(S.phase === 'type') html = renderType();
+    else html = renderFeedback();
+    screen.innerHTML = html;
+
+    if(S.phase === 'wall' && S.justCollected){
+      S.justCollected = false;
+      const fill = $('energyFill');
+      if(fill){
+        fill.style.width = '0%';
+        void fill.offsetWidth;
+        requestAnimationFrame(() => { fill.style.width = '40%'; });
+      }
+    }
+    if(S.phase === 'type'){
+      const ta = $('typeInput');
+      if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+    }
+    if(S.phase === 'call'){
+      callTimer = setInterval(() => {
+        if(S.phase !== 'call') return;
+        S.callTime = Math.max(0, S.callTime - 1);
+        const tEl = $('callTimer');
+        if(tEl) tEl.textContent = `0:${String(S.callTime).padStart(2,'0')}`;
+        if(S.callTime <= 0) finishCall();
+      }, 1000);
+      [800, 2600, 4500].forEach((ms, i) => {
+        callTimeouts.push(setTimeout(() => {
+          if(S.phase !== 'call') return;
+          S.callLines = Math.max(S.callLines, i + 1);
+          const tr = $('transcript');
+          if(tr){
+            SAMPLE_LINES.slice(0, S.callLines).forEach((l, idx) => {
+              if(!tr.querySelector(`[data-line="${idx}"]`)){
+                tr.insertAdjacentHTML('beforeend', `<div class="tline you" data-line="${idx}"><small>You</small>${esc(l)}</div>`);
+              }
+            });
+            tr.scrollTop = tr.scrollHeight;
+          }
+        }, ms));
+      });
+    }
+    renderSide();
+    updateStreak();
+  }
+
+  function updateStreak(){
+    // The lesson streak stays at 489: Daily Speak Streak is parallel, never a replacement.
+    const el = $('streakCount');
+    if(el) el.textContent = '489';
+  }
+
+  // ---------- call / type flow ----------
+  function startCall(){
+    S.phase = 'call'; S.callTime = 60; S.callLines = 0; S.exitMsg = '';
+    render();
+  }
+  function finishCall(){
+    if(S.phase !== 'call') return;
+    clearCallTimers();
+    S.source = 'voice';
+    S.heard = VOICE_HEARD;
+    S.verdict = 'Clear and polite.';
+    S.correction = VOICE_CORRECTION;
+    S.phase = 'feedback';
+    render();
+  }
+  function cancelCall(){
+    clearCallTimers();
+    S.phase = 'wall'; S.callTime = 60; S.callLines = 0;
+    render();
+  }
+  function openType(){
+    S.phase = 'type'; S.exitMsg = '';
+    render();
+  }
+  function evaluateText(text){
+    const n = text.toLowerCase();
+    const hasCafe = /caf[eé]|coffee/.test(n);
+    const hasWifi = /wifi|wi-fi|clave|contrase/.test(n);
+    if(hasCafe && hasWifi) return {
+      verdict: 'Clear and polite.',
+      correction: '“La contraseña” is right in Spain; in Latin America you’ll hear “la clave del wifi” more often.'
+    };
+    if(hasCafe) return {
+      verdict: 'You ordered — now ask for the wifi.',
+      correction: 'Add: “¿Cuál es la contraseña del wifi?”'
+    };
+    if(hasWifi) return {
+      verdict: 'You asked for the wifi — now order.',
+      correction: 'Add: “Un café con leche, por favor.”'
+    };
+    return {
+      verdict: 'Good start.',
+      correction: 'Try: “Hola, un café con leche, por favor. ¿Cuál es la contraseña del wifi?”'
+    };
+  }
+  function submitText(){
+    const ta = $('typeInput');
+    const text = (ta ? ta.value : S.typed).trim();
+    if(!text){
+      if(ta){ ta.focus(); ta.classList.add('typefield'); ta.placeholder = 'Type at least a few words first…'; }
+      const p = screen.querySelector('.pnote');
+      if(p) p.textContent = 'Type a few words first — the refill needs an answer.';
+      return;
+    }
+    S.typed = text;
+    S.source = 'text';
+    S.heard = text;
+    const ev = evaluateText(text);
+    S.verdict = ev.verdict;
+    S.correction = ev.correction;
+    S.phase = 'feedback';
+    render();
+  }
+  function collect(){
+    if(S.phase !== 'feedback') return;
+    S.energy = 10;
+    S.refilled = true;
+    S.stamp = true;
+    S.phase = 'wall';
+    S.justCollected = true;
+    S.exitMsg = 'Energy +10. Refill used today — another +10 tomorrow.';
+    S.stampMsg = 'Stamp earned: “I can order a coffee and ask for the wifi.” Unlocked by finishing the café roleplay.';
+    render();
+  }
+
+  // ---------- side panels ----------
+  function renderSide(){
+    const step2done = S.phase === 'feedback' || S.refilled;
+    const step3done = S.phase === 'feedback' || S.refilled;
+    const step4done = S.refilled;
+    const step2active = !step2done;
+    const step3active = S.phase === 'feedback' && !S.refilled;
+    const step4active = S.phase === 'feedback';
+    const steps = [
+      {done:true, active:false, label:'Energy hits 0 / 25', desc:'You’re at the wall — where the extra door appears.'},
+      {done:step2done, active:step2active, label:'Optional 60-second speaking task', desc:'Order a coffee and ask for the wifi — or type instead.'},
+      {done:step3done, active:step3active, label:'One useful correction', desc:'A small, specific note — no score and no streak loss.'},
+      {done:step4done, active:step4active, label:'+10 Energy · once a day', desc:'Collect it once; come back tomorrow for another +10.'}
+    ];
+    $('checklist').innerHTML = steps.map((s,i) => `
+      <li class="${s.done ? 'done' : ''} ${s.active ? 'active' : ''}">
+        <span class="num">${s.done ? '✓' : i+1}</span>
+        <div><b>${s.label}</b><span>${s.desc}</span></div>
+      </li>`).join('');
+    let pline;
+    if(S.refilled) pline = '<b>Refill collected.</b> The old exits were never taken away — Wait, Ad, Gems and Super all stayed open.';
+    else if(S.phase === 'feedback') pline = '<b>Step 4 of 4.</b> Collect +10 Energy to finish today’s refill.';
+    else if(S.phase === 'call') pline = '<b>Step 2 of 4.</b> Lily is listening — finish whenever you’ve said enough. The timer is illustrative.';
+    else if(S.phase === 'type') pline = '<b>Step 2 of 4.</b> Typing gives the same refill — no mic required.';
+    else pline = '<b>Step 1 of 4.</b> Tap the mic to start the 60-second café roleplay, or use an old exit below the phone.';
+    $('progressLine').innerHTML = pline;
+
+    const stamps = [
+      {key:'coffee', icon:'✓', label:'I can order a coffee and ask for the wifi', note:'Unlocked by finishing the café roleplay.'},
+      {key:'intro', icon:'2', label:'I can introduce myself', note:'Phase 2 preview — not earnable in this prototype.'},
+      {key:'directions', icon:'3', label:'I can ask for directions', note:'Phase 2 preview — not earnable in this prototype.'},
+      {key:'help', icon:'4', label:'I can ask for help', note:'Phase 2 preview — not earnable in this prototype.'}
+    ];
+    $('stamps').innerHTML = stamps.map(st => {
+      const unlocked = st.key === 'coffee' && S.stamp;
+      return `<button type="button" class="stamp ${unlocked ? 'unlocked' : ''}" data-stamp="${st.key}" aria-label="${esc(st.label)} — ${unlocked ? 'earned' : 'locked'}">
+        <span class="seal">${unlocked ? '✓' : (st.key === 'coffee' ? '★' : st.icon)}</span>
+        <b>${esc(st.label)}</b>
+        <small>${unlocked ? 'Earned' : 'Locked'}</small>
+      </button>`;
+    }).join('');
+    const defaultNote = S.stamp
+      ? '1 of 4 stamps earned. Private by default — share it only if you choose to.'
+      : 'Complete the café roleplay to earn your first stamp.';
+    $('stampNote').textContent = S.stampMsg || defaultNote;
+
+    $('dailyBtn').disabled = S.dailyDone;
+    $('dailyBtn').textContent = S.dailyDone ? 'Done for today ✓' : 'Try a 90-second call';
+    $('dailyTitle').textContent = `Daily Speak Streak · ${S.dailyDone ? '1 day' : '0 days'}`;
+    $('dailySub').textContent = S.dailyDone ? 'Parallel streak started · lesson streak untouched' : 'Optional · 90 seconds · CEFR-matched';
+  }
+
+  // ---------- screen interactions ----------
+  screen.addEventListener('click', e => {
+    const btn = e.target.closest('[data-action]');
+    if(!btn) return;
+    const action = btn.dataset.action;
+    if(action === 'start-call' || action === 'open-call'){
+      S.exitMsg = ''; startCall();
+    } else if(action === 'open-type'){
+      openType();
+    } else if(action === 'finish-call'){
+      finishCall();
+    } else if(action === 'cancel-call'){
+      cancelCall();
+    } else if(action === 'submit-text'){
+      submitText();
+    } else if(action === 'collect'){
+      collect();
+    } else if(action === 'exit'){
+      const map = {
+        wait: 'Wait — old path still works. A short timeout, Energy unchanged. Nothing was taken away.',
+        ad: 'Rewarded ad — old path still works. Watch an ad for Energy, unchanged.',
+        gems: 'Gems — old path still works. Refill with gems, unchanged.',
+        super: 'Super — old path still works. Unlimited Energy for subscribers, unchanged.'
+      };
+      S.exitMsg = map[btn.dataset.exit] || '';
+      render();
+      if(S.phase === 'wall'){ /* keep focus near exits */ }
+    }
+  });
+  screen.addEventListener('input', e => {
+    if(e.target && e.target.id === 'typeInput') S.typed = e.target.value;
+  });
+  screen.addEventListener('keydown', e => {
+    if(e.target && e.target.id === 'typeInput' && e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      submitText();
+    }
+  });
+
+  $('stamps').addEventListener('click', e => {
+    const b = e.target.closest('[data-stamp]');
+    if(!b) return;
+    const notes = {
+      coffee: S.stamp ? 'Stamp earned: “I can order a coffee and ask for the wifi.” Unlocked by finishing the café roleplay.' : 'Locked: finish the 60-second café roleplay (call or typed) to earn this stamp.',
+      intro: 'Phase 2 preview: “I can introduce myself.” Not earnable in this prototype.',
+      directions: 'Phase 2 preview: “I can ask for directions.” Not earnable in this prototype.',
+      help: 'Phase 2 preview: “I can ask for help.” Not earnable in this prototype.'
+    };
+    S.stampMsg = notes[b.dataset.stamp] || '';
+    $('stampNote').textContent = S.stampMsg;
+  });
+
+  $('resetDemo').addEventListener('click', () => {
+    clearCallTimers();
+    stopDailyTimer();
+    Object.assign(S, {
+      phase:'wall', energy:0, refilled:false, stamp:false, source:'voice', typed:'', heard:'', verdict:'', correction:'',
+      exitMsg:'', callTime:60, callLines:0, justCollected:false, stampMsg:'', stampKey:null,
+      dailyDone:false, dailyTurn:0, dailyUserLines:[], dailyTime:90
+    });
+    closeDaily();
+    render();
+  });
+
+  // ---------- daily call modal ----------
+  const DAILY_SCRIPT = [
+    {lily:'¡Hola! Soy Lily. ¿Cómo te llamas?', hint:'Say your name.', reply:'Me llamo Maya. Mucho gusto.'},
+    {lily:'Encantada, Maya. ¿Qué desayunas?', hint:'Order a breakfast.', reply:'Un café con leche y tostadas, por favor.'},
+    {lily:'¡Perfecto! ¿A qué hora quedamos?', hint:'Suggest a time.', reply:'A las nueve de la mañana. ¡Hasta luego!'}
+  ];
+  const overlay = $('dailyOverlay');
+
+  function stopDailyTimer(){ if(dailyTimer){ clearInterval(dailyTimer); dailyTimer = null; } }
+  function fmtDaily(s){ return `1:${String(Math.max(0,s)).padStart(2,'0')}`; }
+
+  function renderDaily(){
+    const body = $('dailyBody');
+    if(S.dailyDone && S.dailyTurn >= DAILY_SCRIPT.length){
+      body.innerHTML = `<div class="donebox">
+        <div class="big">✓</div>
+        <h4>Daily Speak Streak: Day 1</h4>
+        <p>Your <b>489-day lesson streak is untouched.</b> Come back tomorrow for a 90-second call — or don’t; it’s opt-in.</p>
+        <button class="dbtn" type="button" data-daily="close">Done</button>
+      </div>`;
+      stopDailyTimer();
+      return;
+    }
+    if(S.dailyTurn >= DAILY_SCRIPT.length){
+      // finished all turns — mark done
+      S.dailyDone = true;
+      updateStreak();
+      renderSide();
+      S.dailyTurn = DAILY_SCRIPT.length;
+      renderDaily();
+      return;
+    }
+    const turn = DAILY_SCRIPT[S.dailyTurn];
+    const userBubbles = S.dailyUserLines.map(l => `<div class="duser"><small>You</small> ${esc(l)}</div>`).join('');
+    body.innerHTML = `
+      <div class="dprogress"><span>${S.dailyTurn + 1} / ${DAILY_SCRIPT.length}</span><div class="dbar"><i style="width:${(S.dailyTurn / DAILY_SCRIPT.length) * 100}%"></i></div><span class="dtimer" id="dTimer">${fmtDaily(S.dailyTime)}</span></div>
+      <div class="dusers">${userBubbles}</div>
+      <div class="dlily"><span class="lav sky">L</span><div><b>Lily</b><span>Madrid · A2</span></div></div>
+      <div class="dbubble">“${esc(turn.lily)}”<small>${esc(turn.hint)}</small></div>
+      <button class="dbtn" type="button" data-daily="answer">Answer out loud →</button>
+      <p class="dnote">Prototype: tapping “Answer out loud” plays a sample reply. No microphone is recorded; the timer is illustrative.</p>`;
+  }
+
+  function openDaily(){
+    S.dailyTurn = 0; S.dailyUserLines = []; S.dailyTime = 90;
+    if(S.dailyDone) S.dailyTurn = DAILY_SCRIPT.length; // show completed panel if already done
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    renderDaily();
+    if(!S.dailyDone){
+      stopDailyTimer();
+      dailyTimer = setInterval(() => {
+        S.dailyTime = Math.max(0, S.dailyTime - 1);
+        const t = $('dTimer');
+        if(t) t.textContent = fmtDaily(S.dailyTime);
+        if(S.dailyTime <= 0) stopDailyTimer();
+      }, 1000);
+    }
+    $('dailyClose').focus();
+  }
+  function closeDaily(){
+    stopDailyTimer();
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  $('dailyBtn').addEventListener('click', openDaily);
+  $('dailyClose').addEventListener('click', closeDaily);
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeDaily(); });
+  $('dailyBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-daily]');
+    if(!b) return;
+    if(b.dataset.daily === 'answer'){
+      const turn = DAILY_SCRIPT[S.dailyTurn];
+      if(!turn) return;
+      S.dailyUserLines.push(turn.reply);
+      S.dailyTurn++;
+      renderDaily();
+    } else if(b.dataset.daily === 'close'){
+      closeDaily();
+      $('dailyBtn').focus();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && overlay.classList.contains('open')) closeDaily();
+  });
+
+  // init
+  render();
+})();
+</script>
+</body>
+</html>

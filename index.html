@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four product case studies — working prototypes — Nikhil Lohia</title>
+<meta name="description" content="Clickable, single-feature prototypes for four product case studies: Airbnb Real Stay, Duolingo Speak Streak, Netflix Tonight and Prime Video Prime Mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F0E7; --paper2:#ECE4D7; --ink:#1D1A16; --mut:#6B645A; --line:#DDD3C4;
+    --red:#E50914; --coral:#FF385C; --green:#58CC02; --green-d:#2E8B00; --blue:#0779FF; --cyan:#45C9FF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--ink);background:
+    radial-gradient(760px 520px at 92% -8%,rgba(255,56,92,.08),transparent 62%),
+    radial-gradient(680px 460px at -6% 30%,rgba(7,121,255,.07),transparent 60%),
+    var(--paper);-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 0}
+  .who{display:flex;align-items:center;gap:11px;min-width:0}
+  .who img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 3px 10px rgba(40,30,20,.16)}
+  .who b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+  .who span{display:block;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+  .toplink{font-size:11px;font-weight:800;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px;background:rgba(255,255,255,.55);white-space:nowrap}
+  .toplink:hover{border-color:var(--ink);background:#fff}
+  .hero{padding:54px 0 30px;max-width:930px}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8A5A32;display:inline-flex;align-items:center;gap:8px}
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--coral);display:block}
+  h1{font-size:clamp(42px,6.4vw,78px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:14px 0 0;text-wrap:balance}
+  h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:#9A4A2E}
+  .lede{font-size:16px;line-height:1.55;font-weight:500;color:#4F483E;max-width:680px;margin:18px 0 0}
+  .lede b{color:var(--ink);font-weight:800}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .hero-meta span{font-size:10.5px;font-weight:800;letter-spacing:.02em;border:1px solid var(--line);background:rgba(255,255,255,.5);border-radius:999px;padding:6px 10px;color:#544C42}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:10px 0 26px}
+  .card{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-decoration:none;border:1px solid transparent;box-shadow:0 16px 38px rgba(45,33,20,.09);transition:transform .2s ease,box-shadow .2s ease;isolation:isolate}
+  .card:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(45,33,20,.16)}
+  .prev{position:relative;height:206px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:20px 22px}
+  .prev:after{content:"";position:absolute;inset:0;background:radial-gradient(260px 170px at 86% 4%,rgba(255,255,255,.22),transparent 70%);pointer-events:none}
+  .prev > *{position:relative;z-index:2}
+  .meta{padding:19px 22px 21px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brandrow .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em;font-size:14px}
+  .brandrow .brand img{height:19px;width:auto;display:block}
+  .brandrow .brand img.nl{height:16px}
+  .brandrow .brand img.pv{height:21px}
+  .brandrow .brand span{opacity:.55;font-weight:700}
+  .num{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+  .meta h2{font-size:30px;line-height:1;letter-spacing:-.04em;font-weight:800;margin:0}
+  .meta .tag{font-size:14px;line-height:1.45;font-weight:600;margin:0;opacity:.84;max-width:420px}
+  .meta .tag em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .chips span{font-size:10px;font-weight:800;border-radius:999px;padding:5px 9px;border:1px solid currentColor;opacity:.82;white-space:nowrap}
+  .cta{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb, currentColor 18%, transparent)}
+  .cta b{font-size:12.5px;font-weight:800;letter-spacing:.01em;display:inline-flex;align-items:center;gap:7px}
+  .cta .arrow{width:27px;height:27px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:currentColor;flex:none;transition:transform .18s ease}
+  .cta .arrow i{display:block;color:var(--card-bg);font-style:normal;font-weight:800;line-height:1}
+  .card:hover .arrow{transform:translateX(3px)}
+
+  /* AIRBNB */
+  .card.ab{background:#FFF9F6;color:#241B18;border-color:#F1DDD6;--card-bg:#FFF9F6}
+  .ab .prev{background:linear-gradient(160deg,#FFD9D3 0%,#FFB8B0 48%,#FF8E9B 100%)}
+  .ab .prev .ph{position:absolute;inset:0;background:url('assets/room1.jpg') center/cover no-repeat;opacity:.42;mix-blend-mode:luminosity}
+  .ab-panel{background:#fff;border-radius:16px;box-shadow:0 16px 34px rgba(90,25,30,.24);padding:12px 13px;width:min(330px,92%);border:1px solid #F4E1DC}
+  .ab-panel .pt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .ab-panel .pt b{font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .ab-panel .pt span{font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0B7A5D;background:#E5F5EF;border-radius:999px;padding:3px 7px;white-space:nowrap}
+  .ab-fact{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:#3F3832;line-height:1.3;padding:3px 0}
+  .ab-fact i{width:14px;height:14px;border-radius:50%;background:#E5F5EF;color:#0B7A5D;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-style:normal;flex:none;font-weight:800}
+  .ab-fact.flag i{background:#FFF0D4;color:#9A5B00}
+  .ab-fact.flag{color:#6B3D00}
+
+  /* DUOLINGO */
+  .card.duo{background:#FAFDF4;color:#243019;border-color:#D7EBC3;--card-bg:#FAFDF4}
+  .duo .prev{background:linear-gradient(155deg,#6FDD12 0%,#58CC02 55%,#43AE00 100%)}
+  .duo .prev:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.24) 1.5px,transparent 1.5px);background-size:18px 18px;opacity:.7}
+  .duo-phone{background:#fff;border-radius:18px;padding:11px 12px;width:min(290px,92%);box-shadow:0 16px 32px rgba(25,70,0,.28);display:flex;flex-direction:column;gap:7px}
+  .duo-phone .row{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:#3C4A34}
+  .duo-phone .bar{height:9px;border-radius:99px;background:#E7EFE1;overflow:hidden}
+  .duo-phone .bar i{display:block;width:18%;height:100%;border-radius:99px;background:linear-gradient(90deg,#58CC02,#89E219)}
+  .duo-mid{display:flex;align-items:center;gap:10px}
+  .duo-mid .mic{width:52px;height:52px;border-radius:50%;background:#58CC02;border-bottom:4px solid #46A302;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+  .duo-mid .mic b{font-size:12px;font-weight:900;line-height:1}
+  .duo-mid .mic span{font-size:6px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-top:1px}
+  .duo-mid .q{font-size:10.5px;font-weight:800;line-height:1.35;color:#33402C}
+  .duo-mid .q small{display:block;color:#778270;font-size:8.5px;font-weight:800;margin-top:2px}
+  .duo-phone .plus{font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#2E8B00;background:#EAF9D9;border-radius:999px;padding:4px 8px;text-align:center}
+
+  /* NETFLIX */
+  .card.nx{background:linear-gradient(165deg,#191012 0%,#120A0B 70%);color:#F4EFE6;border-color:rgba(229,9,20,.34);--card-bg:#120A0B}
+  .nx .prev{background:radial-gradient(360px 220px at 80% 0%,rgba(229,9,20,.55),transparent 68%),linear-gradient(155deg,#1B1012 0%,#0B0B0C 100%)}
+  .nx-mini{width:min(330px,94%);display:flex;flex-direction:column;gap:6px}
+  .nx-mini .nhead{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#B7B0A6}
+  .nx-mini .nhead b{color:#E50914;font-weight:800}
+  .nx-row{display:flex;align-items:center;gap:8px}
+  .nx-pick{flex:1;border-radius:8px;padding:7px 8px;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:9.5px;font-weight:800;color:#fff;min-width:0}
+  .nx-pick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nx-pick i{font-style:normal;font-size:8px;opacity:.82;flex:none}
+  .nx-pick.p1{background:linear-gradient(135deg,#C2185B,#F06292)}
+  .nx-pick.p2{background:linear-gradient(135deg,#1A237E,#5C6BC0)}
+  .nx-pick.p3{background:linear-gradient(135deg,#00695C,#26A69A)}
+  .nx-play{background:#E50914;color:#fff;border-radius:9px;padding:8px 10px;font-size:10.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 8px 18px rgba(229,9,20,.32)}
+  .nx-play small{font-size:8px;font-weight:700;opacity:.84;letter-spacing:.02em}
+  .nx-mini .nreject{display:flex;justify-content:space-between;font-size:8.5px;font-weight:800;color:#B7B0A6;padding:0 2px}
+  .nx-mini .nreject em{font-style:normal;color:#FF8A92}
+
+  /* PRIME VIDEO */
+  .card.pv{background:linear-gradient(165deg,#0D1E2D 0%,#08131C 72%);color:#EEF5F9;border-color:rgba(69,201,255,.28);--card-bg:#08131C}
+  .pv .prev{background:radial-gradient(360px 220px at 84% 0%,rgba(7,121,255,.55),transparent 68%),radial-gradient(240px 160px at 0% 100%,rgba(255,153,0,.22),transparent 70%),linear-gradient(155deg,#0D1F2E 0%,#07111A 100%)}
+  .pv-mini{width:min(330px,94%);display:flex;flex-direction:column;gap:7px}
+  .pv-toggle{display:flex;justify-content:space-between;align-items:center;background:rgba(92,224,176,.11);border:1px solid rgba(92,224,176,.42);border-radius:11px;padding:8px 10px}
+  .pv-toggle b{display:block;font-size:10.5px;font-weight:800;line-height:1.15;color:#F1F8FC}
+  .pv-toggle span{display:block;font-size:8px;font-weight:700;color:#9FB2BF;margin-top:1px}
+  .pv-sw{width:30px;height:17px;border-radius:999px;background:#5CE0B0;position:relative;flex:none}
+  .pv-sw:after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#06251B}
+  .pv-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .pv-tile{border-radius:9px;padding:8px 7px;background:rgba(226,240,250,.06);border:1px solid rgba(226,240,250,.13);min-width:0}
+  .pv-tile .lab{display:inline-block;font-size:7.5px;font-weight:800;border-radius:999px;padding:3px 6px;margin-bottom:14px;white-space:nowrap}
+  .pv-tile .lab.inc{background:#113D31;border:1px solid rgba(92,224,176,.55);color:#8FF3D0}
+  .pv-tile .lab.rent{background:#3C2608;border:1px solid rgba(255,153,0,.55);color:#FFD08A}
+  .pv-tile b{display:block;font-size:8.5px;font-weight:800;color:#F1F8FC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pv-bill{display:flex;justify-content:space-between;align-items:center;background:rgba(7,121,255,.12);border:1px solid rgba(7,121,255,.32);border-radius:10px;padding:7px 10px;font-size:9px;font-weight:800;color:#DCEAF4}
+  .pv-bill b{color:#FFC266;font-weight:800}
+  .pv-bill small{display:block;font-size:7.5px;font-weight:700;color:#9FB2BF;margin-top:1px}
+
+  /* note strip */
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 0 8px}
+  .note{border-top:1.5px solid var(--ink);padding-top:11px}
+  .note b{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  .note span{display:block;font-size:12px;line-height:1.55;font-weight:600;color:#5E564C;margin-top:5px}
+  footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0 36px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.55;font-weight:600;color:#7A7166}
+  footer a{color:var(--ink);font-weight:800;text-decoration-color:#BDB1A0;text-underline-offset:2px}
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .notes{grid-template-columns:1fr;gap:10px}
+    .hero{padding:40px 0 24px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .prev{height:188px;padding:16px}
+    .meta{padding:17px 17px 19px}
+    .meta h2{font-size:27px}
+    .toplink{padding:7px 10px;font-size:10px}
+    footer{padding-bottom:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="who">
+      <img src="assets/profile-circle.png" alt="Nikhil Lohia">
+      <div><b>Nikhil Lohia</b><span>Product case studies · 2026</span></div>
+    </div>
+    <a class="toplink" href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow"><i></i> Four case studies · four clickable features</span>
+    <h1>Four product ideas. <em>Try the feature.</em></h1>
+    <p class="lede">Each case study ships with a single-feature prototype — <b>not a full product</b>. No sign-in. No real bookings, streams, payments or language grading. Open any card and use the exact feature the brief proposes.</p>
+    <div class="hero-meta">
+      <span>4 live prototypes</span><span>Single feature each</span><span>Illustrative sample data</span><span>Independent concepts · not affiliated</span>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="The four prototypes">
+    <!-- ACCOUNT / AIRBNB -->
+    <a class="card ab" href="airbnb-real-stay/">
+      <div class="prev">
+        <div class="ph" aria-hidden="true"></div>
+        <div class="ab-panel">
+          <div class="pt"><b>Casa Lume · Lisbon</b><span>Real Stay · Verified</span></div>
+          <div class="ab-fact"><i>✓</i> Step-free from street; lift works</div>
+          <div class="ab-fact"><i>✓</i> Wifi: 312 Mbps measured</div>
+          <div class="ab-fact flag"><i>!</i> Noor · Separate beds — flag</div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="brandrow">
+          <span class="brand"><img src="assets/airbnb.svg" alt="">airbnb <span>/ Real Stay</span></span>
+          <span class="num">01 · Hospitality</span>
+        </div>
+        <h2>Real Stay</h2>
+        <p class="tag">Book the proof, <em>not just the promise.</em> A Reality Card, a shared must-have check, and a fast path when a verified fact is wrong.</p>
+        <div class="chips"><span>Reality Card</span><span>Group Fit</span><span>Fix it in 24h</span></div>
+        <div class="cta"><b>Open live prototype <span class="arrow"><i>→</i></span></b><span style="font-size:10px;font-weight:800;opacity:.62">Airbnb colors</span></div>
+      </div>
+    </a>
+
+    <!-- DUOLINGO -->
+    <a class="card duo" href="duolingo-speak-streak/">
+      <div class="prev">
+        <div class="duo-phone">
+          <div class="row"><span>⚡ 0 / 25 Energy</span><span>empty</span></div>
+          <div class="bar"><i></i></div>
+          <div class="duo-mid">
+            <span class="mic"><b>0:60</b><span>Speak</span></span>
+            <div class="q">Out of energy? Say something.<small>Lily · Madrid café · order a coffee</small></div>
+          </div>
+          <div class="plus">Speak 60s → +10 Energy · once a day</div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="brandrow">
+          <span class="brand"><img src="assets/duolingo.svg" alt="">duolingo <span>/ Speak Streak</span></span>
+          <span class="num">02 · Learning</span>
+        </div>
+        <h2>Speak Streak</h2>
+        <p class="tag">Out of energy? <em>Say something.</em> A 60-second call with Lily refills +10 Energy once a day — an added door, not a lock on the old exits.</p>
+        <div class="chips"><span>Speak-to-Refill</span><span>Daily 90s call</span><span>Can-Do Passport</span></div>
+        <div class="cta"><b>Open live prototype <span class="arrow"><i>→</i></span></b><span style="font-size:10px;font-weight:800;opacity:.62">Duolingo colors</span></div>
+      </div>
+    </a>
+
+    <!-- NETFLIX -->
+    <a class="card nx" href="netflix-tonight/">
+      <div class="prev">
+        <div class="nx-mini">
+          <div class="nhead"><span>Tonight · for Maya &amp; Sam</span><b>3 picks</b></div>
+          <div class="nx-row">
+            <div class="nx-pick p1"><span>Emily in Paris</span><i>34m</i></div>
+            <div class="nx-pick p2"><span>Black Mirror</span><i>52m</i></div>
+            <div class="nx-pick p3"><span>The Sea Beast</span><i>1h55</i></div>
+          </div>
+          <div class="nx-play"><span>▶ Play pick 1 <small>· 1 press</small></span><small>Happy to</small></div>
+          <div class="nreject"><span>Not for us → swap</span><em>Reject → remember</em></div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="brandrow">
+          <span class="brand"><img class="nl" src="assets/netflix.svg" alt="Netflix"><span>/ Tonight</span></span>
+          <span class="num">03 · Streaming</span>
+        </div>
+        <h2>Tonight</h2>
+        <p class="tag">Netflix knows what you like. <em>It still doesn’t know what tonight is.</em> Three context-aware picks, one press to play, and a “not for us” that’s remembered.</p>
+        <div class="chips"><span>3 picks with a why</span><span>Reject → swap</span><span>1 press to play</span></div>
+        <div class="cta"><b>Open live prototype <span class="arrow"><i>→</i></span></b><span style="font-size:10px;font-weight:800;opacity:.62">Netflix colors</span></div>
+      </div>
+    </a>
+
+    <!-- PRIME VIDEO -->
+    <a class="card pv" href="prime-video-prime-mode/">
+      <div class="prev">
+        <div class="pv-mini">
+          <div class="pv-toggle">
+            <div><b>Prime Mode</b><span>Only what your membership covers</span></div>
+            <span class="pv-sw" aria-hidden="true"></span>
+          </div>
+          <div class="pv-cards">
+            <div class="pv-tile"><span class="lab inc">Included</span><b>The Boys</b></div>
+            <div class="pv-tile"><span class="lab rent">Rent $3.99</span><b>The Wild Robot</b></div>
+            <div class="pv-tile"><span class="lab inc">Included</span><b>Reacher</b></div>
+          </div>
+          <div class="pv-bill"><span>Your Prime · extras this month<small>Rentals, purchases, channels</small></span><b>$8.98</b></div>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="brandrow">
+          <span class="brand"><img class="pv" src="assets/prime-video.svg" alt="Prime Video"><span>/ Prime Mode</span></span>
+          <span class="num">04 · Streaming &amp; retail</span>
+        </div>
+        <h2>Prime Mode</h2>
+        <p class="tag">Prime Video sells you everything. <em>Show members what they already paid for.</em> One toggle for included titles, plain price labels before every play, one clear bill for extras.</p>
+        <div class="chips"><span>Included by default</span><span>Plain price labels</span><span>Your Prime bill</span></div>
+        <div class="cta"><b>Open live prototype <span class="arrow"><i>→</i></span></b><span style="font-size:10px;font-weight:800;opacity:.62">Prime Video colors</span></div>
+      </div>
+    </a>
+  </section>
+
+  <section class="notes" aria-label="About these prototypes">
+    <div class="note"><b>One feature, not a site</b><span>Each demo isolates the proposed feature so you can click the exact mechanics — filters, swaps, labels, timers and totals.</span></div>
+    <div class="note"><b>Labelled, not dressed up</b><span>Titles, prices, timers, bills and personas are illustrative sample data. These are independent concepts, not affiliated with or endorsed by the brands.</span></div>
+    <div class="note"><b>Nothing real happens</b><span>No sign-in, no real booking, no video stream, no payment and no voice recording. Prototype state stays in your browser (and Tonight’s memory is saved locally).</span></div>
+  </section>
+
+  <footer>
+    <span>Independent portfolio prototypes by Nikhil Lohia · Airbnb Real Stay, Duolingo Speak Streak, Netflix Tonight, Prime Video Prime Mode.</span>
+    <span><a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a> · Single-feature demos, not full products · All data illustrative.</span>
+  </footer>
+</div>
+</body>
+</html>
