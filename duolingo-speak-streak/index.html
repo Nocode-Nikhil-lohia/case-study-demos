@@ -3,792 +3,781 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Speak Streak — Duolingo feature prototype — Nikhil Lohia</title>
+<title>Duolingo — Learn Spanish (concept prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --g:#58CC02; --gd:#2E8B00; --gl:#89E219; --gs:#EAF9D9; --ink:#2B2B2B; --mut:#6C6C6C;
-    --line:#E4ECDD; --sky:#1CB0F6; --gold:#FFC800; --red:#FF4B4B; --bg:#F7FBF3; --card:#FFFFFF;
+    --g:#58CC02; --gd:#46A302; --glight:#D7FFB8; --gsoft:#E5F8D5; --ink:#3C3C3C; --ink2:#4B4B4B; --mut:#777777; --mut2:#AFAFAF;
+    --line:#E5E5E5; --line2:#F0F0F0; --blue:#1CB0F6; --blued:#1899D6; --gold:#FFC800; --orange:#FF9600; --red:#FF4B4B; --redd:#E63B3B; --purple:#CE82FF;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--ink);background:
-    radial-gradient(720px 420px at 100% 0%,rgba(88,204,2,.13),transparent 65%),
-    radial-gradient(560px 400px at 0% 60%,rgba(28,176,246,.07),transparent 60%),var(--bg);
-    -webkit-font-smoothing:antialiased;min-height:100vh}
+  body{margin:0;font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer;color:inherit}
-  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-  [hidden]{display:none !important}
+  button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   a{color:inherit}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 28px;background:rgba(247,251,243,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(10px)}
-  .topbar .left{display:flex;align-items:center;gap:11px;min-width:0}
-  .topbar .left img{width:27px;height:27px;display:block}
-  .topbar .slash{color:#B9C4B0;font-weight:900}
-  .topbar .feat{font-size:12.5px;font-weight:900;letter-spacing:.01em;white-space:nowrap;color:var(--ink)}
-  .topbar .feat span{color:var(--gd);font-weight:800}
-  .topbar .right{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:800;color:var(--mut);white-space:nowrap}
-  .backlink{text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;font-size:11.5px;font-weight:900;color:var(--ink)}
-  .backlink:hover{border-color:var(--ink)}
-  .flag{display:inline-flex;align-items:center;gap:6px}
-  .flag i{width:6px;height:6px;border-radius:50%;background:var(--g);display:block}
-  .wrap{max-width:1200px;margin:0 auto;padding:32px 28px 24px}
-  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:22px}
-  .eyebrow{font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:var(--gd)}
-  h1{font-size:clamp(34px,4.5vw,54px);line-height:1.01;letter-spacing:-.03em;font-weight:900;margin:9px 0 0;max-width:850px;color:var(--ink)}
-  .mark{background:linear-gradient(180deg,transparent 55%,#FFE45C 55%);padding:0 5px;border-radius:4px}
-  .lede{font-size:15px;line-height:1.55;font-weight:700;color:#545454;max-width:790px;margin:13px 0 0}
-  .lede b{color:var(--ink);font-weight:900}
-  .hint{flex:none;max-width:252px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px 15px;font-size:12px;line-height:1.5;font-weight:700;color:var(--mut);box-shadow:0 10px 26px rgba(64,96,40,.07)}
-  .hint b{display:block;color:var(--ink);font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px;font-weight:900}
-  .layout{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
-  /* stage + phone */
-  .stage{position:relative;border-radius:28px;padding:24px 18px 16px;background:linear-gradient(158deg,#65D80B 0%,#4FC400 55%,#3DAE00 100%);box-shadow:0 22px 48px rgba(60,130,0,.24);overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:12px}
-  .stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 1.6px,transparent 1.6px);background-size:20px 20px;opacity:.7;pointer-events:none}
-  .stage:after{content:"";position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;border:30px solid rgba(255,255,255,.1);pointer-events:none}
-  .phone{position:relative;z-index:2;width:360px;max-width:100%;border-radius:46px;padding:9px;background:#1F2A16;box-shadow:0 26px 50px rgba(20,60,0,.36),inset 0 0 0 1.5px rgba(255,255,255,.14)}
-  .screen{border-radius:38px;background:#fff;overflow:hidden;min-height:702px;display:flex;flex-direction:column;position:relative}
-  .pstatus{display:flex;justify-content:space-between;align-items:center;padding:13px 22px 2px;font-size:11.5px;font-weight:900;color:#3C3C3C;letter-spacing:.01em}
-  .pstatus .sig{display:flex;align-items:center;gap:5px;font-size:10px;color:#707070}
-  .pstatus .sig i{display:inline-block;width:14px;height:8px;border:1.5px solid #707070;border-radius:2px;position:relative}
-  .pstatus .sig i:after{content:"";position:absolute;left:1px;top:1px;bottom:1px;width:8px;background:#707070;border-radius:1px}
-  .appbar{display:flex;justify-content:space-between;align-items:center;padding:7px 18px 5px;gap:8px}
-  .coursepill{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:900;color:#4A4A4A;border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;background:#FBFDF9}
-  .coursepill img{width:17px;height:17px}
-  .streak{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;color:#FF8000;background:#FFF4DC;border:1.5px solid #FFE0A3;border-radius:999px;padding:5px 10px;white-space:nowrap}
-  .pscroll{padding:8px 17px 17px;display:flex;flex-direction:column;gap:11px;flex:1}
-  .energy{background:#F8FCF4;border:2px solid var(--line);border-radius:18px;padding:10px 12px 11px}
-  .erow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#3D3D3D}
-  .erow .epill{font-size:9px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:#F0F0F0;color:#777}
-  .erow .epill.ok{background:var(--gs);color:var(--gd)}
-  .erow .epill.ready{background:#FFF3CC;color:#8A6000}
-  .ebar{position:relative;height:13px;border-radius:99px;background:#E7EFE1;margin-top:8px;overflow:hidden}
-  .ebar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#58CC02,#89E219);transition:width .7s cubic-bezier(.2,.8,.2,1)}
-  .ebar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 2px),rgba(255,255,255,.75) calc(20% - 2px),rgba(255,255,255,.75) 20%);pointer-events:none}
-  .esub{font-size:10.5px;font-weight:800;color:#7B8574;margin-top:6px;line-height:1.35}
-  .ph1{font-size:25px;line-height:1.06;font-weight:900;letter-spacing:-.02em;margin:3px 0 0;color:#2B2B2B}
-  .ph1 .hl{color:var(--gd)}
-  .lilybox{background:#F8FCF4;border:2px solid var(--line);border-radius:20px;padding:11px 11px 12px}
-  .lilyhead{display:flex;align-items:center;gap:9px}
-  .lav{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#58CC02,#2E8B00);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex:none;box-shadow:0 3px 0 #2A7B00}
-  .lav.sky{background:linear-gradient(145deg,#45C7FF,#1C8FD6);box-shadow:0 3px 0 #1377B4}
-  .lilyhead b{display:block;font-size:13.5px;font-weight:900;line-height:1.1}
-  .lilyhead span{display:block;font-size:10px;font-weight:800;color:#7B8574;margin-top:2px}
-  .bubble{background:#fff;border:2px solid var(--line);border-radius:4px 16px 16px 16px;padding:9px 11px;margin-top:9px;font-size:15px;font-weight:900;line-height:1.25;color:#2B2B2B}
-  .bubble small{display:block;font-size:10.5px;font-weight:800;color:#737D6C;margin-top:5px;line-height:1.45}
-  .micwrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 1px}
-  .mic{width:112px;height:112px;border-radius:50%;border:none;background:var(--g);border-bottom:6px solid #46A302;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 10px 22px rgba(88,204,2,.28);transition:transform .12s ease,filter .15s ease;position:relative}
-  .mic:hover{filter:brightness(1.04)}
-  .mic:active{transform:translateY(2px);border-bottom-width:4px}
-  .mic .mt{font-size:24px;font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .mic .ml{font-size:9.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-  .mic:disabled{background:#E3E9DE;border-bottom-color:#C9D2C2;color:#98A28F;box-shadow:none;cursor:not-allowed;filter:none}
-  .micsub{font-size:10px;font-weight:800;color:#7B8574;text-align:center;line-height:1.4}
-  .pbtn{width:100%;border:none;border-radius:14px;background:var(--g);border-bottom:4px solid #46A302;color:#fff;font-size:13px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;padding:11px 12px 9px;line-height:1.2;transition:filter .15s ease,transform .1s ease}
-  .pbtn:hover{filter:brightness(1.04)}
-  .pbtn:active{transform:translateY(2px);border-bottom-width:2px}
-  .pbtn small{display:block;font-size:8.5px;font-weight:900;letter-spacing:.08em;opacity:.9;margin-top:2px}
-  .pbtn.sky{background:var(--sky);border-bottom-color:#1387C4}
-  .pbtn.gold{background:var(--gold);border-bottom-color:#D9A400;color:#4A3700}
-  .pbtn:disabled{background:#E3E9DE;border-bottom-color:#C9D2C2;color:#8E9885;cursor:not-allowed;filter:none}
-  .plink{background:none;border:none;padding:6px 4px;font-size:11.5px;font-weight:900;color:#5E6B56;text-decoration:underline;text-underline-offset:2px;text-align:center}
-  .plink:hover{color:var(--gd)}
-  .pexits{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;font-size:9.5px;font-weight:800;color:#8A9482;margin-top:1px}
-  .pexits button{border:1.5px solid var(--line);background:#FBFDF9;border-radius:999px;padding:4px 8px;font-size:9.5px;font-weight:900;color:#5B6654}
-  .pexits button:hover{border-color:#B5C2AB;color:var(--ink)}
-  .pexits b{color:#5B6654;font-weight:900;margin-left:2px}
-  .exittoast{font-size:10px;line-height:1.4;font-weight:800;color:#0D6B8F;background:#EAF7FE;border:1.5px solid #C6E8F9;border-radius:10px;padding:7px 9px;margin-top:2px}
-  .pnote{font-size:10px;line-height:1.45;font-weight:700;color:#8A9482;text-align:center;margin:0}
-  /* call phase */
-  .calltop{background:#F3FBEC;border:2px solid #D8ECC8;border-radius:20px;padding:12px 12px 13px;display:flex;align-items:center;gap:10px}
-  .calltop .ring{position:relative;flex:none}
-  .calltop .ring:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(88,204,2,.4);animation:pulse 1.4s ease-out infinite}
-  @keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
-  .calltop .ctxt{flex:1;min-width:0}
-  .calltop b{display:block;font-size:13px;font-weight:900;line-height:1.15}
-  .calltop span{display:block;font-size:10px;font-weight:800;color:#6F7C67;margin-top:2px}
-  .calltimer{text-align:right;flex:none}
-  .calltimer b{font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--gd);font-variant-numeric:tabular-nums}
-  .calltimer span{font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#88937F;margin-top:3px}
-  .taskbox{background:#FFF8E0;border:2px solid #F4E1A6;border-radius:14px;padding:8px 10px;font-size:11px;line-height:1.45;font-weight:800;color:#6E5400}
-  .taskbox b{font-weight:900;color:#4D3B00}
-  .transcript{display:flex;flex-direction:column;gap:8px;min-height:130px;flex:1}
-  .tline{max-width:88%;border-radius:16px;padding:8px 11px;font-size:12.5px;font-weight:800;line-height:1.35;animation:pop .2s ease both}
-  .tline.lily{background:#F1F8FF;border:2px solid #D6EBFA;border-radius:4px 16px 16px 16px;color:#28404F;align-self:flex-start}
-  .tline.you{background:var(--gs);border:2px solid #CFEAB6;border-radius:16px 4px 16px 16px;color:#2C4A15;align-self:flex-end}
-  .tline small{display:block;font-size:8.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.62;margin-bottom:2px}
-  @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-  .speaking{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#6C7B62;min-height:18px}
-  .speaking i{width:3px;border-radius:99px;background:var(--g);display:block;animation:eq .9s ease-in-out infinite}
-  .speaking i:nth-child(1){height:7px;animation-delay:0s}.speaking i:nth-child(2){height:13px;animation-delay:.15s}.speaking i:nth-child(3){height:9px;animation-delay:.3s}.speaking i:nth-child(4){height:14px;animation-delay:.45s}.speaking i:nth-child(5){height:6px;animation-delay:.6s}
-  @keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.15)}}
-  /* type phase */
-  .typefield{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 12px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);background:#FBFDF9;resize:none;min-height:82px;line-height:1.45}
-  .typefield::placeholder{color:#9AA792;font-weight:700}
-  .typefield:focus{border-color:var(--sky);background:#fff;outline:none}
-  /* feedback */
-  .rewardbox{display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,#F0FFDF,#E4F8CC);border:2px solid #C5E9A4;border-radius:18px;padding:11px 12px}
-  .rewardbox .rnum{width:46px;height:46px;border-radius:14px;background:var(--g);border-bottom:4px solid #46A302;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex:none}
-  .rewardbox b{display:block;font-size:14.5px;font-weight:900;line-height:1.15;color:#26410F}
-  .rewardbox span{display:block;font-size:10.5px;font-weight:800;color:#5C7449;margin-top:2px;line-height:1.4}
-  .saidbox{background:#F8FCF4;border:2px solid var(--line);border-radius:16px;padding:10px 11px}
-  .saidbox .stag{display:block;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7E8C73;margin-bottom:4px}
-  .saidbox p{margin:0;font-size:12.5px;font-weight:800;line-height:1.45;color:#33402C;white-space:pre-wrap;word-break:break-word}
-  .correction{background:#FFF9E6;border:2px solid #F2DF9E;border-radius:16px;padding:11px 12px}
-  .correction .cstag{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;background:#FFE45C;color:#5B4600;border-radius:999px;padding:3px 7px;margin-bottom:6px}
-  .correction b{display:block;font-size:13px;font-weight:900;line-height:1.25;color:#4E3B00}
-  .correction p{margin:4px 0 0;font-size:11.5px;line-height:1.5;font-weight:800;color:#6B5719}
-  .pstatus .streakmini{font-size:10.5px;font-weight:900;color:#6E7C65}
-  /* side */
-  .side{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:19px 20px 20px;box-shadow:0 12px 30px rgba(70,100,45,.06)}
-  .kicker{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--gd)}
-  h2.cardh{font-size:24px;letter-spacing:-.025em;line-height:1.08;margin:5px 0 0;font-weight:900;color:var(--ink)}
-  h2.cardh .hl{background:linear-gradient(180deg,transparent 55%,#FFE45C 55%);padding:0 4px;border-radius:3px}
-  .sub{font-size:12.5px;line-height:1.55;font-weight:700;color:#616E5A;margin:8px 0 0}
-  .sub b{color:var(--ink);font-weight:900}
-  .checklist{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-  .checklist li{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;background:#FBFDF9;transition:background .2s ease,border-color .2s ease}
-  .checklist li .num{width:23px;height:23px;border-radius:50%;background:#EEF3EA;color:#86937D;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
-  .checklist li b{display:block;font-size:12.5px;font-weight:900;line-height:1.25;color:#3D4837}
-  .checklist li span{display:block;font-size:10.5px;font-weight:700;line-height:1.42;color:#778270;margin-top:1px}
-  .checklist li.active{border-color:#A6E06B;background:#F3FBEA}
-  .checklist li.active .num{background:var(--g);color:#fff}
-  .checklist li.done{border-color:#D4EBC0;background:#F7FCF2}
-  .checklist li.done .num{background:var(--gs);color:var(--gd)}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .chip{font-size:10px;font-weight:900;border:1.5px solid var(--line);border-radius:999px;padding:5px 9px;color:#5C6955;background:#FBFDF9}
-  .progressline{margin-top:12px;font-size:11px;line-height:1.5;font-weight:800;color:#5E6B56;background:#F5FAF0;border:1.5px dashed #D6E4CB;border-radius:12px;padding:9px 11px}
-  .progressline b{color:var(--gd);font-weight:900}
-  .sidegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
-  .sidegrid .card{display:flex;flex-direction:column;min-width:0}
-  /* passport */
-  .stamps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
-  .stamp{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;background:#FBFDF9;border:1.5px solid var(--line);border-radius:13px;padding:9px 9px 10px;min-height:96px;transition:border-color .15s ease,transform .15s ease}
-  .stamp:hover{border-color:#C9D9BC;transform:translateY(-1px)}
-  .stamp .seal{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:2px dashed #C8D3BF;color:#B2BEAA;background:#fff}
-  .stamp b{display:block;font-size:10.5px;font-weight:900;line-height:1.3;color:#4A5643}
-  .stamp small{display:block;font-size:8.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#9AA592;margin-top:auto}
-  .stamp.unlocked{background:#FFF9E3;border-color:#F0DA9A}
-  .stamp.unlocked .seal{border:2px solid #E2A600;background:var(--gold);color:#4A3700}
-  .stamp.unlocked b{color:#3D3000}
-  .stamp.unlocked small{color:#9B7B12}
-  .stampnote{margin:10px 0 0;font-size:10.5px;line-height:1.45;font-weight:700;color:#778270;min-height:30px}
-  .digymeta{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:10px;font-weight:800;color:#7B8574}
-  .digymeta i{width:6px;height:6px;border-radius:50%;background:var(--g);display:block}
-  /* daily */
-  .dailycounter{display:flex;align-items:center;gap:9px;margin-top:12px;background:#F8FCF4;border:1.5px solid var(--line);border-radius:13px;padding:9px 10px}
-  .dailycounter .dfire{width:32px;height:32px;border-radius:10px;background:#FFF1D6;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
-  .dailycounter b{display:block;font-size:11.5px;font-weight:900;line-height:1.2;color:#3D4837}
-  .dailycounter span{display:block;font-size:9.5px;font-weight:800;color:#7B8574;margin-top:2px}
-  .dailybtn{width:100%;margin-top:11px;border:none;border-radius:12px;background:var(--sky);border-bottom:4px solid #1387C4;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.02em;padding:10px 10px 8px;text-transform:uppercase}
-  .dailybtn:hover{filter:brightness(1.04)}
-  .dailybtn:disabled{background:#E3E9DE;border-bottom-color:#C9D2C2;color:#8E9885;cursor:not-allowed;filter:none}
-  .dailynote{font-size:10px;line-height:1.45;font-weight:700;color:#8A9482;margin:9px 0 0}
-  .stagecap{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px;font-size:9.5px;line-height:1.4;font-weight:800;color:rgba(255,255,255,.9)}
-  .resetdemo{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 10px;font-size:9.5px;font-weight:900;white-space:nowrap}
-  .resetdemo:hover{background:rgba(255,255,255,.24)}
-  /* modal */
-  .overlay{position:fixed;inset:0;background:rgba(23,38,12,.55);backdrop-filter:blur(4px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+  [hidden]{display:none !important}
+  img{display:block}
+  .btn3d{border:none;border-radius:16px;background:var(--g);box-shadow:0 5px 0 var(--gd);color:#fff;font-weight:900;font-size:15px;letter-spacing:.03em;text-transform:uppercase;padding:14px 20px 13px;transition:transform .08s ease,box-shadow .08s ease,filter .12s ease}
+  .btn3d:hover{filter:brightness(1.03)}
+  .btn3d:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gd)}
+  .btn3d.blue{background:var(--blue);box-shadow:0 5px 0 var(--blued)}
+  .btn3d.blue:active{box-shadow:0 2px 0 var(--blued)}
+  .btn3d.white{background:#fff;color:var(--blue);box-shadow:0 3px 0 var(--line);border:2px solid var(--line);text-transform:none;letter-spacing:0;font-size:14px;padding:10px 16px}
+  .btn3d.white:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+  .btn3d[disabled]{background:#E5E5E5;box-shadow:0 5px 0 #CFCFCF;color:#AFAFAF;cursor:not-allowed;filter:none}
+  /* ---------- sidebar ---------- */
+  .side{position:fixed;left:0;top:0;bottom:0;width:256px;background:#fff;border-right:2px solid var(--line);padding:22px 16px 18px;display:flex;flex-direction:column;z-index:30}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none;padding:0 8px 20px}
+  .logo img{width:38px;height:38px}
+  .logo b{color:var(--g);font-size:26px;font-weight:900;letter-spacing:-.05em}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .navitem{display:flex;align-items:center;gap:13px;border:none;background:transparent;border-radius:12px;padding:11px 12px;font-size:15px;font-weight:800;color:var(--ink2);text-align:left;letter-spacing:.01em;width:100%}
+  .navitem svg{flex:none}
+  .navitem:hover{background:#F7F7F7}
+  .navitem.active{background:var(--gsoft);color:#2E7D0F}
+  .navitem.active svg{color:var(--g)}
+  .sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:2px solid var(--line2)}
+  .sidefoot a,.sidefoot button{border:none;background:transparent;text-align:left;font-family:inherit;font-size:12px;font-weight:800;color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:8px;display:block}
+  .sidefoot a:hover,.sidefoot button:hover{background:#F7F7F7;color:var(--ink)}
+  /* ---------- layout ---------- */
+  .wrap{margin-left:256px;display:flex;justify-content:center;gap:40px;padding:26px 32px 90px;align-items:flex-start}
+  .main{width:100%;max-width:600px;min-width:0}
+  .rail{width:330px;flex:none;position:sticky;top:26px;display:flex;flex-direction:column;gap:14px}
+  .mobtop{display:none}
+  /* right rail */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{border:2px solid var(--line);border-radius:14px;padding:8px 6px 7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:900;background:#fff;cursor:pointer}
+  .stat:hover{border-color:#CFCFCF}
+  .stat .em{font-size:16px;line-height:1}
+  .stat.streak{color:var(--orange)} .stat.energy{color:#2E8A00} .stat.gems{color:#1C8FD6}
+  .stat small{font-size:11px;font-weight:800;color:var(--mut);margin-left:1px}
+  .card{border:2px solid var(--line);border-radius:18px;padding:16px 16px 15px;background:#fff}
+  .cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+  .cardhead b{font-size:17px;font-weight:900}
+  .cardhead span{font-size:12px;font-weight:900;color:var(--blue)}
+  .quest{display:flex;align-items:center;gap:11px;padding:9px 0}
+  .quest + .quest{border-top:2px solid var(--line2)}
+  .qicon{width:38px;height:38px;border-radius:11px;background:var(--line2);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+  .quest.done .qicon{background:var(--gsoft)}
+  .qbody{flex:1;min-width:0}
+  .qbody b{display:block;font-size:13.5px;font-weight:800;line-height:1.25}
+  .qbody span{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-top:1px}
+  .qbar{height:12px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+  .qbar i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .3s ease}
+  .qbar i.blue{background:var(--blue)}
+  .qstart{border:none;border-radius:10px;background:var(--blue);box-shadow:0 3px 0 var(--blued);color:#fff;font-family:inherit;font-size:11px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;padding:8px 10px 7px;white-space:nowrap}
+  .qstart:active{transform:translateY(2px);box-shadow:0 1px 0 var(--blued)}
+  .qdone{font-size:11px;font-weight:900;color:var(--g);white-space:nowrap}
+  .league{display:flex;align-items:center;gap:11px}
+  .league .badge{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#2ec27e,#0f8a57);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+  .league b{display:block;font-size:13.5px;font-weight:900}
+  .league span{display:block;font-size:11.5px;font-weight:700;color:var(--mut)}
+  /* ---------- path ---------- */
+  .mob-quests{display:none}
+  .unit{border-radius:16px;background:var(--g);box-shadow:0 5px 0 var(--gd);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+  .unit small{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.88}
+  .unit b{display:block;font-size:21px;font-weight:900;letter-spacing:-.01em;margin-top:2px;line-height:1.1}
+  .unit button{border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;border-radius:11px;padding:8px 12px;font-family:inherit;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+  .unit button:hover{background:rgba(255,255,255,.26)}
+  .path{display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:20px}
+  .node{position:relative;width:86px;height:86px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .1s ease,filter .15s ease}
+  .node:active{transform:translateY(4px)}
+  .node.done{background:#FFC800;box-shadow:0 6px 0 #E0A400,inset 0 -6px 0 rgba(0,0,0,.08);color:#fff}
+  .node.current{background:var(--g);box-shadow:0 7px 0 var(--gd);color:#fff}
+  .node.current:after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid rgba(88,204,2,.25);animation:ring 1.8s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.16);opacity:0}}
+  .node.locked{background:#E5E5E5;box-shadow:0 6px 0 #CFCFCF;color:#AFAFAF;cursor:default}
+  .node.locked:active{transform:none}
+  .node .start{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#fff;border:2px solid var(--line);color:var(--g);font-size:10px;font-weight:900;letter-spacing:.1em;padding:3px 10px;border-radius:10px 10px 10px 2px;white-space:nowrap;box-shadow:0 2px 0 var(--line)}
+  .nodelabel{margin-top:-6px;font-size:13px;font-weight:800;color:var(--ink2)}
+  .pathrow{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .pathrow.p1{margin-left:-150px}.pathrow.p2{margin-left:110px}.pathrow.p3{margin-left:-70px}.pathrow.p4{margin-left:150px}.pathrow.p5{margin-left:0}.pathrow.p6{margin-left:170px}
+  .chest{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px}
+  .chest .box{width:74px;height:60px;border-radius:14px;background:linear-gradient(180deg,#FFD84D,#FFB800);box-shadow:0 5px 0 #D99A00;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .chest span{font-size:12px;font-weight:900;color:var(--mut)}
+  /* profile */
+  .profile{display:flex;flex-direction:column;gap:20px}
+  .phead{display:flex;align-items:center;gap:16px}
+  .pav{width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#58CC02,#2E8B00);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;flex:none}
+  .phead h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
+  .phead p{margin:3px 0 0;font-size:13.5px;font-weight:700;color:var(--mut)}
+  .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pstat{border:2px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+  .pstat b{display:block;font-size:20px;font-weight:900}
+  .pstat span{display:block;font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+  .psection b.sec{display:block;font-size:19px;font-weight:900}
+  .psection p.sect{margin:3px 0 12px;font-size:13px;font-weight:700;color:var(--mut);line-height:1.45}
+  .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .stamp{border:2px solid var(--line);border-radius:16px;background:#fff;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-family:inherit}
+  .stamp:hover{border-color:#CFCFCF}
+  .medal{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#EFEFEF;color:#C4C4C4;border:3px solid #E0E0E0}
+  .stamp.unlocked .medal{background:radial-gradient(circle at 35% 30%,#FFE873,#FFC800 55%,#E6A800);color:#7A5A00;border-color:#FFD84D;box-shadow:0 4px 0 #D99A00}
+  .stamp b{font-size:11.5px;font-weight:800;line-height:1.25;color:var(--ink2)}
+  .stamp small{font-size:9.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
+  .stamp.unlocked small{color:#C08A00}
+  .stampnote{font-size:12.5px;font-weight:700;color:var(--mut);line-height:1.45;margin:12px 0 0;min-height:20px}
+  /* ---------- energy sheet ---------- */
+  .overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.5)}
   .overlay.open{display:flex}
-  .modal{background:#fff;border-radius:24px;max-width:470px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(15,40,0,.35);border:2px solid #E4F0DA}
-  .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1.5px solid var(--line)}
-  .mhead h3{font-size:23px;font-weight:900;letter-spacing:-.025em;line-height:1.1;margin:4px 0 0}
-  .mhead p{margin:6px 0 0;font-size:11.5px;line-height:1.5;font-weight:700;color:var(--mut)}
-  .x{border:1.5px solid var(--line);background:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;color:var(--ink);flex:none;font-weight:900;line-height:1}
-  .mbody{padding:15px 20px 20px}
-  .dprogress{display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:900;color:#5E6B56;margin-bottom:12px}
-  .dprogress .dbar{flex:1;height:9px;border-radius:99px;background:#EAF1E4;overflow:hidden}
-  .dprogress .dbar i{display:block;height:100%;width:0%;background:var(--sky);border-radius:99px;transition:width .3s ease}
-  .dtimer{font-variant-numeric:tabular-nums;color:#1C8FD6}
-  .dlily{display:flex;align-items:center;gap:9px;margin-bottom:9px}
-  .dlily b{display:block;font-size:12.5px;font-weight:900}
-  .dlily span{display:block;font-size:10px;font-weight:800;color:#7B8574}
-  .dbubble{background:#F1F8FF;border:2px solid #D6EBFA;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:14px;font-weight:900;line-height:1.3;color:#28404F;margin-bottom:10px}
-  .dbubble small{display:block;font-size:10px;font-weight:800;color:#69808F;margin-top:4px}
-  .duser{background:var(--gs);border:2px solid #CFEAB6;border-radius:16px 4px 16px 16px;padding:9px 11px;font-size:13px;font-weight:800;line-height:1.35;color:#2C4A15;margin:0 0 10px}
-  .dusers{display:flex;flex-direction:column;gap:7px}
-  .dbtn{width:100%;border:none;border-radius:13px;background:var(--sky);border-bottom:4px solid #1387C4;color:#fff;font-size:12.5px;font-weight:900;letter-spacing:.02em;padding:11px 12px 9px;text-transform:uppercase}
-  .dbtn:hover{filter:brightness(1.04)}
-  .dnote{font-size:10px;line-height:1.45;font-weight:700;color:#8A9482;margin:9px 0 0}
-  .donebox{text-align:center;padding:8px 0 2px}
-  .donebox .big{width:66px;height:66px;border-radius:50%;background:var(--g);border-bottom:5px solid #46A302;color:#fff;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 11px}
-  .donebox h4{font-size:23px;font-weight:900;letter-spacing:-.02em;margin:0 0 5px}
-  .donebox p{font-size:12px;line-height:1.55;font-weight:700;color:#616E5A;margin:0 0 13px}
+  .sheet{width:100%;max-width:460px;background:#fff;border-radius:24px;padding:22px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:92vh;overflow:auto;animation:pop .18s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .sheettop{display:flex;justify-content:flex-end;margin:-4px -4px 0 0}
+  .xbtn{border:none;background:transparent;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mut2)}
+  .xbtn:hover{background:var(--line2);color:var(--ink)}
+  .bolt{width:84px;height:84px;border-radius:50%;background:#FFF6D6;border:4px solid #FFE38A;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:38px}
+  .sheet h2{font-size:23px;font-weight:900;text-align:center;margin:0 0 4px;letter-spacing:-.01em}
+  .sheet .ssub{font-size:13.5px;font-weight:700;color:var(--mut);text-align:center;line-height:1.45;margin:0 0 16px}
+  .opt{width:100%;display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px 14px;margin-top:10px;text-align:left;font-family:inherit;position:relative}
+  .opt b{display:block;font-size:15px;font-weight:900;line-height:1.2}
+  .opt span{display:block;font-size:11.5px;font-weight:700;opacity:.85;margin-top:2px;line-height:1.35}
+  .opt .ic{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;background:rgba(255,255,255,.22)}
+  .opt .right{margin-left:auto;font-size:12px;font-weight:900;white-space:nowrap;flex:none}
+  .opt.primary{background:var(--g);box-shadow:0 5px 0 var(--gd);color:#fff;border:none}
+  .opt.primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gd)}
+  .opt.primary .right{background:rgba(0,0,0,.18);padding:5px 9px;border-radius:999px}
+  .opt.white{background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);color:var(--blue)}
+  .opt.white b{color:var(--blue)}
+  .opt.white:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+  .opt.gold{background:#fff;border:2px solid #FFE38A;box-shadow:0 3px 0 #FFE38A;color:#B07A00}
+  .opt.gold b{color:#B07A00}
+  .opt .lilydot{width:40px;height:40px;border-radius:50%;background:#E8F6FF;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+  .nospeak{display:block;width:100%;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:var(--mut2);padding:12px 0 0;text-align:center}
+  .nospeak:hover{color:var(--mut)}
+  /* ---------- full screen lesson / call overlay ---------- */
+  .stage{position:fixed;inset:0;z-index:90;background:#0E1B14;display:none;flex-direction:column;align-items:center;padding:0}
+  .stage.open{display:flex}
+  .stageinner{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;position:relative;background:linear-gradient(170deg,#1C3B2A 0%,#12281D 55%,#0D1B14 100%);color:#fff;overflow:hidden}
+  .stageinner.exercise{background:#fff;color:var(--ink)}
+  .stageinner.light{background:#fff;color:var(--ink)}
+  .stop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 8px}
+  .stop .spacer{flex:1}
+  .callchip{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8);background:rgba(255,255,255,.12);border-radius:999px;padding:6px 11px}
+  .calltimer{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 11px}
+  .lilywrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 20px 6px;flex:none}
+  .lilyface{width:150px;height:150px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#DDF4FF,#B8E7FF);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.3);animation:breathe 3.4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  .lilyface svg{width:100%;height:100%;display:block}
+  .lilyname{font-size:19px;font-weight:900;letter-spacing:-.01em}
+  .lilysub{font-size:11.5px;font-weight:800;color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:uppercase;margin-top:-5px}
+  .taskchip{margin:12px 18px 0;background:#FFF4C7;color:#6B4E00;border-radius:13px;padding:9px 12px;font-size:12.5px;font-weight:800;line-height:1.4;text-align:center;flex:none}
+  .taskchip b{font-weight:900}
+  .chat{flex:1;overflow-y:auto;padding:14px 18px 8px;display:flex;flex-direction:column;gap:8px}
+  .bubble{max-width:86%;border-radius:18px;padding:10px 13px;font-size:14.5px;font-weight:800;line-height:1.35;animation:pop2 .2s ease both}
+  .bubble.lily{background:rgba(255,255,255,.14);color:#fff;border-bottom-left-radius:5px;align-self:flex-start}
+  .bubble.you{background:var(--g);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+  .bubble small{display:block;font-size:9.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:2px}
+  @keyframes pop2{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .speaking{display:flex;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.72);min-height:22px}
+  .speaking i{width:3px;border-radius:99px;background:var(--g);display:block;animation:eq .9s ease-in-out infinite}
+  .speaking i:nth-child(1){height:7px}.speaking i:nth-child(2){height:13px;animation-delay:.15s}.speaking i:nth-child(3){height:9px;animation-delay:.3s}.speaking i:nth-child(4){height:14px;animation-delay:.45s}.speaking i:nth-child(5){height:6px;animation-delay:.6s}
+  @keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.15)}}
+  .callfoot{padding:10px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;flex:none}
+  .callfoot .btn3d{width:100%}
+  .calllinks{display:flex;justify-content:center;gap:18px}
+  .linkbtn{border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:rgba(255,255,255,.75);text-decoration:underline;text-underline-offset:2px;padding:4px 0}
+  .linkbtn:hover{color:#fff}
+  .linkbtn.dark{color:var(--mut)}
+  .linkbtn.dark:hover{color:var(--ink)}
+  /* exercise (type) */
+  .topbar{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
+  .topbar .xbtn{color:var(--mut)}
+  .pbar{flex:1;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+  .pbar i{display:block;height:100%;width:40%;background:var(--g);border-radius:99px}
+  .exbody{flex:1;overflow-y:auto;padding:14px 20px 10px;display:flex;flex-direction:column;gap:14px}
+  .exbody h2{font-size:24px;font-weight:900;line-height:1.15;margin:0;letter-spacing:-.01em}
+  .exlily{display:flex;align-items:center;gap:10px}
+  .exlily .lilyface{width:46px;height:46px;box-shadow:none;background:#E8F6FF;animation:none;flex:none}
+  .exlily b{display:block;font-size:13px;font-weight:900}
+  .exlily span{display:block;font-size:11.5px;font-weight:700;color:var(--mut)}
+  .exbubble{background:#F1F8FF;border:2px solid #D6EBFA;border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:16px;font-weight:900;line-height:1.3;color:#28404F}
+  .exbubble small{display:block;font-size:11px;font-weight:700;color:#5E7A8C;margin-top:4px}
+  .typefield{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;resize:none;min-height:110px;line-height:1.45}
+  .typefield:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(28,176,246,.18)}
+  .typehint{font-size:12px;font-weight:700;color:var(--mut2);margin:0;line-height:1.45}
+  .exfoot{padding:12px 18px 24px;display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--line2);flex:none}
+  .exfoot .btn3d{width:100%}
+  /* feedback */
+  .fb{flex:1;overflow-y:auto;padding:26px 22px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .fbicon{width:84px;height:84px;border-radius:50%;background:var(--gsoft);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 0 0 10px #F3FCEB}
+  .fb h2{font-size:26px;font-weight:900;margin:4px 0 0;letter-spacing:-.01em;color:var(--ink)}
+  .fb .fbsub{margin:0;font-size:14px;font-weight:700;color:var(--mut);line-height:1.45}
+  .reward{display:inline-flex;align-items:center;gap:8px;background:#FFF6D6;border:2px solid #FFE38A;color:#7A5A00;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:900}
+  .said{width:100%;text-align:left;background:#F7F7F7;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+  .said small{display:block;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+  .said p{margin:0;font-size:14.5px;font-weight:800;line-height:1.45;color:var(--ink)}
+  .tip{width:100%;text-align:left;background:#FFF9E6;border:2px solid #F2DF9E;border-radius:16px;padding:12px 14px}
+  .tip b{display:block;font-size:13.5px;font-weight:900;color:#4E3B00}
+  .tip p{margin:3px 0 0;font-size:13px;font-weight:700;line-height:1.5;color:#6B5719}
+  .fbfoot{padding:10px 20px 24px;flex:none;width:100%}
+  .fbfoot .btn3d{width:100%}
+  /* daily modal */
+  .daily{width:100%;max-width:440px;background:#fff;border-radius:24px;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .18s ease}
+  .dhead{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .dhead h3{font-size:21px;font-weight:900;margin:0;letter-spacing:-.01em}
+  .dhead p{margin:4px 0 0;font-size:12.5px;font-weight:700;color:var(--mut);line-height:1.45}
+  .dbody{padding:14px 20px 22px;display:flex;flex-direction:column;gap:10px}
+  .dprog{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:900;color:var(--mut)}
+  .dbar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+  .dbar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .25s ease}
+  .dtimer{font-variant-numeric:tabular-nums;color:var(--blued)}
+  .dusers{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .duser{background:var(--g);color:#fff;border-radius:16px 4px 16px 16px;padding:9px 12px;font-size:13.5px;font-weight:800;max-width:86%;line-height:1.35}
+  .duser small{display:block;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:1px}
+  .dlily{display:flex;align-items:center;gap:9px;margin-top:2px}
+  .dlily .lav{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#E8F6FF;flex:none}
+  .dlily .lav svg{width:100%;height:100%;display:block}
+  .dlily b{display:block;font-size:13px;font-weight:900}
+  .dlily span{display:block;font-size:11px;font-weight:700;color:var(--mut)}
+  .dbubble{background:#F1F8FF;border:2px solid #D6EBFA;border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:15.5px;font-weight:900;line-height:1.3;color:#28404F}
+  .dbubble small{display:block;font-size:11px;font-weight:700;color:#5E7A8C;margin-top:4px}
+  .dbody .btn3d{width:100%}
+  .dfootnote{margin:0;font-size:11px;font-weight:700;color:var(--mut2);line-height:1.45;text-align:center}
+  .donebox{text-align:center;padding:8px 4px 2px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .donebox .ringicon{width:78px;height:78px;border-radius:50%;background:var(--gsoft);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 0 9px #F3FCEB}
+  .donebox h4{font-size:22px;font-weight:900;margin:2px 0 0}
+  .donebox p{font-size:13px;font-weight:700;color:var(--mut);line-height:1.5;margin:0}
   .donebox p b{color:var(--ink);font-weight:900}
-  footer{max-width:1200px;margin:0 auto;padding:6px 28px 32px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.5;font-weight:700;color:#8A9482}
-  footer a{color:var(--ink);font-weight:900;text-decoration-color:#B9C8AE;text-underline-offset:2px}
-  @media (max-width:1000px){
-    .layout{grid-template-columns:1fr}
-    .stage{max-width:440px;margin:0 auto;width:100%}
-    .side{max-width:760px;margin:0 auto;width:100%}
-    .intro{flex-direction:column;align-items:flex-start}
-    .hint{max-width:none}
+  .donebox .btn3d{width:100%;margin-top:4px}
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:120;background:#3C3C3C;color:#fff;font-size:13px;font-weight:800;line-height:1.45;padding:11px 16px;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.22);max-width:min(430px,92vw);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  /* mobile top + bottom nav */
+  .mnav{display:none}
+  /* prototype pill */
+  .proto{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:8px;background:rgba(60,60,60,.92);color:#fff;font-family:'Nunito',system-ui,sans-serif;font-size:11.5px;font-weight:800;line-height:1;border-radius:999px;padding:7px 7px 7px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-width:calc(100vw - 32px);backdrop-filter:blur(6px)}
+  .proto i{width:6px;height:6px;border-radius:50%;background:#89E219;display:block;flex:none}
+  .proto span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proto a{color:#fff;font-weight:900;text-decoration:none;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .proto button{border:none;background:transparent;color:#CFCFCF;font-size:14px;line-height:1;padding:2px 4px}
+  @media (max-width:1180px){
+    .rail{display:none}
+    .wrap{padding:24px 28px 90px}
+    .mob-quests{display:block;margin-bottom:18px}
+    .mob-quests .card{padding:12px 14px}
+    .mob-quests .quest{padding:6px 0}
   }
-  @media (max-width:560px){
-    .topbar{padding:12px 16px;flex-wrap:wrap}
-    .topbar .right{order:3;width:100%;justify-content:space-between;white-space:normal}
-    .wrap{padding:22px 14px 20px}
-    .sidegrid{grid-template-columns:1fr}
-    .stage{padding:16px 10px 12px;border-radius:22px}
-    .phone{border-radius:40px;padding:7px}
-    .screen{border-radius:34px;min-height:670px}
-    .card{padding:17px 16px 18px}
-    footer{padding:6px 16px 26px}
+  @media (max-width:1000px){
+    .side{display:none}
+    .wrap{margin-left:0;padding:64px 16px 96px}
+    .mobtop{display:flex;position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:2px solid var(--line);align-items:center;justify-content:space-between;padding:0 14px;z-index:40}
+    .mobtop .mlogo{display:flex;align-items:center;gap:6px;text-decoration:none}
+    .mobtop .mlogo img{width:30px;height:30px}
+    .mobtop .mlogo b{color:var(--g);font-size:21px;font-weight:900;letter-spacing:-.05em}
+    .mobtop .mstats{display:flex;align-items:center;gap:6px}
+    .mobtop .mstat{border:none;background:transparent;display:inline-flex;align-items:center;gap:4px;font-family:inherit;font-size:13px;font-weight:900;color:var(--orange);padding:5px 6px;border-radius:10px}
+    .mobtop .mstat.energy{color:#2E8A00}
+    .mobtop .mstat.gems{color:#1C8FD6}
+    .mobtop .mstat .em{font-size:15px}
+    .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:2px solid var(--line);z-index:40;justify-content:space-around;align-items:center;padding:0 8px}
+    .mnav button{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;font-size:10px;font-weight:900;letter-spacing:.03em;color:var(--mut2);padding:6px 14px;border-radius:12px}
+    .mnav button svg{width:26px;height:26px}
+    .mnav button.active{color:var(--g);background:var(--gsoft)}
+    .proto{bottom:78px;right:10px}
+    .toast{bottom:80px}
+    .unit b{font-size:18px}
+    .stamps{grid-template-columns:repeat(2,1fr)}
+    .pathrow.p1,.pathrow.p2,.pathrow.p3,.pathrow.p4,.pathrow.p5,.pathrow.p6{margin-left:0}
+    .path{align-items:center}
+    .lilyface{width:126px;height:126px}
+    .fb h2{font-size:23px}
   }
   @media (prefers-reduced-motion:reduce){
-    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+    *{animation:none !important;transition:none !important}
   }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="left">
-    <img src="../assets/duolingo.svg" alt="Duolingo">
-    <span class="slash">/</span>
-    <span class="feat">Speak Streak <span>· live prototype</span></span>
+
+<!-- SIDEBAR (desktop) -->
+<aside class="side" aria-label="Navigation">
+  <a class="logo" href="#" aria-label="Duolingo"><img src="../assets/duolingo.svg" alt=""><b>duolingo</b></a>
+  <nav class="nav">
+    <button class="navitem active" type="button" data-view="learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Learn</button>
+    <button class="navitem" type="button" data-view="learn" data-open-energy><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>Practice</button>
+    <button class="navitem" type="button" data-view="learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3"/></svg>Leaderboard</button>
+    <button class="navitem" type="button" data-view="learn" data-open-daily><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Quests</button>
+    <button class="navitem" type="button" data-view="learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1.2 12H3.8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Shop</button>
+    <button class="navitem" type="button" data-view="profile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Profile</button>
+  </nav>
+  <div class="sidefoot">
+    <button type="button" id="resetDesktop">Reset prototype</button>
+    <a href="../">← All four demos</a>
   </div>
-  <div class="right">
-    <a class="backlink" href="../">← All four demos</a>
-    <span class="flag"><i></i> Independent concept · not affiliated with Duolingo</span>
+</aside>
+
+<!-- MOBILE TOP -->
+<header class="mobtop">
+  <a class="mlogo" href="#" aria-label="Duolingo"><img src="../assets/duolingo.svg" alt=""><b>duolingo</b></a>
+  <div class="mstats">
+    <button class="mstat" type="button" aria-label="Daily quests" data-open-daily><span class="em">🔥</span><span id="mStreak">489</span></button>
+    <button class="mstat energy" type="button" aria-label="Energy" data-open-energy><span class="em">⚡</span><span id="mEnergy">0/25</span></button>
+    <button class="mstat gems" type="button" aria-label="Gems"><span class="em">💎</span><span>120</span></button>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="intro">
-    <div>
-      <div class="eyebrow">Duolingo · Speak Streak · Feature prototype</div>
-      <h1>Out of energy? <span class="mark">Say something.</span></h1>
-      <p class="lede">At the energy wall, one extra door: a 60-second roleplay with Lily. Finish it and refill <b>+10 Energy — once a day</b>. Wait, Ad, Gems and Super all stay exactly where they are. <b>Try it:</b> take the call, type instead, or press any of the old exits.</p>
-    </div>
-    <div class="hint"><b>What is clickable</b>Tap the mic to start Lily’s café call (or type your answer). Finish to collect +10 Energy and unlock a Can-Do stamp. The old exits still respond.</div>
-  </div>
-
-  <div class="layout">
-    <section class="stage" aria-label="Duolingo app prototype">
-      <div class="phone">
-        <div class="screen">
-          <div class="pstatus"><span>9:41</span><span class="sig"><span class="streakmini">5G</span><i></i></span></div>
-          <div class="appbar">
-            <span class="coursepill"><img src="../assets/duolingo.svg" alt="">Spanish · A2</span>
-            <span class="streak">🔥 <span id="streakCount">489</span></span>
+<div class="wrap">
+  <main class="main">
+    <!-- LEARN VIEW -->
+    <div id="learnView">
+      <!-- mobile daily quests (shown when rail hidden) -->
+      <section class="mob-quests" aria-label="Daily quests">
+        <div class="card">
+          <div class="cardhead"><b>Daily Quests</b><span>14:52 left</span></div>
+          <div class="quest">
+            <span class="qicon" aria-hidden="true">🎙️</span>
+            <div class="qbody"><b>Daily Speak Streak</b><span id="mDailySub">90-second call with Lily · 0 / 1</span></div>
+            <button class="qstart" type="button" data-open-daily id="mDailyBtn">Start</button>
           </div>
-          <div class="pscroll" id="screenBody"></div>
         </div>
-      </div>
-      <div class="stagecap">
-        <span>Illustrative mockup · sample learner, Energy and timer data</span>
-        <button class="resetdemo" id="resetDemo" type="button">↺ Reset prototype</button>
-      </div>
-    </section>
-
-    <aside class="side">
-      <section class="card" aria-label="How Speak-to-Refill works">
-        <span class="kicker">01 · Speak-to-Refill</span>
-        <h2 class="cardh">An added door, <span class="hl">not a lock.</span></h2>
-        <p class="sub">At the wall there is one extra option: a <b>60-second roleplay with Lily</b>. Finish the task and get <b>+10 Energy</b>, once a day. No penalty if the mic fails; one retry. <b>Wait, rewarded ad, gems and Super stay exactly where they are.</b></p>
-        <ol class="checklist" id="checklist"></ol>
-        <div class="chips"><span class="chip">Once a day</span><span class="chip">Optional</span><span class="chip">Text fallback</span><span class="chip">No penalty</span><span class="chip">Retry once</span></div>
-        <div class="progressline" id="progressLine"></div>
       </section>
 
-      <div class="sidegrid">
-        <section class="card" aria-label="Can-Do Passport">
-          <span class="kicker">02 · Can-Do Passport</span>
-          <h2 class="cardh">Proof you can do things.</h2>
-          <p class="sub">Not a score. A list of things you can say. Stamps are private by default — never a public leaderboard.</p>
-          <div class="stamps" id="stamps"></div>
-          <p class="stampnote" id="stampNote" aria-live="polite">Complete the café roleplay to earn your first stamp.</p>
-          <div class="digymeta"><i></i>Phase 2 preview · private by default</div>
-        </section>
-
-        <section class="card" aria-label="Daily Speak Streak">
-          <span class="kicker">03 · Daily Speak Streak</span>
-          <h2 class="cardh">A 90-second call, every day.</h2>
-          <p class="sub">A parallel streak — never a replacement. Existing learners keep their current streak untouched.</p>
-          <div class="dailycounter">
-            <span class="dfire">🔥</span>
-            <div><b id="dailyTitle">Daily Speak Streak · 0 days</b><span id="dailySub">Optional · 90 seconds · CEFR-matched</span></div>
-          </div>
-          <button class="dailybtn" id="dailyBtn" type="button">Try a 90-second call</button>
-          <p class="dailynote">Your <b>489-day</b> lesson streak stays exactly where it is. This is an opt-in habit, not a reset.</p>
-        </section>
+      <div class="unit">
+        <div><small>Section 2 · Unit 5</small><b>Order at a café</b></div>
+        <button type="button" data-toast="Guidebook isn’t part of this prototype.">Guidebook</button>
       </div>
-    </aside>
-  </div>
 
-  <footer>
-    <span>Independent portfolio prototype by Nikhil Lohia · not affiliated with or endorsed by Duolingo.</span>
-    <span>Single-feature demo, not a full language course. Energy, timer, learner data and roleplay are illustrative. <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></span>
-  </footer>
-</main>
+      <div class="path" aria-label="Learning path">
+        <div class="pathrow p1">
+          <button class="node done" type="button" aria-label="Completed lesson: Ordering basics" data-toast="Completed lesson — nothing to do here."><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg></button>
+        </div>
+        <div class="pathrow p2">
+          <button class="node done" type="button" aria-label="Completed lesson: Please and thank you" data-toast="Completed lesson — nothing to do here."><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg></button>
+        </div>
+        <div class="pathrow p3">
+          <button class="node current" type="button" id="lessonNode" aria-label="Start lesson: Order at a café"><span class="start">START</span><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.6 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.3 2.9 1.1-6.1L3.3 9.4l6.1-.8Z"/></svg></button>
+          <span class="nodelabel">Order at a café</span>
+        </div>
+        <div class="pathrow p4">
+          <button class="node locked" type="button" aria-label="Locked lesson" data-toast="Finish this unit’s lesson first (outside this prototype)."><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button>
+        </div>
+        <div class="pathrow p5">
+          <button class="node locked" type="button" aria-label="Locked lesson" data-toast="Finish this unit’s lesson first (outside this prototype)."><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button>
+        </div>
+        <div class="pathrow p6">
+          <button class="node locked" type="button" aria-label="Locked lesson" data-toast="Finish this unit’s lesson first (outside this prototype)."><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button>
+        </div>
+        <div class="chest"><span class="box" aria-hidden="true">🎁</span><span>Unit reward · 30 XP</span></div>
+      </div>
+    </div>
+
+    <!-- PROFILE VIEW -->
+    <div id="profileView" hidden>
+      <div class="profile">
+        <div class="phead">
+          <span class="pav" aria-hidden="true">M</span>
+          <div><h1>Maya</h1><p>Joined Sep 2025 · Learning Spanish · A2</p></div>
+        </div>
+        <div class="pstats">
+          <div class="pstat"><b id="pStreak">489</b><span>Day streak</span></div>
+          <div class="pstat"><b>12,480</b><span>Total XP</span></div>
+          <div class="pstat"><b>#4</b><span>Emerald League</span></div>
+        </div>
+        <section class="psection" aria-label="Can-Do Passport">
+          <b class="sec">Can-Do Passport</b>
+          <p class="sect">What you can do. Private by default.</p>
+          <div class="stamps" id="stamps"></div>
+          <p class="stampnote" id="stampNote" aria-live="polite">Finish the café chat to earn your first stamp.</p>
+        </section>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn3d white" type="button" id="resetProfile">Reset prototype</button>
+          <a class="btn3d white" href="../" style="text-decoration:none;display:inline-flex;align-items:center">← All four demos</a>
+        </div>
+        <p style="font-size:11.5px;font-weight:700;color:#AFAFAF;line-height:1.5;margin:0">Independent concept by Nikhil Lohia. Not affiliated with Duolingo. All data is sample data. No mic is recorded. <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener" style="color:#777">LinkedIn</a></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT RAIL (desktop) -->
+  <aside class="rail" aria-label="Stats and daily quests">
+    <div class="stats">
+      <button class="stat streak" type="button" data-toast="489-day lesson streak. Daily Speak Streak is a separate, optional streak."><span class="em">🔥</span><span id="rStreak">489</span></button>
+      <button class="stat energy" type="button" data-open-energy><span class="em">⚡</span><span id="rEnergy">0 / 25</span></button>
+      <button class="stat gems" type="button" data-toast="120 gems · refilling with gems stays available."><span class="em">💎</span><span>120</span></button>
+    </div>
+    <section class="card" aria-label="Daily Quests">
+      <div class="cardhead"><b>Daily Quests</b><span>14:52 left</span></div>
+      <div class="quest"><span class="qicon" aria-hidden="true">⚡</span><div class="qbody"><b>Earn 20 XP</b><span>0 / 20</span><div class="qbar"><i style="width:0%"></i></div></div></div>
+      <div class="quest"><span class="qicon" aria-hidden="true">📘</span><div class="qbody"><b>Complete 2 lessons</b><span>1 / 2</span><div class="qbar"><i style="width:50%"></i></div></div></div>
+      <div class="quest" id="dailyQuest">
+        <span class="qicon" aria-hidden="true">🎙️</span>
+        <div class="qbody"><b>Daily Speak Streak</b><span id="rDailySub">90-second call with Lily · 0 / 1</span><div class="qbar"><i class="blue" id="rDailyBar" style="width:0%"></i></div></div>
+        <button class="qstart" type="button" data-open-daily id="rDailyBtn">Start</button>
+      </div>
+    </section>
+    <section class="card" aria-label="Leaderboard">
+      <div class="cardhead"><b>Emerald League</b><span>1 day left</span></div>
+      <div class="league"><span class="badge">🏆</span><div><b>#4 · 1,840 XP</b><span>Top 10 advance to the next league</span></div></div>
+    </section>
+  </aside>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mnav" aria-label="Navigation">
+  <button type="button" class="active" data-view="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>Learn</button>
+  <button type="button" data-view="learn" data-open-daily><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Quests</button>
+  <button type="button" data-view="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Profile</button>
+</nav>
+
+<!-- ENERGY SHEET -->
+<div class="overlay" id="energySheet" role="dialog" aria-modal="true" aria-labelledby="energyTitle" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheettop"><button class="xbtn" type="button" data-close-energy aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="bolt" aria-hidden="true">⚡</div>
+    <h2 id="energyTitle">You ran out of energy!</h2>
+    <p class="ssub">Energy refills over time — or refill now. <b id="sheetHint">0 / 25</b></p>
+
+    <button class="opt primary" type="button" id="askSpeak">
+      <span class="lilydot" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="40" height="40"><circle cx="50" cy="50" r="50" fill="#DDF4FF"/><path d="M25 48c0-16 10-27 25-27s25 11 25 27c0 8-2 15-6 18l2 14H29l2-14c-4-3-6-10-6-18Z" fill="#3C2A6B"/><rect x="34" y="46" width="32" height="30" rx="14" fill="#C89BFF"/><path d="M42 50h7M51 50h7" stroke="#2B1B4D" stroke-width="3" stroke-linecap="round"/><path d="M45 62h10" stroke="#2B1B4D" stroke-width="2.5" stroke-linecap="round"/><path d="M24 98c3-13 13-20 26-20s23 7 26 20Z" fill="#58CC02"/></svg>
+      </span>
+      <div><b>Speak with Lily · 60 sec</b><span>Once a day · cancel anytime</span></div>
+      <span class="right">+10 Energy</span>
+    </button>
+    <button class="opt white" type="button" data-exit="ad"><span class="ic" aria-hidden="true">📺</span><div><b>Watch an ad</b><span>Still works</span></div><span class="right">+? Energy</span></button>
+    <button class="opt white" type="button" data-exit="gems"><span class="ic" aria-hidden="true">💎</span><div><b>Refill with gems</b><span>Still works</span></div><span class="right">50 💎</span></button>
+    <button class="opt gold" type="button" data-exit="super"><span class="ic" aria-hidden="true">👑</span><div><b>Get Super</b><span>Still works</span></div><span class="right">Unlimited</span></button>
+    <button class="opt white" type="button" data-exit="wait"><span class="ic" aria-hidden="true">⏱️</span><div><b id="waitLabel">Wait 15 min</b><span>Still works</span></div><span class="right" id="waitCount">15:00</span></button>
+    <button class="nospeak" type="button" data-close-energy>No thanks</button>
+  </div>
+</div>
+
+<!-- FULL SCREEN STAGE: CALL / TYPE / FEEDBACK -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="stageinner" id="stageInner"></div>
+</div>
 
 <!-- DAILY CALL MODAL -->
-<div class="overlay" id="dailyOverlay" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
-    <div class="mhead">
-      <div>
-        <span class="kicker">Daily Speak Streak · optional</span>
-        <h3 id="dailyTitle">A 90-second call with Lily.</h3>
-        <p>Order coffee, meet Lily, make a plan. The prototype plays a short three-turn script.</p>
-      </div>
-      <button class="x" id="dailyClose" type="button" aria-label="Close">×</button>
+<div class="overlay" id="dailyOverlay" role="dialog" aria-modal="true" aria-labelledby="dailyTitle" aria-hidden="true">
+  <div class="daily">
+    <div class="dhead">
+      <div><h3 id="dailyTitle">Daily Speak Streak</h3><p>Optional · 90 seconds · your level</p></div>
+      <button class="xbtn" type="button" id="dailyClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </div>
-    <div class="mbody" id="dailyBody"></div>
+    <div class="dbody" id="dailyBody"></div>
   </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="proto" id="proto" role="note">
+  <i></i><span>Prototype · tap the green lesson</span><a href="../">All demos</a><button type="button" id="protoClose" aria-label="Dismiss prototype note">×</button>
 </div>
 
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  const screen = $('screenBody');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const LILY_MINI = '<svg viewBox="0 0 100 100" width="38" height="38"><circle cx="50" cy="50" r="50" fill="#DDF4FF"/><path d="M25 48c0-16 10-27 25-27s25 11 25 27c0 8-2 15-6 18l2 14H29l2-14c-4-3-6-10-6-18Z" fill="#3C2A6B"/><rect x="34" y="46" width="32" height="30" rx="14" fill="#C89BFF"/><path d="M42 50h7M51 50h7" stroke="#2B1B4D" stroke-width="3" stroke-linecap="round"/><path d="M45 62h10" stroke="#2B1B4D" stroke-width="2.5" stroke-linecap="round"/><path d="M24 98c3-13 13-20 26-20s23 7 26 20Z" fill="#58CC02"/></svg>';
+  const LILY_BIG = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#DDF4FF"/><path d="M22 52c0-19 11-32 28-32s28 13 28 32c0 9-2 17-7 21l3 17H26l3-17c-5-4-7-12-7-21Z" fill="#3C2A6B"/><rect x="30" y="47" width="40" height="37" rx="17" fill="#C89BFF"/><path d="M38 53h9M53 53h9" stroke="#2B1B4D" stroke-width="3.6" stroke-linecap="round"/><path d="M43 68h14" stroke="#2B1B4D" stroke-width="3" stroke-linecap="round"/><path d="M18 100c4-16 15-24 32-24s28 8 32 24Z" fill="#58CC02"/></svg>';
+  const CHECK = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg>';
 
   const S = {
-    phase: 'wall',          // wall | call | type | feedback
-    energy: 0,
-    refilled: false,
-    stamp: false,
-    source: 'voice',
-    typed: '',
-    heard: '',
-    verdict: '',
-    correction: '',
-    exitMsg: '',
-    callTime: 60,
-    callLines: 0,
-    justCollected: false,
-    stampMsg: '',
-    stampKey: null,
-    dailyDone: false,
-    dailyTurn: 0,
-    dailyUserLines: [],
-    dailyTime: 90
+    energy: 0, refilled: false, stamp: false, phase: 'idle',
+    source: 'voice', typed: '', heard: '', verdict: '', correction: '',
+    callTime: 60, callLines: 0,
+    dailyDone: false, dailyTurn: 0, dailyUserLines: [], dailyTime: 90,
+    view: 'learn'
   };
+  let callTimer = null, callTimeouts = [], dailyTimer = null, waitTimer = null;
 
-  let callTimer = null, callTimeouts = [], dailyTimer = null;
-
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const clearCallTimers = () => {
+  function toast(msg){
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove('show'), 3800);
+  }
+  function clearCallTimers(){
     if(callTimer){ clearInterval(callTimer); callTimer = null; }
     callTimeouts.forEach(clearTimeout); callTimeouts = [];
-  };
-
-  const VOICE_HEARD = 'Hola, un café con leche, por favor. ¿Cuál es la contraseña del wifi?';
-  const VOICE_CORRECTION = '“La contraseña” is right in Spain; in Latin America you’ll hear “la clave del wifi” more often.';
-  const SAMPLE_LINES = [
-    'Hola, buenos días.',
-    'Un café con leche, por favor.',
-    '¿Cuál es la contraseña del wifi?'
-  ];
-
-  function energyCard(){
-    const pct = Math.round((S.energy / 25) * 100);
-    let pill = '<span class="epill">empty</span>';
-    if(S.phase === 'feedback') pill = '<span class="epill ready">+10 ready</span>';
-    else if(S.refilled) pill = '<span class="epill ok">refilled ✓</span>';
-    else if(S.energy > 0) pill = '<span class="epill ok">' + S.energy + ' / 25</span>';
-    const sub = S.phase === 'feedback'
-      ? 'Finish the task and collect +10 Energy. Once a day.'
-      : S.refilled
-        ? 'Today’s refill is used. Another +10 tomorrow.'
-        : 'Speak once today to refill +10.';
-    return `<div class="energy">
-      <div class="erow"><span>⚡ <b id="energyNum">${S.energy}</b> / 25 Energy</span>${pill}</div>
-      <div class="ebar"><i id="energyFill" style="width:${S.phase==='feedback' ? 0 : pct}%"></i></div>
-      <div class="esub">${sub}</div>
-    </div>`;
   }
 
-  function renderWall(){
-    const used = S.refilled;
-    const toast = S.exitMsg ? `<div class="exittoast" role="status">${esc(S.exitMsg)}</div>` : '';
-    return `
-      ${energyCard()}
-      <div class="ph1">${used ? 'You said it. <span class="hl">+10 Energy.</span>' : 'Out of energy? <span class="hl">Say something.</span>'}</div>
-      <div class="lilybox">
-        <div class="lilyhead">
-          <span class="lav">L</span>
-          <div><b>Lily · A2</b><span>Madrid café</span></div>
-        </div>
-        <div class="bubble">${used ? '“¡Muy bien! Mañana te toca otra vez.”' : '“Hola. ¿Qué te pongo?”'}
-          <small>${used ? 'Refill collected for today. Come back tomorrow for another +10 Energy.' : 'Order a coffee and ask for the wifi. 4–6 sentences.'}</small>
-        </div>
-      </div>
-      ${used ? `
-        <div class="micwrap">
-          <button class="mic" type="button" disabled aria-label="Refill used today"><span class="mt">DONE</span><span class="ml">TODAY</span></button>
-          <div class="micsub">Refill used today · another +10 tomorrow</div>
-        </div>
-        <button class="pbtn" type="button" disabled>Refill used today<small>Come back tomorrow · old exits still work</small></button>
-      ` : `
-        <div class="micwrap">
-          <button class="mic" type="button" data-action="start-call" aria-label="Start the 60-second call with Lily"><span class="mt">0:60</span><span class="ml">Speak</span></button>
-          <div class="micsub">Tap the mic to start · no wrong accent · retry once</div>
-        </div>
-        <button class="pbtn" type="button" data-action="start-call">Start 60-second call<small>Once a day · optional · +10 Energy</small></button>
-        <button class="plink" type="button" data-action="open-type">Type instead — same refill</button>
-      `}
-      <div class="pexits">
-        <button type="button" data-action="exit" data-exit="wait">Wait</button>
-        <button type="button" data-action="exit" data-exit="ad">Ad</button>
-        <button type="button" data-action="exit" data-exit="gems">Gems</button>
-        <button type="button" data-action="exit" data-exit="super">Super</button>
-        <b>still work</b>
-      </div>
-      ${toast}
-      <p class="pnote">Prototype roleplay · no microphone is recorded · Energy and timer are sample data.</p>`;
+  // ---------- counters ----------
+  function renderCounters(){
+    const e = S.energy;
+    $('rEnergy').textContent = e + ' / 25';
+    $('mEnergy').textContent = e + '/25';
+    $('sheetHint').textContent = e + ' / 25';
+    $('rStreak').textContent = '489';
+    $('mStreak').textContent = '489';
+    $('pStreak').textContent = '489';
+  }
+
+  // ---------- energy sheet ----------
+  const energySheet = $('energySheet');
+  function openEnergy(){
+    renderCounters();
+    // If today's refill is used, swap the speak option to a done state
+    const ask = $('askSpeak');
+    if(S.refilled){
+      ask.disabled = true;
+      ask.style.background = '#E5E5E5'; ask.style.boxShadow = '0 5px 0 #CFCFCF'; ask.style.color = '#8A8A8A';
+      ask.querySelector('b').textContent = 'Refill used today';
+      ask.querySelector('.opt span:not(.right):not(.lilydot)') ;
+      ask.querySelector('div span').textContent = 'Another +10 Energy tomorrow';
+      ask.querySelector('.right').textContent = 'Done ✓';
+    }
+    energySheet.classList.add('open');
+    energySheet.setAttribute('aria-hidden','false');
+    $('askSpeak').focus();
+  }
+  function closeEnergy(){
+    energySheet.classList.remove('open');
+    energySheet.setAttribute('aria-hidden','true');
+  }
+  document.querySelectorAll('[data-open-energy]').forEach(b => b.addEventListener('click', openEnergy));
+  document.querySelectorAll('[data-close-energy]').forEach(b => b.addEventListener('click', closeEnergy));
+  energySheet.addEventListener('click', e => { if(e.target === energySheet) closeEnergy(); });
+
+  document.querySelectorAll('[data-exit]').forEach(btn => btn.addEventListener('click', () => {
+    const ex = btn.dataset.exit;
+    if(ex === 'wait'){
+      if(!waitTimer){
+        let left = 15 * 60;
+        $('waitLabel').textContent = 'Waiting…';
+        const upd = () => {
+          const m = String(Math.floor(left / 60)).padStart(2,'0'), s = String(left % 60).padStart(2,'0');
+          $('waitCount').textContent = m + ':' + s;
+        };
+        upd();
+        waitTimer = setInterval(() => {
+          left--;
+          if(left <= 0){ clearInterval(waitTimer); waitTimer = null; $('waitLabel').textContent = 'Wait 15 min'; $('waitCount').textContent = 'Done'; return; }
+          upd();
+        }, 1000);
+      }
+      toast('Wait still works. The timer runs; Energy stays the same in this prototype.');
+    } else if(ex === 'ad'){
+      toast('Ad still works. Energy stays the same in this prototype.');
+    } else if(ex === 'gems'){
+      toast('Gems still work. Energy stays the same in this prototype.');
+    } else if(ex === 'super'){
+      toast('Super still works. Energy stays the same in this prototype.');
+    }
+  }));
+
+  // active lesson node: out of energy → sheet; after refill → toast
+  $('lessonNode').addEventListener('click', () => {
+    if(S.energy <= 0) openEnergy();
+    else toast('You have ' + S.energy + ' Energy. The lesson itself is outside this prototype.');
+  });
+
+  // ---------- Stage: call / type / feedback ----------
+  const stage = $('stage'), stageInner = $('stageInner');
+  const VOICE_HEARD = 'Hola, un café con leche, por favor. ¿Cuál es la contraseña del wifi?';
+  const SAMPLE_LINES = ['Hola, buenos días.', 'Un café con leche, por favor.', '¿Cuál es la contraseña del wifi?'];
+  let callRenderInterval = null;
+
+  function openStage(){ stage.classList.add('open'); stage.setAttribute('aria-hidden','false'); }
+  function closeStage(){
+    clearCallTimers();
+    stage.classList.remove('open'); stage.setAttribute('aria-hidden','true');
+    S.phase = 'idle';
+    if(S.refilled) renderAll();
   }
 
   function renderCall(){
-    return `
-      ${energyCard()}
-      <div class="calltop">
-        <div class="ring"><span class="lav">L</span></div>
-        <div class="ctxt"><b>Lily · Madrid café</b><span>Listening… speak naturally</span></div>
-        <div class="calltimer"><b id="callTimer">0:${String(S.callTime).padStart(2,'0')}</b><span>left</span></div>
+    stageInner.className = 'stageinner';
+    stageInner.innerHTML = `
+      <div class="stop">
+        <span class="callchip">Spanish · A2</span>
+        <span class="spacer"></span>
+        <span class="calltimer" id="callTimer">0:${String(S.callTime).padStart(2,'0')}</span>
       </div>
-      <div class="taskbox"><b>Your task:</b> order a coffee and ask for the wifi. 4–6 sentences. No wrong accent — one retry.</div>
-      <div class="transcript" id="transcript" aria-live="polite">
-        <div class="tline lily"><small>Lily</small>“Hola. ¿Qué te pongo?”</div>
-        ${SAMPLE_LINES.slice(0, S.callLines).map(l => `<div class="tline you"><small>You</small>${esc(l)}</div>`).join('')}
+      <div class="lilywrap">
+        <div class="lilyface" aria-hidden="true">${LILY_BIG}</div>
+        <div class="lilyname">Lily</div>
+        <div class="lilysub">Madrid café · on a call</div>
       </div>
-      <div class="speaking"><i></i><i></i><i></i><i></i><i></i> <span>Simulated speech</span></div>
-      <button class="pbtn" type="button" data-action="finish-call">Finish sentence → +10 Energy<small>Once a day · optional</small></button>
-      <button class="plink" type="button" data-action="cancel-call">Cancel — back to the wall (no penalty)</button>`;
-  }
+      <div class="taskchip"><b>Your task:</b> order a coffee and ask for the wifi. 4–6 sentences.</div>
+      <div class="chat" id="chat" aria-live="polite">
+        <div class="bubble lily"><small>Lily</small>“Hola. ¿Qué te pongo?”</div>
+      </div>
+      <div class="speaking" id="speaking"><i></i><i></i><i></i><i></i><i></i>&nbsp; Simulated speech · no microphone is recorded</div>
+      <div class="callfoot">
+        <button class="btn3d" type="button" id="finishCall">Finish answer → +10 Energy</button>
+        <div class="calllinks">
+          <button class="linkbtn" type="button" id="typeInstead">Type instead</button>
+          <button class="linkbtn" type="button" id="cancelCall">Cancel · no penalty</button>
+        </div>
+      </div>`;
 
-  function renderType(){
-    const val = esc(S.typed);
-    return `
-      ${energyCard()}
-      <div class="ph1">No mic? <span class="hl">Type instead.</span></div>
-      <div class="lilybox">
-        <div class="lilyhead"><span class="lav">L</span><div><b>Lily · A2</b><span>Madrid café</span></div></div>
-        <div class="bubble">“Hola. ¿Qué te pongo?”<small>Order a coffee and ask for the wifi. Type your answer in Spanish — or English if you’re stuck.</small></div>
-      </div>
-      <textarea class="typefield" id="typeInput" rows="3" placeholder="Hola, un café con leche, por favor…" aria-label="Type your answer to Lily">${val}</textarea>
-      <button class="pbtn sky" type="button" data-action="submit-text">Send answer → +10 Energy<small>Same refill as the call · once a day</small></button>
-      <button class="plink" type="button" data-action="open-call">← Use the mic instead</button>
-      <p class="pnote">Prototype feedback checks for “café” and “wifi” — no real language grading.</p>`;
-  }
-
-  function renderFeedback(){
-    return `
-      ${energyCard()}
-      <div class="rewardbox">
-        <span class="rnum">+10</span>
-        <div><b>+10 Energy ready</b><span>${S.source === 'voice' ? 'You spoke out loud.' : 'You typed your answer.'} Collect it once today.</span></div>
-      </div>
-      <div class="saidbox">
-        <span class="stag">${S.source === 'voice' ? 'What you said' : 'What you typed'}</span>
-        <p>${esc(S.heard)}</p>
-      </div>
-      <div class="correction">
-        <span class="cstag">One useful correction</span>
-        <b>${esc(S.verdict)}</b>
-        <p>${esc(S.correction)}</p>
-      </div>
-      <button class="pbtn" type="button" data-action="collect">Collect +10 Energy<small>Once a day · resets tomorrow</small></button>
-      <p class="pnote">The correction is the only feedback — no streak loss, no score.</p>`;
-  }
-
-  function render(){
     clearCallTimers();
-    let html = '';
-    if(S.phase === 'wall') html = renderWall();
-    else if(S.phase === 'call') html = renderCall();
-    else if(S.phase === 'type') html = renderType();
-    else html = renderFeedback();
-    screen.innerHTML = html;
-
-    if(S.phase === 'wall' && S.justCollected){
-      S.justCollected = false;
-      const fill = $('energyFill');
-      if(fill){
-        fill.style.width = '0%';
-        void fill.offsetWidth;
-        requestAnimationFrame(() => { fill.style.width = '40%'; });
-      }
-    }
-    if(S.phase === 'type'){
-      const ta = $('typeInput');
-      if(ta){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
-    }
-    if(S.phase === 'call'){
-      callTimer = setInterval(() => {
+    callTimer = setInterval(() => {
+      if(S.phase !== 'call') return;
+      S.callTime = Math.max(0, S.callTime - 1);
+      const t = $('callTimer');
+      if(t) t.textContent = '0:' + String(S.callTime).padStart(2,'0');
+      if(S.callTime <= 0) finishCall();
+    }, 1000);
+    [700, 2300, 4200].forEach((ms, i) => {
+      callTimeouts.push(setTimeout(() => {
         if(S.phase !== 'call') return;
-        S.callTime = Math.max(0, S.callTime - 1);
-        const tEl = $('callTimer');
-        if(tEl) tEl.textContent = `0:${String(S.callTime).padStart(2,'0')}`;
-        if(S.callTime <= 0) finishCall();
-      }, 1000);
-      [800, 2600, 4500].forEach((ms, i) => {
-        callTimeouts.push(setTimeout(() => {
-          if(S.phase !== 'call') return;
-          S.callLines = Math.max(S.callLines, i + 1);
-          const tr = $('transcript');
-          if(tr){
-            SAMPLE_LINES.slice(0, S.callLines).forEach((l, idx) => {
-              if(!tr.querySelector(`[data-line="${idx}"]`)){
-                tr.insertAdjacentHTML('beforeend', `<div class="tline you" data-line="${idx}"><small>You</small>${esc(l)}</div>`);
-              }
-            });
-            tr.scrollTop = tr.scrollHeight;
-          }
-        }, ms));
-      });
-    }
-    renderSide();
-    updateStreak();
+        const chat = $('chat');
+        if(chat && !chat.querySelector(`[data-line="${i}"]`)){
+          chat.insertAdjacentHTML('beforeend', `<div class="bubble you" data-line="${i}"><small>You</small>${esc(SAMPLE_LINES[i])}</div>`);
+          chat.scrollTop = chat.scrollHeight;
+        }
+      }, ms));
+    });
+    $('finishCall').addEventListener('click', finishCall);
+    $('typeInstead').addEventListener('click', openType);
+    $('cancelCall').addEventListener('click', () => { closeStage(); toast('Call cancelled — no penalty.'); });
   }
 
-  function updateStreak(){
-    // The lesson streak stays at 489: Daily Speak Streak is parallel, never a replacement.
-    const el = $('streakCount');
-    if(el) el.textContent = '489';
-  }
-
-  // ---------- call / type flow ----------
   function startCall(){
-    S.phase = 'call'; S.callTime = 60; S.callLines = 0; S.exitMsg = '';
-    render();
+    closeEnergy();
+    S.phase = 'call'; S.callTime = 60; S.callLines = 0;
+    openStage();
+    renderCall();
+    $('finishCall') && $('finishCall').focus();
   }
   function finishCall(){
-    if(S.phase !== 'call') return;
+    if(S.phase !== 'call' && S.phase !== 'type') return;
     clearCallTimers();
-    S.source = 'voice';
-    S.heard = VOICE_HEARD;
-    S.verdict = 'Clear and polite.';
-    S.correction = VOICE_CORRECTION;
+    S.source = (S.phase === 'call') ? 'voice' : 'text';
+    if(S.phase === 'call'){
+      S.heard = VOICE_HEARD;
+      S.verdict = 'Clear and polite.';
+      S.correction = '“La contraseña” is right in Spain; in Latin America you’ll hear “la clave del wifi” more often.';
+    }
     S.phase = 'feedback';
-    render();
+    renderFeedback();
   }
-  function cancelCall(){
-    clearCallTimers();
-    S.phase = 'wall'; S.callTime = 60; S.callLines = 0;
-    render();
-  }
-  function openType(){
-    S.phase = 'type'; S.exitMsg = '';
-    render();
-  }
+
   function evaluateText(text){
     const n = text.toLowerCase();
     const hasCafe = /caf[eé]|coffee/.test(n);
     const hasWifi = /wifi|wi-fi|clave|contrase/.test(n);
-    if(hasCafe && hasWifi) return {
-      verdict: 'Clear and polite.',
-      correction: '“La contraseña” is right in Spain; in Latin America you’ll hear “la clave del wifi” more often.'
-    };
-    if(hasCafe) return {
-      verdict: 'You ordered — now ask for the wifi.',
-      correction: 'Add: “¿Cuál es la contraseña del wifi?”'
-    };
-    if(hasWifi) return {
-      verdict: 'You asked for the wifi — now order.',
-      correction: 'Add: “Un café con leche, por favor.”'
-    };
-    return {
-      verdict: 'Good start.',
-      correction: 'Try: “Hola, un café con leche, por favor. ¿Cuál es la contraseña del wifi?”'
-    };
+    if(hasCafe && hasWifi) return { verdict: 'Clear and polite.', correction: '“La contraseña” is right in Spain; in Latin America you’ll hear “la clave del wifi” more often.' };
+    if(hasCafe) return { verdict: 'You ordered — now ask for the wifi.', correction: 'Add: “¿Cuál es la contraseña del wifi?”' };
+    if(hasWifi) return { verdict: 'You asked for the wifi — now order.', correction: 'Add: “Un café con leche, por favor.”' };
+    return { verdict: 'Good start.', correction: 'Try: “Hola, un café con leche, por favor. ¿Cuál es la contraseña del wifi?”' };
+  }
+
+  function renderType(){
+    stageInner.className = 'stageinner exercise';
+    stageInner.innerHTML = `
+      <div class="topbar">
+        <button class="xbtn" type="button" id="typeClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+        <div class="pbar"><i></i></div>
+      </div>
+      <div class="exbody">
+        <h2>Type what you’d say to Lily</h2>
+        <div class="exlily"><span class="lilyface" aria-hidden="true">${LILY_MINI}</span><div><b>Lily · Madrid café</b><span>Order a coffee and ask for the wifi</span></div></div>
+        <div class="exbubble">“Hola. ¿Qué te pongo?”<small>Same refill as the call. English is okay if you’re stuck.</small></div>
+        <textarea class="typefield" id="typeInput" rows="3" placeholder="Hola, un café con leche, por favor…" aria-label="Type your answer">${esc(S.typed)}</textarea>
+        <p class="typehint" id="typeHint">Prototype checks for “café” and “wifi” — no real grading.</p>
+      </div>
+      <div class="exfoot">
+        <button class="btn3d" type="button" id="checkType">Check answer → +10 Energy</button>
+        <button class="linkbtn dark" type="button" id="useMic">← Use the mic instead</button>
+      </div>`;
+    const ta = $('typeInput');
+    if(ta){
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      ta.addEventListener('input', () => { S.typed = ta.value; });
+      ta.addEventListener('keydown', e => {
+        if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); submitText(); }
+      });
+    }
+    $('typeClose').addEventListener('click', () => { closeStage(); });
+    $('useMic').addEventListener('click', () => { S.phase = 'call'; S.callTime = 60; renderCall(); });
+    $('checkType').addEventListener('click', submitText);
+  }
+  function openType(){
+    S.phase = 'type';
+    openStage();
+    renderType();
   }
   function submitText(){
     const ta = $('typeInput');
     const text = (ta ? ta.value : S.typed).trim();
     if(!text){
-      if(ta){ ta.focus(); ta.classList.add('typefield'); ta.placeholder = 'Type at least a few words first…'; }
-      const p = screen.querySelector('.pnote');
-      if(p) p.textContent = 'Type a few words first — the refill needs an answer.';
+      const hint = $('typeHint');
+      if(hint){ hint.textContent = 'Type a few words first — the refill needs an answer.'; hint.style.color = '#E63B3B'; }
+      if(ta) ta.focus();
       return;
     }
-    S.typed = text;
-    S.source = 'text';
-    S.heard = text;
+    S.typed = text; S.heard = text; S.source = 'text';
     const ev = evaluateText(text);
-    S.verdict = ev.verdict;
-    S.correction = ev.correction;
+    S.verdict = ev.verdict; S.correction = ev.correction;
     S.phase = 'feedback';
-    render();
+    renderFeedback();
+  }
+
+  function renderFeedback(){
+    stageInner.className = 'stageinner light';
+    stageInner.innerHTML = `
+      <div class="fb">
+        <div class="fbicon" aria-hidden="true">${CHECK}</div>
+        <h2>Nice work!</h2>
+        <p class="fbsub">${S.source === 'voice' ? 'You finished the café call with Lily.' : 'You typed your answer to Lily.'}</p>
+        <span class="reward">⚡ +10 Energy ready</span>
+        <div class="said"><small>${S.source === 'voice' ? 'What you said' : 'What you typed'}</small><p>${esc(S.heard)}</p></div>
+        <div class="tip"><b>One useful correction · ${esc(S.verdict)}</b><p>${esc(S.correction)}</p></div>
+      </div>
+      <div class="fbfoot"><button class="btn3d" type="button" id="collectBtn">Collect +10 Energy</button></div>`;
+    $('collectBtn').addEventListener('click', collect);
+    $('collectBtn').focus();
   }
   function collect(){
-    if(S.phase !== 'feedback') return;
-    S.energy = 10;
-    S.refilled = true;
-    S.stamp = true;
-    S.phase = 'wall';
-    S.justCollected = true;
-    S.exitMsg = 'Energy +10. Refill used today — another +10 tomorrow.';
-    S.stampMsg = 'Stamp earned: “I can order a coffee and ask for the wifi.” Unlocked by finishing the café roleplay.';
-    render();
+    S.energy = 10; S.refilled = true; S.stamp = true; S.phase = 'idle';
+    closeStage();
+    renderAll();
+    toast('+10 Energy. Refill used today — another +10 tomorrow.');
+    const node = $('lessonNode');
+    if(node) node.focus();
   }
 
-  // ---------- side panels ----------
-  function renderSide(){
-    const step2done = S.phase === 'feedback' || S.refilled;
-    const step3done = S.phase === 'feedback' || S.refilled;
-    const step4done = S.refilled;
-    const step2active = !step2done;
-    const step3active = S.phase === 'feedback' && !S.refilled;
-    const step4active = S.phase === 'feedback';
-    const steps = [
-      {done:true, active:false, label:'Energy hits 0 / 25', desc:'You’re at the wall — where the extra door appears.'},
-      {done:step2done, active:step2active, label:'Optional 60-second speaking task', desc:'Order a coffee and ask for the wifi — or type instead.'},
-      {done:step3done, active:step3active, label:'One useful correction', desc:'A small, specific note — no score and no streak loss.'},
-      {done:step4done, active:step4active, label:'+10 Energy · once a day', desc:'Collect it once; come back tomorrow for another +10.'}
-    ];
-    $('checklist').innerHTML = steps.map((s,i) => `
-      <li class="${s.done ? 'done' : ''} ${s.active ? 'active' : ''}">
-        <span class="num">${s.done ? '✓' : i+1}</span>
-        <div><b>${s.label}</b><span>${s.desc}</span></div>
-      </li>`).join('');
-    let pline;
-    if(S.refilled) pline = '<b>Refill collected.</b> The old exits were never taken away — Wait, Ad, Gems and Super all stayed open.';
-    else if(S.phase === 'feedback') pline = '<b>Step 4 of 4.</b> Collect +10 Energy to finish today’s refill.';
-    else if(S.phase === 'call') pline = '<b>Step 2 of 4.</b> Lily is listening — finish whenever you’ve said enough. The timer is illustrative.';
-    else if(S.phase === 'type') pline = '<b>Step 2 of 4.</b> Typing gives the same refill — no mic required.';
-    else pline = '<b>Step 1 of 4.</b> Tap the mic to start the 60-second café roleplay, or use an old exit below the phone.';
-    $('progressLine').innerHTML = pline;
-
-    const stamps = [
-      {key:'coffee', icon:'✓', label:'I can order a coffee and ask for the wifi', note:'Unlocked by finishing the café roleplay.'},
-      {key:'intro', icon:'2', label:'I can introduce myself', note:'Phase 2 preview — not earnable in this prototype.'},
-      {key:'directions', icon:'3', label:'I can ask for directions', note:'Phase 2 preview — not earnable in this prototype.'},
-      {key:'help', icon:'4', label:'I can ask for help', note:'Phase 2 preview — not earnable in this prototype.'}
-    ];
-    $('stamps').innerHTML = stamps.map(st => {
-      const unlocked = st.key === 'coffee' && S.stamp;
-      return `<button type="button" class="stamp ${unlocked ? 'unlocked' : ''}" data-stamp="${st.key}" aria-label="${esc(st.label)} — ${unlocked ? 'earned' : 'locked'}">
-        <span class="seal">${unlocked ? '✓' : (st.key === 'coffee' ? '★' : st.icon)}</span>
-        <b>${esc(st.label)}</b>
-        <small>${unlocked ? 'Earned' : 'Locked'}</small>
-      </button>`;
-    }).join('');
-    const defaultNote = S.stamp
-      ? '1 of 4 stamps earned. Private by default — share it only if you choose to.'
-      : 'Complete the café roleplay to earn your first stamp.';
-    $('stampNote').textContent = S.stampMsg || defaultNote;
-
-    $('dailyBtn').disabled = S.dailyDone;
-    $('dailyBtn').textContent = S.dailyDone ? 'Done for today ✓' : 'Try a 90-second call';
-    $('dailyTitle').textContent = `Daily Speak Streak · ${S.dailyDone ? '1 day' : '0 days'}`;
-    $('dailySub').textContent = S.dailyDone ? 'Parallel streak started · lesson streak untouched' : 'Optional · 90 seconds · CEFR-matched';
-  }
-
-  // ---------- screen interactions ----------
-  screen.addEventListener('click', e => {
-    const btn = e.target.closest('[data-action]');
-    if(!btn) return;
-    const action = btn.dataset.action;
-    if(action === 'start-call' || action === 'open-call'){
-      S.exitMsg = ''; startCall();
-    } else if(action === 'open-type'){
-      openType();
-    } else if(action === 'finish-call'){
-      finishCall();
-    } else if(action === 'cancel-call'){
-      cancelCall();
-    } else if(action === 'submit-text'){
-      submitText();
-    } else if(action === 'collect'){
-      collect();
-    } else if(action === 'exit'){
-      const map = {
-        wait: 'Wait — old path still works. A short timeout, Energy unchanged. Nothing was taken away.',
-        ad: 'Rewarded ad — old path still works. Watch an ad for Energy, unchanged.',
-        gems: 'Gems — old path still works. Refill with gems, unchanged.',
-        super: 'Super — old path still works. Unlimited Energy for subscribers, unchanged.'
-      };
-      S.exitMsg = map[btn.dataset.exit] || '';
-      render();
-      if(S.phase === 'wall'){ /* keep focus near exits */ }
-    }
-  });
-  screen.addEventListener('input', e => {
-    if(e.target && e.target.id === 'typeInput') S.typed = e.target.value;
-  });
-  screen.addEventListener('keydown', e => {
-    if(e.target && e.target.id === 'typeInput' && e.key === 'Enter' && !e.shiftKey){
-      e.preventDefault();
-      submitText();
-    }
-  });
-
-  $('stamps').addEventListener('click', e => {
-    const b = e.target.closest('[data-stamp]');
-    if(!b) return;
-    const notes = {
-      coffee: S.stamp ? 'Stamp earned: “I can order a coffee and ask for the wifi.” Unlocked by finishing the café roleplay.' : 'Locked: finish the 60-second café roleplay (call or typed) to earn this stamp.',
-      intro: 'Phase 2 preview: “I can introduce myself.” Not earnable in this prototype.',
-      directions: 'Phase 2 preview: “I can ask for directions.” Not earnable in this prototype.',
-      help: 'Phase 2 preview: “I can ask for help.” Not earnable in this prototype.'
-    };
-    S.stampMsg = notes[b.dataset.stamp] || '';
-    $('stampNote').textContent = S.stampMsg;
-  });
-
-  $('resetDemo').addEventListener('click', () => {
-    clearCallTimers();
-    stopDailyTimer();
-    Object.assign(S, {
-      phase:'wall', energy:0, refilled:false, stamp:false, source:'voice', typed:'', heard:'', verdict:'', correction:'',
-      exitMsg:'', callTime:60, callLines:0, justCollected:false, stampMsg:'', stampKey:null,
-      dailyDone:false, dailyTurn:0, dailyUserLines:[], dailyTime:90
-    });
-    closeDaily();
-    render();
-  });
-
-  // ---------- daily call modal ----------
+  // ---------- Daily Speak Streak ----------
   const DAILY_SCRIPT = [
     {lily:'¡Hola! Soy Lily. ¿Cómo te llamas?', hint:'Say your name.', reply:'Me llamo Maya. Mucho gusto.'},
     {lily:'Encantada, Maya. ¿Qué desayunas?', hint:'Order a breakfast.', reply:'Un café con leche y tostadas, por favor.'},
     {lily:'¡Perfecto! ¿A qué hora quedamos?', hint:'Suggest a time.', reply:'A las nueve de la mañana. ¡Hasta luego!'}
   ];
-  const overlay = $('dailyOverlay');
-
+  const dailyOverlay = $('dailyOverlay');
   function stopDailyTimer(){ if(dailyTimer){ clearInterval(dailyTimer); dailyTimer = null; } }
-  function fmtDaily(s){ return `1:${String(Math.max(0,s)).padStart(2,'0')}`; }
+  function fmtDaily(s){ return '1:' + String(Math.max(0,s)).padStart(2,'0'); }
 
   function renderDaily(){
     const body = $('dailyBody');
     if(S.dailyDone && S.dailyTurn >= DAILY_SCRIPT.length){
       body.innerHTML = `<div class="donebox">
-        <div class="big">✓</div>
+        <div class="ringicon" aria-hidden="true">${CHECK}</div>
         <h4>Daily Speak Streak: Day 1</h4>
-        <p>Your <b>489-day lesson streak is untouched.</b> Come back tomorrow for a 90-second call — or don’t; it’s opt-in.</p>
-        <button class="dbtn" type="button" data-daily="close">Done</button>
+        <p>Your <b>489-day lesson streak is safe.</b> This is a separate, optional streak.</p>
+        <button class="btn3d" type="button" data-daily="close">Done</button>
       </div>`;
       stopDailyTimer();
       return;
     }
     if(S.dailyTurn >= DAILY_SCRIPT.length){
-      // finished all turns — mark done
       S.dailyDone = true;
-      updateStreak();
-      renderSide();
       S.dailyTurn = DAILY_SCRIPT.length;
+      updateDailyUI();
       renderDaily();
       return;
     }
     const turn = DAILY_SCRIPT[S.dailyTurn];
-    const userBubbles = S.dailyUserLines.map(l => `<div class="duser"><small>You</small> ${esc(l)}</div>`).join('');
+    const users = S.dailyUserLines.map(l => `<div class="duser"><small>You</small>${esc(l)}</div>`).join('');
     body.innerHTML = `
-      <div class="dprogress"><span>${S.dailyTurn + 1} / ${DAILY_SCRIPT.length}</span><div class="dbar"><i style="width:${(S.dailyTurn / DAILY_SCRIPT.length) * 100}%"></i></div><span class="dtimer" id="dTimer">${fmtDaily(S.dailyTime)}</span></div>
-      <div class="dusers">${userBubbles}</div>
-      <div class="dlily"><span class="lav sky">L</span><div><b>Lily</b><span>Madrid · A2</span></div></div>
+      <div class="dprog"><span>${S.dailyTurn + 1} / ${DAILY_SCRIPT.length}</span><div class="dbar"><i style="width:${(S.dailyTurn / DAILY_SCRIPT.length) * 100}%"></i></div><span class="dtimer" id="dTimer">${fmtDaily(S.dailyTime)}</span></div>
+      ${users}
+      <div class="dlily"><span class="lav" aria-hidden="true">${LILY_MINI}</span><div><b>Lily</b><span>Madrid · A2</span></div></div>
       <div class="dbubble">“${esc(turn.lily)}”<small>${esc(turn.hint)}</small></div>
-      <button class="dbtn" type="button" data-daily="answer">Answer out loud →</button>
-      <p class="dnote">Prototype: tapping “Answer out loud” plays a sample reply. No microphone is recorded; the timer is illustrative.</p>`;
+      <button class="btn3d blue" type="button" data-daily="answer">Answer out loud</button>
+      <p class="dfootnote">Tapping plays a sample reply. No mic is recorded.</p>`;
   }
-
   function openDaily(){
     S.dailyTurn = 0; S.dailyUserLines = []; S.dailyTime = 90;
-    if(S.dailyDone) S.dailyTurn = DAILY_SCRIPT.length; // show completed panel if already done
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden','false');
-    document.body.style.overflow = 'hidden';
+    if(S.dailyDone) S.dailyTurn = DAILY_SCRIPT.length;
+    dailyOverlay.classList.add('open');
+    dailyOverlay.setAttribute('aria-hidden','false');
     renderDaily();
     if(!S.dailyDone){
       stopDailyTimer();
@@ -803,13 +792,12 @@
   }
   function closeDaily(){
     stopDailyTimer();
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden','true');
-    document.body.style.overflow = '';
+    dailyOverlay.classList.remove('open');
+    dailyOverlay.setAttribute('aria-hidden','true');
   }
-  $('dailyBtn').addEventListener('click', openDaily);
+  document.querySelectorAll('[data-open-daily]').forEach(b => b.addEventListener('click', openDaily));
   $('dailyClose').addEventListener('click', closeDaily);
-  overlay.addEventListener('click', e => { if(e.target === overlay) closeDaily(); });
+  dailyOverlay.addEventListener('click', e => { if(e.target === dailyOverlay) closeDaily(); });
   $('dailyBody').addEventListener('click', e => {
     const b = e.target.closest('[data-daily]');
     if(!b) return;
@@ -821,15 +809,115 @@
       renderDaily();
     } else if(b.dataset.daily === 'close'){
       closeDaily();
-      $('dailyBtn').focus();
+      toast('Daily Speak Streak started · your 489-day lesson streak is untouched.');
     }
   });
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape' && overlay.classList.contains('open')) closeDaily();
+
+  function updateDailyUI(){
+    // rail
+    $('rDailySub').textContent = S.dailyDone ? '90-second call with Lily · 1 / 1' : '90-second call with Lily · 0 / 1';
+    $('rDailyBar').style.width = S.dailyDone ? '100%' : '0%';
+    $('rDailyBtn').textContent = S.dailyDone ? 'Done ✓' : 'Start';
+    $('rDailyBtn').disabled = S.dailyDone;
+    $('rDailyBtn').style.background = S.dailyDone ? '#E5E5E5' : '';
+    $('rDailyBtn').style.boxShadow = S.dailyDone ? 'none' : '';
+    $('rDailyBtn').style.color = S.dailyDone ? '#8A8A8A' : '';
+    $('dailyQuest').classList.toggle('done', S.dailyDone);
+    // mobile
+    $('mDailySub').textContent = S.dailyDone ? '90-second call with Lily · 1 / 1 · done' : '90-second call with Lily · 0 / 1';
+    $('mDailyBtn').textContent = S.dailyDone ? 'Done' : 'Start';
+    $('mDailyBtn').disabled = S.dailyDone;
+  }
+
+  // ---------- profile / stamps ----------
+  function renderStamps(){
+    const stamps = [
+      {key:'coffee', icon:'☕', label:'I can order a coffee and ask for the wifi'},
+      {key:'intro', icon:'👋', label:'I can introduce myself'},
+      {key:'directions', icon:'🧭', label:'I can ask for directions'},
+      {key:'help', icon:'🆘', label:'I can ask for help'}
+    ];
+    $('stamps').innerHTML = stamps.map(st => {
+      const unlocked = st.key === 'coffee' && S.stamp;
+      return `<button type="button" class="stamp ${unlocked ? 'unlocked' : ''}" data-stamp="${st.key}" aria-label="${esc(st.label)} — ${unlocked ? 'earned' : 'locked'}">
+        <span class="medal" aria-hidden="true">${unlocked ? '☕' : '🔒'}</span>
+        <b>${esc(st.label)}</b>
+        <small>${unlocked ? 'Earned' : 'Locked'}</small>
+      </button>`;
+    }).join('');
+  }
+  $('stamps').addEventListener('click', e => {
+    const b = e.target.closest('[data-stamp]');
+    if(!b) return;
+    const notes = {
+      coffee: S.stamp ? 'Earned: “I can order a coffee and ask for the wifi.” Unlocked by finishing the café chat.' : 'Locked: finish the 60-second café chat to earn this stamp.',
+      intro: 'Phase 2 preview: “I can introduce myself.” Not earnable in this prototype.',
+      directions: 'Phase 2 preview: “I can ask for directions.” Not earnable in this prototype.',
+      help: 'Phase 2 preview: “I can ask for help.” Not earnable in this prototype.'
+    };
+    $('stampNote').textContent = notes[b.dataset.stamp] || '';
   });
 
-  // init
-  render();
+  // ---------- navigation ----------
+  function setView(v){
+    S.view = v;
+    $('learnView').hidden = v !== 'learn';
+    $('profileView').hidden = v !== 'profile';
+    document.querySelectorAll('.navitem,.mnav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    if(v === 'profile') renderStamps();
+  }
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+  // toast helpers
+  document.querySelectorAll('[data-toast]').forEach(b => b.addEventListener('click', () => toast(b.dataset.toast)));
+
+  // reset
+  function resetAll(){
+    clearCallTimers(); stopDailyTimer();
+    if(waitTimer){ clearInterval(waitTimer); waitTimer = null; }
+    Object.assign(S, {
+      energy: 0, refilled: false, stamp: false, phase: 'idle', source: 'voice', typed: '', heard: '', verdict: '', correction: '',
+      callTime: 60, callLines: 0, dailyDone: false, dailyTurn: 0, dailyUserLines: [], dailyTime: 90
+    });
+    const ask = $('askSpeak');
+    ask.disabled = false; ask.style.background = ''; ask.style.boxShadow = ''; ask.style.color = '';
+    ask.querySelector('b').textContent = 'Speak with Lily · 60 sec';
+    ask.querySelector('div span').textContent = 'Once a day · cancel anytime';
+    ask.querySelector('.right').textContent = '+10 Energy';
+    const wl = $('waitLabel'), wc = $('waitCount');
+    if(wl) wl.textContent = 'Wait 15 min'; if(wc) wc.textContent = '15:00';
+    closeEnergy(); closeDaily(); closeStage();
+    $('stampNote').textContent = 'Finish the café chat to earn your first stamp.';
+    renderAll();
+    setView('learn');
+    toast('Prototype reset — 0 / 25 Energy.');
+  }
+  $('resetDesktop').addEventListener('click', resetAll);
+  $('resetProfile').addEventListener('click', resetAll);
+
+  $('askSpeak').addEventListener('click', startCall);
+
+  function renderAll(){
+    renderCounters();
+    updateDailyUI();
+    renderStamps();
+    if(S.phase === 'call'){ /* stage already rendered */ }
+    if(S.phase === 'type'){ /* keep typing state */ }
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.key !== 'Escape') return;
+    if(stage.classList.contains('open') && (S.phase === 'type' || S.phase === 'call')){
+      if(S.phase === 'call'){ closeStage(); toast('Call cancelled — no penalty.'); } else closeStage();
+      return;
+    }
+    if(dailyOverlay.classList.contains('open')){ closeDaily(); return; }
+    if(energySheet.classList.contains('open')) closeEnergy();
+  });
+
+  $('protoClose').addEventListener('click', () => $('proto').hidden = true);
+
+  renderAll();
 })();
 </script>
 </body>

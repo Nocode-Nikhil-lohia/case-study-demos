@@ -3,319 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tonight — Netflix feature prototype — Nikhil Lohia</title>
+<title>Netflix — Tonight (concept prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --red:#E50914; --red-d:#B20710; --ink:#0B0B0C; --panel:#151517; --panel2:#1D1D20;
-    --cream:#F4EFE6; --cream2:#EAE3D7; --mut:#A7A198; --mut2:#6E6A64; --line:rgba(244,239,230,.14);
-    --line2:rgba(244,239,230,.24);
-  }
+  :root{--red:#E50914;--bg:#0B0B0B;--panel:#141414;--line:#2A2A2A;--mut:#B3B3B3;--dim:#808080;--chip:rgba(255,255,255,.12)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--cream);background:
-    radial-gradient(900px 600px at 88% -10%,rgba(229,9,20,.22),transparent 62%),
-    radial-gradient(700px 480px at -5% 40%,rgba(229,9,20,.08),transparent 60%),var(--ink);
-    -webkit-font-smoothing:antialiased;min-height:100vh}
+  body{margin:0;background:var(--bg);color:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   button{font-family:inherit;cursor:pointer;color:inherit}
-  button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-  [hidden]{display:none !important}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
   a{color:inherit}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(11,11,12,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}
-  .topbar .left{display:flex;align-items:center;gap:11px;min-width:0}
-  .topbar .left img{height:19px;width:auto;display:block}
-  .topbar .slash{color:var(--mut2);font-weight:700}
-  .topbar .feat{font-size:12.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:var(--cream)}
-  .topbar .feat span{color:var(--red);font-weight:700}
-  .topbar .right{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}
-  .backlink{text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;background:rgba(244,239,230,.04);font-size:11.5px;font-weight:800;color:var(--cream)}
-  .backlink:hover{border-color:var(--cream)}
-  .flag{display:inline-flex;align-items:center;gap:6px}
-  .flag i{width:6px;height:6px;border-radius:50%;background:var(--red);display:block}
-  .wrap{max-width:1240px;margin:0 auto;padding:34px 28px 26px}
-  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:24px}
-  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-  h1{font-size:clamp(34px,4.5vw,54px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:10px 0 0;max-width:860px;color:var(--cream)}
-  h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--red);display:block}
-  .lede{font-size:15px;line-height:1.55;font-weight:500;color:#C9C2B7;max-width:780px;margin:14px 0 0}
-  .lede b{color:var(--cream);font-weight:800}
-  .hint{flex:none;max-width:248px;background:linear-gradient(160deg,#1B1B1E,#141416);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:12px;line-height:1.5;font-weight:600;color:var(--mut);box-shadow:0 12px 30px rgba(0,0,0,.3)}
-  .hint b{display:block;color:var(--cream);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;font-weight:800}
-  .layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(270px,.78fr);gap:20px;align-items:start}
-  .tv{background:#0E0E10;border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 26px 70px rgba(0,0,0,.45)}
-  .tvtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 8px 10px}
-  .tvscreen-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2)}
-  .tvscreen-chip{font-size:10px;font-weight:800;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut)}
-  .tvframe{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(900px 480px at 82% -10%,rgba(229,9,20,.26),transparent 58%),linear-gradient(160deg,#17171A 0%,#101012 70%);border:1px solid rgba(244,239,230,.08);min-height:560px}
-  .app{padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px}
-  .appbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .brandmini{display:flex;align-items:center;gap:9px}
-  .brandmini img{height:17px;width:auto;display:block}
-  .brandmini b{font-size:13px;font-weight:800;letter-spacing:.01em}
-  .brandmini span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);border-left:1px solid var(--line2);padding-left:9px}
-  .whos{font-size:11px;font-weight:700;color:var(--mut);text-align:right;line-height:1.35}
-  .whos b{color:var(--cream);font-weight:800}
-  .controls{display:flex;flex-direction:column;gap:10px;background:rgba(244,239,230,.035);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
-  .ctlrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .ctlrow + .ctlrow{border-top:1px solid rgba(244,239,230,.08);padding-top:10px}
-  .ctl-label{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);width:92px;flex:none}
-  .seg{display:inline-flex;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-  .seg button{border:none;background:transparent;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;color:var(--mut);white-space:nowrap}
-  .seg button[aria-pressed="true"]{background:var(--cream);color:#111}
-  .seg button:hover:not([aria-pressed="true"]){color:var(--cream)}
-  .profiles{display:flex;gap:6px;flex-wrap:wrap}
-  .pchip{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
-  .pchip i{width:13px;height:13px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-style:normal;background:rgba(244,239,230,.12);color:transparent;line-height:1}
-  .pchip[aria-pressed="true"]{background:rgba(229,9,20,.16);border-color:rgba(229,9,20,.65);color:var(--cream)}
-  .pchip[aria-pressed="true"] i{background:var(--red);color:#fff}
-  .moods{display:flex;gap:7px;flex-wrap:wrap}
-  .moods button{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:8px;padding:7px 11px;font-size:11.5px;font-weight:800;color:var(--mut)}
-  .moods button[aria-pressed="true"]{background:var(--cream);border-color:var(--cream);color:#111}
-  .picks-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 2px}
-  .picks-head h2{font-size:17px;letter-spacing:-.02em;margin:0;font-weight:800}
-  .picks-head h2 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red);font-size:19px;letter-spacing:0}
-  .picks-meta{font-size:10.5px;font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%;text-align:right}
-  .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-  .pick{position:relative;background:#1A1A1D;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .16s ease,transform .16s ease;animation:pop .22s ease both}
-  .pick.selected{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream),0 12px 30px rgba(0,0,0,.35)}
-  .pick:hover{transform:translateY(-1px)}
-  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .poster{position:relative;height:124px;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-bottom:1px solid rgba(0,0,0,.3)}
-  .poster:after{content:"";position:absolute;inset:0;background:radial-gradient(120px 90px at 85% 10%,rgba(255,255,255,.2),transparent 70%);pointer-events:none}
-  .poster .ptop{display:flex;justify-content:space-between;align-items:center;gap:6px;position:relative;z-index:2}
-  .poster .kind{font-size:8.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:3px 7px;backdrop-filter:blur(4px)}
-  .poster .num{font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--cream);color:#111;border-radius:999px;padding:3px 7px}
-  .poster h3{position:relative;z-index:2;font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;line-height:.95;letter-spacing:-.01em;color:#fff;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.35);text-wrap:balance}
-  .grad-g1{background:linear-gradient(135deg,#C2185B 0%,#F06292 46%,#F8BBD0 100%)}
-  .grad-g2{background:linear-gradient(135deg,#1A237E 0%,#3949AB 52%,#7986CB 100%)}
-  .grad-g3{background:linear-gradient(135deg,#00695C 0%,#00897B 55%,#4DB6AC 100%)}
-  .grad-g4{background:linear-gradient(135deg,#4A148C 0%,#7B1FA2 55%,#BA68C8 100%)}
-  .grad-g5{background:linear-gradient(135deg,#BF360C 0%,#E64A19 55%,#FF8A65 100%)}
-  .grad-g6{background:linear-gradient(135deg,#263238 0%,#455A64 55%,#90A4AE 100%)}
-  .pickmain{display:flex;flex-direction:column;gap:5px;text-align:left;flex:1;background:transparent;border:none;padding:10px 11px 8px;color:inherit}
-  .pickmain .ttl{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--cream)}
-  .pickmain .meta{font-size:10px;font-weight:700;color:var(--mut);line-height:1.35}
-  .pickmain .why{font-size:11px;font-weight:700;line-height:1.35;color:#E9E2D6;margin-top:2px;display:flex;gap:6px}
-  .pickmain .why:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);flex:none;margin-top:5px}
-  .pickfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px 9px 11px}
-  .fit{font-size:9px;font-weight:800;letter-spacing:.04em;color:var(--mut2);text-transform:uppercase}
-  .reject{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 8px;font-size:10px;font-weight:800;color:var(--mut);white-space:nowrap}
-  .reject:hover{border-color:var(--mut);color:var(--cream)}
-  .empty{padding:26px 18px;border:1px dashed var(--line2);border-radius:14px;text-align:center;font-size:12.5px;line-height:1.5;font-weight:600;color:var(--mut);grid-column:1 / -1}
-  .empty b{display:block;color:var(--cream);font-size:14px;font-weight:800;margin-bottom:3px}
-  .actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:1px}
-  .playbtn{flex:1;min-width:190px;border:none;border-radius:12px;background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:12px 16px;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 22px rgba(229,9,20,.32);transition:background .15s ease,transform .12s ease}
-  .playbtn:hover{background:#F6121D}
-  .playbtn:active{transform:translateY(1px)}
-  .playbtn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-  .playbtn .tri{font-size:11px}
-  .shuffle{border:1px solid var(--line2);background:rgba(244,239,230,.04);border-radius:12px;padding:11px 13px;font-size:11.5px;font-weight:800;color:var(--cream);white-space:nowrap}
-  .shuffle:hover{border-color:var(--cream)}
-  .status{margin:0;padding:0 3px;min-height:16px;font-size:10.5px;line-height:1.4;font-weight:700;color:var(--mut)}
-  .status b{color:var(--cream);font-weight:800}
+  [hidden]{display:none !important}
+  /* header */
+  .hdr{position:sticky;top:0;z-index:40;height:68px;display:flex;align-items:center;gap:26px;padding:0 4%;background:linear-gradient(180deg,rgba(0,0,0,.88) 10%,rgba(0,0,0,.55) 70%,rgba(0,0,0,0));transition:background .25s ease}
+  .hdr.solid{background:#0b0b0b}
+  .hdr .nlogo{display:flex;align-items:center;flex:none}
+  .hdr .nlogo svg{width:22px;height:40px;display:block}
+  .nav{display:flex;gap:20px;align-items:center;font-size:14px}
+  .nav button{border:none;background:none;padding:0;color:#e5e5e5;font-weight:500;transition:color .15s}
+  .nav button:hover{color:#b3b3b3}
+  .nav button.on{color:#fff;font-weight:700}
+  .hdr .spacer{flex:1}
+  .hdr .search{border:none;background:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:4px}
+  .hdr .search:hover{background:rgba(255,255,255,.08)}
+  .profile{position:relative}
+  .pbtn{border:none;background:none;display:flex;align-items:center;gap:7px;padding:0}
+  .pav{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex:none}
+  .pav.maya{background:linear-gradient(140deg,#E50914,#7A0008)}
+  .pav.sam{background:linear-gradient(140deg,#2563EB,#0B2A6B)}
+  .pav.noor{background:linear-gradient(140deg,#7C3AED,#3B0A78)}
+  .pav.lg{width:40px;height:40px;font-size:17px;border-radius:6px}
+  .pbtn svg{transition:transform .15s}
+  .profile.open .pbtn svg{transform:rotate(180deg)}
+  .pmenu{position:absolute;right:0;top:46px;width:270px;background:#141414;border:1px solid #333;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.7);padding:12px 0 8px;display:none}
+  .profile.open .pmenu{display:block}
+  .pmenu .ph{font-size:12px;color:var(--dim);padding:0 16px 8px;letter-spacing:.02em}
+  .prow{display:flex;align-items:center;gap:11px;width:100%;border:none;background:none;padding:8px 16px;text-align:left;font-size:14px;font-weight:500}
+  .prow:hover{background:#242424}
+  .prow .who{flex:1;min-width:0}
+  .prow small{display:block;font-size:11.5px;color:var(--dim);font-weight:400;margin-top:1px}
+  .tick{width:20px;height:20px;border-radius:4px;border:1.5px solid #666;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+  .prow[aria-pressed="true"] .tick{background:#fff;border-color:#fff;color:#000}
+  .pmenu .pfoot{border-top:1px solid #2a2a2a;margin-top:8px;padding:10px 16px 2px;font-size:12px;color:var(--dim);line-height:1.5}
+  .pmenu .pfoot a{color:#fff;text-decoration:none;font-weight:600}
+  .pmenu .pfoot a:hover{text-decoration:underline}
+  /* controls */
+  .app{position:relative}
+  .billboard{position:relative;min-height:540px;display:flex;align-items:flex-end;overflow:hidden}
+  .bd-art{position:absolute;inset:0;background:var(--art,#1b1b1b);transition:background .4s ease}
+  .bd-art:before{content:"";position:absolute;inset:0;background:
+    radial-gradient(1100px 520px at 72% 34%,rgba(255,255,255,.16),transparent 62%),
+    linear-gradient(90deg,#0b0b0b 4%,rgba(11,11,11,.92) 26%,rgba(11,11,11,.35) 58%,rgba(11,11,11,.15) 100%),
+    linear-gradient(0deg,#0b0b0b 2%,transparent 42%)}
+  .bd-art:after{content:attr(data-mark);position:absolute;right:-1.5%;top:2%;font-size:clamp(140px,21vw,330px);font-weight:900;letter-spacing:-.07em;line-height:.86;color:rgba(0,0,0,.28);white-space:nowrap;user-select:none}
+  .bd-inner{position:relative;z-index:2;width:100%;padding:120px 4% 46px;max-width:1480px}
+  .bd-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.22em;color:#e5e5e5;text-transform:uppercase;margin-bottom:12px}
+  .bd-kicker i{width:16px;height:2px;background:var(--red);display:block}
+  .billboard h1{font-size:clamp(42px,6.4vw,86px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:0 0 14px;max-width:16ch;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+  .bd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:#d2d2d2;font-weight:500;margin-bottom:10px}
+  .bd-meta .match{color:#46d369;font-weight:700}
+  .bd-meta .pg{border:1px solid rgba(255,255,255,.4);padding:1px 6px;border-radius:2px;font-size:11.5px;font-weight:600}
+  .bd-why{font-size:16.5px;line-height:1.45;color:#f2f2f2;max-width:560px;margin:0 0 22px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .bd-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn-play{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:4px;background:#fff;color:#000;font-size:17px;font-weight:700;padding:12px 26px;transition:background .15s}
+  .btn-play:hover{background:rgba(255,255,255,.78)}
+  .btn-play svg{width:19px;height:19px}
+  .btn-play[disabled]{opacity:.4;cursor:not-allowed}
+  .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:4px;background:rgba(109,109,110,.72);color:#fff;font-size:16px;font-weight:700;padding:12px 22px;transition:background .15s}
+  .btn-ghost:hover{background:rgba(109,109,110,.5)}
+  .btn-ghost[disabled]{opacity:.4;cursor:not-allowed}
+  .btn-ghost svg{width:18px;height:18px}
+  .bd-shuffle{border:none;background:none;color:#d2d2d2;font-size:14px;font-weight:600;padding:10px 6px;display:inline-flex;align-items:center;gap:7px}
+  .bd-shuffle:hover{color:#fff}
+  .bd-shuffle[disabled]{opacity:.35;cursor:not-allowed}
+  /* controls bar above picks */
+  .controls{position:relative;z-index:5;margin:-26px 4% 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 18px;border-radius:6px;background:rgba(20,20,20,.92);border:1px solid #262626;box-shadow:0 8px 28px rgba(0,0,0,.35);max-width:1420px}
+  .ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ctl>label,.ctl>.lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-right:2px}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .pill{border:1px solid rgba(255,255,255,.28);background:transparent;color:#e5e5e5;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap;transition:background .12s,color .12s}
+  .pill:hover{border-color:#fff}
+  .pill[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+  .ppl{display:flex;gap:6px;flex-wrap:wrap}
+  .ppl .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 5px}
+  .ppl .pill .mini{width:22px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none}
+  .ppl .pill.maya .mini{background:#E50914}
+  .ppl .pill.sam .mini{background:#2563EB}
+  .ppl .pill.noor .mini{background:#7C3AED}
+  .ppl .pill[aria-pressed="true"] .mini{outline:2px solid #000}
+  .ctl-mem{margin-left:auto}
+  .membtn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(229,9,20,.55);background:rgba(229,9,20,.12);color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .membtn:hover{background:rgba(229,9,20,.24)}
+  .membtn b{font-weight:800}
+  .membtn[disabled]{opacity:.45;cursor:default}
+  /* row */
+  .row{position:relative;padding:26px 4% 10px;max-width:1480px}
+  .rowhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .rowhead h2{font-size:clamp(19px,2vw,24px);font-weight:700;letter-spacing:-.01em;margin:0}
+  .rowhead span{font-size:13px;color:var(--mut);font-weight:500}
+  .rowhead .live{color:#46d369}
+  .picks{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 22px;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .picks::-webkit-scrollbar{height:6px}
+  .picks::-webkit-scrollbar-thumb{background:#3a3a3a;border-radius:99px}
+  .pick{flex:1 1 0;min-width:230px;max-width:340px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;background:#181818;border:2px solid transparent;transition:transform .18s ease,border-color .15s ease,box-shadow .18s ease;animation:rise .32s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .pick:hover{transform:translateY(-3px)}
+  .pick.selected{border-color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.6)}
+  .pickmain{display:block;width:100%;border:none;background:none;padding:0;text-align:left;color:inherit}
+  .poster{position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:14px 15px;background:var(--art,#1b1b1b)}
+  .poster:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 78% 22%,rgba(255,255,255,.22),transparent 60%),linear-gradient(0deg,rgba(0,0,0,.55) 0%,transparent 55%)}
+  .poster:after{content:attr(data-mark);position:absolute;right:8px;top:-14px;font-size:96px;font-weight:900;letter-spacing:-.06em;color:rgba(0,0,0,.26);line-height:1}
+  .poster .ptop{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .pickno{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.42);padding:4px 8px;border-radius:3px;backdrop-filter:blur(4px)}
+  .pickno b{color:var(--red);font-weight:900}
+  .kind{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .arttitle{position:relative;z-index:2;font-size:26px;font-weight:900;letter-spacing:-.025em;line-height:1.02;text-shadow:0 2px 12px rgba(0,0,0,.55);max-width:12ch}
+  .pickbody{padding:14px 15px 15px}
+  .pickbody .ttl{font-size:15px;font-weight:700;line-height:1.25;display:block}
+  .pickbody .meta{font-size:12.5px;color:var(--mut);margin-top:4px;display:block}
+  .pickbody .why{font-size:13px;color:#e0e0e0;line-height:1.4;margin-top:8px;display:block;min-height:36px}
+  .pickfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 15px 13px}
+  .fit{font-size:11.5px;font-weight:600;color:#46d369}
+  .fit.over{color:#ffa534}
+  .rej{border:1px solid rgba(255,255,255,.28);background:transparent;color:#ddd;border-radius:4px;padding:5px 10px;font-size:12px;font-weight:600}
+  .rej:hover{border-color:#fff;color:#fff}
+  .empty{grid-column:1/-1;width:100%;padding:34px 22px;border:1px dashed #3a3a3a;border-radius:6px;color:var(--mut);font-size:14.5px;line-height:1.5;text-align:center}
+  .empty b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+  .status{min-height:20px;font-size:13px;color:var(--mut);margin:0 4% 12px;max-width:1420px;padding:0 4px}
+  .status b{color:#fff;font-weight:600}
+  /* pick art */
+  .g1{--art:linear-gradient(135deg,#2a0a4a 0%,#8b1e5a 48%,#ff8a5b 100%)}
+  .g2{--art:linear-gradient(135deg,#06131f 0%,#0f4c75 52%,#38bdf8 100%)}
+  .g3{--art:linear-gradient(135deg,#052e2b 0%,#0f766e 55%,#5eead4 100%)}
+  .g4{--art:linear-gradient(135deg,#2e0a4f 0%,#7e22ce 55%,#f0abfc 100%)}
+  .g5{--art:linear-gradient(135deg,#3b1206 0%,#c2410c 52%,#fde68a 100%)}
+  .g6{--art:linear-gradient(135deg,#080d24 0%,#1d4ed8 55%,#93c5fd 100%)}
+  /* memory modal */
+  .overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+  .modal{width:100%;max-width:480px;background:#181818;border:1px solid #333;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.8);max-height:90vh;overflow:auto}
+  .mhead{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #2a2a2a}
+  .mhead b{font-size:17px;font-weight:700}
+  .xbtn{border:none;background:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+  .xbtn:hover{background:#2a2a2a;color:#fff}
+  .mbody{padding:16px 20px 20px}
+  .msub{font-size:13.5px;color:var(--mut);line-height:1.5;margin:0 0 12px}
+  .memlist{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+  .memitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid #2c2c2c;border-radius:6px;background:#111}
+  .memitem b{display:block;font-size:14px;font-weight:600}
+  .memitem span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+  .memitem .no{color:#ff6b6b;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;margin:0}
+  .mempty{border:1px dashed #333;border-radius:6px;padding:16px;font-size:13.5px;color:var(--mut);line-height:1.5;margin-bottom:14px}
+  .mempty b{display:block;color:#fff;margin-bottom:2px}
+  .resetbtn{width:100%;border:1px solid #444;background:transparent;color:#fff;border-radius:4px;padding:11px 14px;font-size:14px;font-weight:600}
+  .resetbtn:hover{background:#242424}
+  .resetbtn[disabled]{opacity:.4;cursor:not-allowed}
+  .mnote{font-size:12px;color:var(--dim);line-height:1.5;margin:10px 0 0;text-align:center}
   /* player */
-  .player{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:20px;color:#fff;animation:fade .2s ease}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-  .player .pback{position:relative;z-index:2;align-self:flex-start;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;backdrop-filter:blur(6px)}
-  .player .pback:hover{background:rgba(0,0,0,.6)}
-  .player .pcenter{position:relative;z-index:2;padding:0 6px}
-  .player .plabel{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)}
-  .player h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,5vw,64px);line-height:.95;letter-spacing:-.02em;margin:8px 0 8px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-  .player p{margin:0;font-size:12px;font-weight:700;color:rgba(255,255,255,.86)}
-  .player .pnote{margin-top:8px;font-size:10.5px;font-weight:600;color:rgba(255,255,255,.65)}
-  .pbar{position:relative;z-index:2;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 13px;backdrop-filter:blur(8px)}
-  .ptrack{height:5px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-bottom:8px}
-  .ptrack i{display:block;height:100%;width:0%;background:var(--red);border-radius:99px;transition:width .2s linear}
-  .prow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10.5px;font-weight:800}
-  .prow .psource{font-size:10px;font-weight:700;color:rgba(255,255,255,.74)}
-  .ppause{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:800}
+  .player{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;padding:22px 4% 30px}
+  .player:before{content:"";position:absolute;inset:0;background:var(--art,#111);opacity:.22;pointer-events:none}
+  .pback{position:relative;z-index:2;align-self:flex-start;border:none;background:none;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:4px}
+  .pback:hover{background:rgba(255,255,255,.1)}
+  .pcenter{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:900px}
+  .plabel{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+  .pcenter h3{font-size:clamp(38px,6vw,76px);font-weight:900;letter-spacing:-.035em;line-height:1;margin:0 0 12px}
+  .pcenter p{font-size:15px;color:#cfcfcf;margin:0 0 6px;line-height:1.5}
+  .pnote{color:#8c8c8c !important;font-size:13px !important;max-width:520px;margin-top:8px !important}
+  .pbar{position:relative;z-index:2}
+  .ptrack{height:4px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+  .ptrack i{display:block;height:100%;width:0;background:var(--red);transition:width .22s linear}
+  .prow{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:13px;color:#d2d2d2;flex-wrap:wrap}
+  .prow .psource{color:var(--dim);flex:1;min-width:160px}
+  .ppause{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:4px;padding:7px 16px;font-size:13px;font-weight:600}
   .ppause:hover{background:rgba(255,255,255,.12)}
-  /* side */
-  .side{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .card{background:linear-gradient(160deg,#1B1B1E 0%,#141416 100%);border:1px solid var(--line);border-radius:18px;padding:18px 18px 19px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
-  .kicker{display:block;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
-  h2.cardh{font-size:22px;letter-spacing:-.025em;line-height:1.1;margin:5px 0 0;font-weight:800;color:var(--cream)}
-  .sub{font-size:12px;line-height:1.5;font-weight:600;color:var(--mut);margin:8px 0 0}
-  .sub b{color:var(--cream);font-weight:800}
-  .memlist{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-  .mempty{font-size:11.5px;line-height:1.5;font-weight:600;color:var(--mut);background:rgba(244,239,230,.04);border:1px dashed var(--line2);border-radius:11px;padding:11px 12px}
-  .mempty b{color:var(--cream);font-weight:800}
-  .memitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(229,9,20,.08);border:1px solid rgba(229,9,20,.32);border-radius:11px;padding:9px 11px;animation:pop .2s ease both}
-  .memitem b{display:block;font-size:12px;font-weight:800;line-height:1.25;color:var(--cream)}
-  .memitem span{display:block;font-size:10px;font-weight:700;color:var(--mut);margin-top:2px}
-  .memitem .no{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FF8A92;white-space:nowrap}
-  .reset{margin-top:12px;width:100%;border:1px solid var(--line2);background:transparent;color:var(--cream);border-radius:10px;padding:9px 12px;font-size:11px;font-weight:800}
-  .reset:hover:not(:disabled){border-color:var(--cream)}
-  .reset:disabled{opacity:.38;cursor:not-allowed}
-  .memnote{font-size:10px;line-height:1.5;font-weight:600;color:var(--mut2);margin:9px 0 0}
-  .memnote b{color:var(--mut);font-weight:800}
-  .steplist{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
-  .steplist li{display:flex;gap:10px;align-items:flex-start}
-  .steplist .n{width:22px;height:22px;border-radius:50%;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.45);color:#FF7B84;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
-  .steplist b{display:block;font-size:12px;font-weight:800;line-height:1.3;color:var(--cream)}
-  .steplist span{display:block;font-size:11px;font-weight:600;line-height:1.45;color:var(--mut);margin-top:1px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
-  .chip{font-size:10px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--mut)}
-  .keep{margin-top:12px;font-size:11px;line-height:1.5;font-weight:600;color:var(--mut);border-top:1px solid var(--line);padding-top:11px}
-  .keep b{color:var(--cream);font-weight:800}
-  footer{max-width:1240px;margin:0 auto;padding:6px 28px 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.5;font-weight:600;color:var(--mut2)}
-  footer a{color:var(--cream);font-weight:800;text-decoration-color:var(--mut2);text-underline-offset:2px}
-  @media (max-width:1040px){
-    .layout{grid-template-columns:1fr}
-    .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-    .intro{flex-direction:column;align-items:flex-start}
-    .hint{max-width:none}
+  /* footer + proto */
+  footer{border-top:1px solid #1f1f1f;margin-top:26px;padding:24px 4% 34px;max-width:1480px;margin-left:auto;margin-right:auto;font-size:12.5px;color:var(--dim);line-height:1.6;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer a{color:#cfcfcf;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer b{color:#e5e5e5;font-weight:600}
+  .proto{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(20,20,20,.94);border:1px solid #333;color:#fff;font-size:11.5px;font-weight:500;line-height:1;border-radius:999px;padding:7px 7px 7px 12px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100vw - 32px)}
+  .proto i{width:6px;height:6px;border-radius:50%;background:#46d369;display:block;flex:none}
+  .proto span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proto a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .proto button{border:none;background:transparent;color:#9a9a9a;font-size:14px;line-height:1;padding:2px 4px}
+  @media (max-width:1020px){
+    .nav{display:none}
+    .billboard{min-height:480px}
+    .controls{margin-top:0;border-radius:0;margin-left:0;margin-right:0;border-left:none;border-right:none}
+    .pick{flex:0 0 76vw;max-width:none}
   }
-  @media (max-width:760px){
-    .picks{grid-template-columns:1fr}
-    .poster{height:108px}
-    .side{grid-template-columns:1fr}
-    .topbar{padding:12px 16px;flex-wrap:wrap}
-    .topbar .right{order:3;width:100%;justify-content:space-between;white-space:normal}
-    .wrap{padding:22px 16px 20px}
-    .app{padding:15px 13px 14px}
-    .ctl-label{width:100%}
-    .picks-meta{max-width:100%;text-align:left}
-    .picks-head{flex-direction:column;align-items:flex-start}
-    .whos{display:none}
-    footer{padding:6px 16px 26px}
+  @media (max-width:620px){
+    .hdr{height:56px;padding:0 16px}
+    .billboard{min-height:440px}
+    .bd-inner{padding:90px 16px 30px}
+    .bd-why{font-size:14.5px}
+    .btn-play,.btn-ghost{font-size:15px;padding:11px 18px}
+    .row{padding-left:16px;padding-right:16px}
+    .status{margin:0 16px 10px}
+    .pick{flex:0 0 84vw}
+    .proto{bottom:12px;left:10px}
+    footer{padding:20px 16px 70px}
   }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
-  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="left">
-    <img src="../assets/netflix.svg" alt="Netflix">
-    <span class="slash">/</span>
-    <span class="feat">Tonight <span>· live prototype</span></span>
-  </div>
-  <div class="right">
-    <a class="backlink" href="../">← All four demos</a>
-    <span class="flag"><i></i> Independent concept · not affiliated with Netflix</span>
+
+<header class="hdr" id="hdr">
+  <a class="nlogo" href="#" aria-label="Netflix home" id="logoHome">
+    <svg viewBox="0 0 141 277" aria-hidden="true"><path d="M140.803 258.904c-15.404 2.705-31.079 3.516-47.294 5.676l-49.458-144.856v151.073c-15.404 1.621-29.457 3.783-44.051 5.945v-276.742h41.08l56.212 157.021v-157.021h43.511v258.904z" fill="#E50914"/></svg>
+  </a>
+  <nav class="nav" aria-label="Netflix navigation">
+    <button type="button" class="on">Home</button>
+    <button type="button" data-chrome="TV Shows">TV Shows</button>
+    <button type="button" data-chrome="Movies">Movies</button>
+    <button type="button" data-chrome="New &amp; Popular">New &amp; Popular</button>
+    <button type="button" data-chrome="My List">My List</button>
+  </nav>
+  <span class="spacer"></span>
+  <button class="search" type="button" aria-label="Search" data-chrome="Search">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+  </button>
+  <div class="profile" id="profile">
+    <button class="pbtn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false">
+      <span class="pav maya" id="hdrAv">M</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 9l7 7 7-7z"/></svg>
+    </button>
+    <div class="pmenu" id="profileMenu" role="group" aria-label="Who's watching">
+      <div class="ph">Who’s watching?</div>
+      <div id="profileList"></div>
+      <div class="pfoot"><a href="../">← All four demos</a> · Concept prototype</div>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="intro">
-    <div>
-      <div class="eyebrow">Netflix · Tonight · Feature prototype</div>
-      <h1>Netflix knows what you like. <em>It still doesn’t know what tonight is.</em></h1>
-      <p class="lede">One screen, three picks with a reason, one press to play — and a “not for us” that is remembered. <b>Try it:</b> set the time window and who’s watching, pick a mood, reject a title, or press play.</p>
+<main id="app">
+  <section class="billboard" aria-label="Tonight’s top pick">
+    <div class="bd-art" id="bdArt" data-mark=""></div>
+    <div class="bd-inner">
+      <span class="bd-kicker"><i></i><span id="bdKicker">Pick 1 of 3 · Tonight</span></span>
+      <h1 id="bdTitle">—</h1>
+      <div class="bd-meta" id="bdMeta"></div>
+      <p class="bd-why" id="bdWhy">—</p>
+      <div class="bd-cta">
+        <button class="btn-play" id="playBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span id="playLabel">Play</span>
+        </button>
+        <button class="btn-ghost" id="bdReject" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          Not for us
+        </button>
+        <button class="bd-shuffle" id="shuffleBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3l4 10h8M3 17h3l1.5-3.8M14 7h6m0 0-2.5-2.5M20 7l-2.5 2.5"/></svg>
+          Shuffle the 3
+        </button>
+      </div>
     </div>
-    <div class="hint"><b>What is clickable</b>Time, company and mood rebuild the three picks live. “Not for us” swaps the card and stores the rejection. Press play to start in one press.</div>
-  </div>
+  </section>
 
-  <div class="layout">
-    <section class="tv" aria-label="Tonight TV interface prototype">
-      <div class="tvtop">
-        <span class="tvscreen-label">Tonight · sample TV session · 9:20 PM</span>
-        <span class="tvscreen-chip">≤ 2 taps to play</span>
+  <section class="controls" aria-label="Tonight filters">
+    <div class="ctl">
+      <span class="lbl">Watching</span>
+      <div class="ppl" role="group" aria-label="Who’s watching" id="peopleChips">
+        <button class="pill maya" type="button" data-person="maya" aria-pressed="true"><span class="mini">M</span>Maya</button>
+        <button class="pill sam" type="button" data-person="sam" aria-pressed="true"><span class="mini">S</span>Sam</button>
+        <button class="pill noor" type="button" data-person="noor" aria-pressed="false"><span class="mini">N</span>Noor</button>
       </div>
-      <div class="tvframe">
-        <div class="app" id="app">
-          <div class="appbar">
-            <div class="brandmini">
-              <img src="../assets/netflix.svg" alt="Netflix">
-              <b>Tonight</b>
-              <span>Sample screen</span>
-            </div>
-            <div class="whos" id="whosLine"></div>
-          </div>
-
-          <div class="controls" aria-label="Tonight filters">
-            <div class="ctlrow">
-              <span class="ctl-label" id="winLabel">How long?</span>
-              <div class="seg" role="group" aria-labelledby="winLabel" id="winSeg">
-                <button type="button" data-win="30" aria-pressed="false">30 min</button>
-                <button type="button" data-win="60" aria-pressed="true">About 1 hour</button>
-                <button type="button" data-win="any" aria-pressed="false">Anytime</button>
-              </div>
-            </div>
-            <div class="ctlrow">
-              <span class="ctl-label" id="whoLabel">Who’s watching?</span>
-              <div class="profiles" role="group" aria-labelledby="whoLabel" id="peopleChips">
-                <button type="button" class="pchip" data-person="maya" aria-pressed="true"><i>✓</i>Maya</button>
-                <button type="button" class="pchip" data-person="sam" aria-pressed="true"><i>✓</i>Sam</button>
-                <button type="button" class="pchip" data-person="noor" aria-pressed="false"><i>✓</i>Noor</button>
-              </div>
-            </div>
-            <div class="ctlrow">
-              <span class="ctl-label" id="moodLabel">Mood</span>
-              <div class="moods" role="group" aria-labelledby="moodLabel" id="moodTabs">
-                <button type="button" data-mood="light" aria-pressed="true">Something light</button>
-                <button type="button" data-mood="scare" aria-pressed="false">Scare me</button>
-                <button type="button" data-mood="family" aria-pressed="false">Family movie night</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="picks-head">
-            <h2 id="picksTitle">Tonight’s three. <em>Each with a why.</em></h2>
-            <span class="picks-meta" id="picksMeta" aria-live="polite"></span>
-          </div>
-          <div class="picks" id="picks"></div>
-
-          <div class="actions">
-            <button class="playbtn" id="playBtn" type="button"><span class="tri">▶</span> <span id="playLabel">Play pick 1</span></button>
-            <button class="shuffle" id="shuffleBtn" type="button">Shuffle the 3</button>
-          </div>
-          <p class="status" id="tvStatus" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="player" id="player" hidden aria-label="Simulated playback">
-          <button class="pback" id="backBtn" type="button">← Back to Tonight</button>
-          <div class="pcenter">
-            <div class="plabel">Now playing · started from Tonight</div>
-            <h3 id="plTitle">—</h3>
-            <p id="plMeta">—</p>
-            <p class="pnote">1 press from the three picks. Simulated playback — no video stream in this prototype.</p>
-          </div>
-          <div class="pbar">
-            <div class="ptrack"><i id="pFill"></i></div>
-            <div class="prow">
-              <span><span id="pElapsed">0:00</span> / <span id="pTotal">0:00</span></span>
-              <span class="psource" id="pSource">Started in 1 press</span>
-              <button class="ppause" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
-            </div>
-          </div>
-        </div>
+    </div>
+    <div class="ctl">
+      <span class="lbl">Time</span>
+      <div class="seg" role="group" aria-label="How long have you got" id="winSeg">
+        <button class="pill" type="button" data-win="30" aria-pressed="false">30 min</button>
+        <button class="pill" type="button" data-win="60" aria-pressed="true">About 1 hour</button>
+        <button class="pill" type="button" data-win="any" aria-pressed="false">Anytime</button>
       </div>
-    </section>
+    </div>
+    <div class="ctl">
+      <span class="lbl">Mood</span>
+      <div class="seg" role="group" aria-label="Pick a mood" id="moodTabs">
+        <button class="pill" type="button" data-mood="light" aria-pressed="true">Something light</button>
+        <button class="pill" type="button" data-mood="scare" aria-pressed="false">Scare me</button>
+        <button class="pill" type="button" data-mood="family" aria-pressed="false">Family movie night</button>
+      </div>
+    </div>
+    <div class="ctl ctl-mem">
+      <button class="membtn" id="memBtn" type="button">Remembered “no” <b id="memCount">0</b></button>
+    </div>
+  </section>
 
-    <aside class="side">
-      <section class="card" aria-label="Rejection memory">
-        <span class="kicker">Rejection memory</span>
-        <h2 class="cardh">It remembers <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red)">the no.</em></h2>
-        <p class="sub">Reject → swap → remember. <b>Tonight starts from the same list AI Discover already keeps</b> in the tab, not a new one.</p>
-        <ul class="memlist" id="memList"></ul>
-        <button class="reset" id="resetMem" type="button">Reset tonight’s memory</button>
-        <p class="memnote"><b>Prototype memory:</b> saved in this browser only. In the proposal it lives on the member’s profile across sessions.</p>
-      </section>
-
-      <section class="card" aria-label="How Tonight works">
-        <span class="kicker">How it works</span>
-        <h2 class="cardh">Three questions. <em style="font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--red)">One press.</em></h2>
-        <ol class="steplist">
-          <li><span class="n">1</span><div><b>Window and company</b><span>How long have you got, and who’s on the sofa? Two taps, at most.</span></div></li>
-          <li><span class="n">2</span><div><b>Three picks, each with a why</b><span>“Because you finished The Diplomat.” No rows, no sea of titles.</span></div></li>
-          <li><span class="n">3</span><div><b>Play one. Or tell us no.</b><span>One press starts. “Not for us” swaps it and teaches the next pick.</span></div></li>
-        </ol>
-        <div class="chips"><span class="chip">3 picks only</span><span class="chip">1 press to play</span><span class="chip">Reject → swap</span><span class="chip">≤ 2 min target</span></div>
-        <p class="keep"><b>The home screen stays.</b> Tonight is an extra door, not a replacement — browsing rows remain for the days you want to wander.</p>
-      </section>
-    </aside>
-  </div>
+  <section class="row" aria-label="Tonight’s three picks">
+    <div class="rowhead">
+      <h2>Tonight’s three</h2>
+      <span id="picksMeta" aria-live="polite"></span>
+    </div>
+    <div class="picks" id="picks"></div>
+    <p class="status" id="tvStatus" role="status" aria-live="polite"></p>
+  </section>
 
   <footer>
-    <span>Independent portfolio prototype by Nikhil Lohia · not affiliated with or endorsed by Netflix.</span>
-    <span>Single-feature demo, not a full streaming site. Titles, reasons and session data are illustrative. <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></span>
+    <div><b>Independent concept by Nikhil Lohia.</b> Not affiliated with Netflix. Titles, reasons and data are samples. No video plays and nothing is saved outside this browser.</div>
+    <div><a href="../">← All four demos</a> · <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></div>
   </footer>
 </main>
+
+<!-- rejection memory modal -->
+<div class="overlay" id="memOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="memTitle">
+  <div class="modal">
+    <div class="mhead">
+      <b id="memTitle">Not for us</b>
+      <button class="xbtn" id="memClose" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="mbody">
+      <p class="msub">Every “not for us” is remembered, so tonight’s picks learn what to skip.</p>
+      <ul class="memlist" id="memList"></ul>
+      <button class="resetbtn" id="resetMem" type="button">Reset tonight’s memory</button>
+      <p class="mnote">Saved in this browser only.</p>
+    </div>
+  </div>
+</div>
+
+<!-- simulated player -->
+<div class="player" id="player" hidden aria-label="Simulated playback">
+  <button class="pback" id="backBtn" type="button">← Back to Tonight</button>
+  <div class="pcenter">
+    <div class="plabel">Now playing · one press</div>
+    <h3 id="plTitle">—</h3>
+    <p id="plMeta">—</p>
+    <p class="pnote">Sample playback only — no video stream. It runs 60× faster so you can see it finish.</p>
+  </div>
+  <div class="pbar">
+    <div class="ptrack"><i id="pFill"></i></div>
+    <div class="prow">
+      <span><span id="pElapsed">0:00</span> / <span id="pTotal">0:00</span></span>
+      <span class="psource" id="pSource">Started in one press</span>
+      <button class="ppause" id="pauseBtn" type="button" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+</div>
+
+<div class="proto" id="proto" role="note">
+  <i></i><span>Prototype · tap a pick, then Play</span><a href="../">All demos</a><button type="button" id="protoClose" aria-label="Dismiss prototype note">×</button>
+</div>
+<div class="toast" id="chromeToast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2a2a;border:1px solid #444;color:#fff;font-size:13px;padding:10px 16px;border-radius:6px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;max-width:90vw"></div>
 
 <script>
 (function(){
@@ -325,38 +356,38 @@
     family: {label:'Family movie night', short:'Family'}
   };
   const WINDOWS = {
-    '30':  {label:'30 min',       max:30,       phrase:'Fits a 30-minute window'},
-    '60':  {label:'About 1 hour', max:65,       phrase:'Fits about an hour'},
+    '30':  {label:'30 min',       max:30,       phrase:'Fits 30 min'},
+    '60':  {label:'About 1 hour', max:65,       phrase:'Fits about 1 hour'},
     'any': {label:'Anytime',      max:Infinity, phrase:'No time limit'}
   };
   const PEOPLE = {maya:'Maya', sam:'Sam', noor:'Noor'};
 
-  // Illustrative sample catalogue: real show names, invented affinity + reasons.
+  // Sample catalogue: real titles, invented match scores and reasons.
   const TITLES = [
-    {id:'emily',     title:'Emily in Paris',                mood:'light',  mins:34,  type:'Series', grad:'g1', ep:'S1 E1',  seed:1,  prof:{maya:1,    sam:.95, noor:.4},  why:'Because Maya finished The Diplomat'},
-    {id:'brooklyn',  title:'Brooklyn Nine-Nine',           mood:'light',  mins:22,  type:'Series', grad:'g2', ep:'S1 E1',  seed:2,  prof:{maya:.8,   sam:1,   noor:.8},  why:'Sam’s comfort rewatch'},
-    {id:'goodplace', title:'The Good Place',                mood:'light',  mins:24,  type:'Series', grad:'g3', ep:'S1 E1',  seed:3,  prof:{maya:.9,   sam:.9,  noor:.7},  why:'Smart, short, and nobody’s seen it yet'},
-    {id:'diplomat',  title:'The Diplomat',                  mood:'light',  mins:50,  type:'Series', grad:'g6', ep:'S3 E1',  seed:4,  prof:{maya:.95,  sam:.8,  noor:.3},  why:'New season · Maya watched S2'},
-    {id:'loveblind', title:'Love Is Blind',                 mood:'light',  mins:48,  type:'Series', grad:'g4', ep:'S8 E1',  seed:5,  prof:{maya:1,    sam:.4,  noor:.8},  why:'Maya’s guilty pleasure'},
-    {id:'modern',    title:'Modern Family',                 mood:'light',  mins:22,  type:'Series', grad:'g5', ep:'S1 E1',  seed:6,  prof:{maya:.8,   sam:.8,  noor:.7},  why:'Dinner-time comfort'},
-    {id:'kims',      title:'Kim’s Convenience',             mood:'light',  mins:22,  type:'Series', grad:'g3', ep:'S1 E1',  seed:7,  prof:{maya:.7,   sam:.8,  noor:.8},  why:'Easy laugh, 22 minutes'},
-    {id:'blackmirror',title:'Black Mirror',                 mood:'scare',  mins:52,  type:'Series', grad:'g6', ep:'S7 E1',  seed:11, prof:{maya:.9,   sam:1,   noor:.5},  why:'New season · Sam watched S6'},
-    {id:'stranger',  title:'Stranger Things',               mood:'scare',  mins:51,  type:'Series', grad:'g4', ep:'S5 E1',  seed:12, prof:{maya:.8,   sam:1,   noor:1},   why:'Everyone’s in for this one'},
-    {id:'hillhouse', title:'The Haunting of Hill House',    mood:'scare',  mins:58,  type:'Series', grad:'g6', ep:'S1 E1',  seed:13, prof:{maya:1,    sam:.6,  noor:.5},  why:'Maya’s slow-burn pick'},
-    {id:'twilight',  title:'The Twilight Zone',             mood:'scare',  mins:25,  type:'Series', grad:'g2', ep:'S1 E1',  seed:14, prof:{maya:.6,   sam:.8,  noor:.6},  why:'A 25-minute classic'},
-    {id:'goosebumps',title:'Goosebumps',                    mood:'scare',  mins:26,  type:'Series', grad:'g5', ep:'S1 E1',  seed:15, prof:{maya:.5,   sam:.8,  noor:.9},  why:'Noor’s pick'},
-    {id:'creeped',   title:'Creeped Out',                   mood:'scare',  mins:24,  type:'Series', grad:'g4', ep:'S1 E1',  seed:16, prof:{maya:.5,   sam:.7,  noor:.8},  why:'Short scare, no commitment'},
-    {id:'afraid',    title:'Are You Afraid of the Dark?',   mood:'scare',  mins:24,  type:'Series', grad:'g1', ep:'S1 E1',  seed:17, prof:{maya:.5,   sam:.7,  noor:.8},  why:'Campfire stories, one sitting'},
-    {id:'bluey',     title:'Bluey',                         mood:'family', mins:8,   type:'Series', grad:'g2', ep:'S1 E1',  seed:21, prof:{maya:.9,   sam:.9,  noor:.9},  why:'Eight minutes, everyone smiles'},
-    {id:'shaun',     title:'Shaun the Sheep',               mood:'family', mins:7,   type:'Series', grad:'g3', ep:'S1 E1',  seed:22, prof:{maya:.9,   sam:.9,  noor:.9},  why:'A seven-minute win'},
-    {id:'puffin',    title:'Puffin Rock',                   mood:'family', mins:24,  type:'Series', grad:'g1', ep:'S1 E1',  seed:23, prof:{maya:.8,   sam:.8,  noor:.9},  why:'Calm, gentle, winding down'},
-    {id:'gruffalo',  title:'The Gruffalo',                  mood:'family', mins:27,  type:'Film',   grad:'g5', ep:'Short film', seed:24, prof:{maya:.8, sam:.9, noor:.9}, why:'A bedtime classic in 27 minutes'},
-    {id:'stickman',  title:'Stick Man',                     mood:'family', mins:27,  type:'Film',   grad:'g6', ep:'Short film', seed:25, prof:{maya:.8, sam:.8, noor:.9}, why:'One more story before bed'},
-    {id:'broom',     title:'Room on the Broom',             mood:'family', mins:27,  type:'Film',   grad:'g4', ep:'Short film', seed:26, prof:{maya:.8, sam:.8, noor:.9}, why:'The whole sofa will like it'},
-    {id:'seabeast',  title:'The Sea Beast',                 mood:'family', mins:115, type:'Film',   grad:'g2', ep:'Feature film', seed:27, prof:{maya:.8, sam:.8, noor:.9}, why:'Everyone’s home tonight'},
-    {id:'paddington',title:'Paddington',                    mood:'family', mins:95,  type:'Film',   grad:'g5', ep:'Feature film', seed:28, prof:{maya:.8, sam:.8, noor:.9}, why:'A family-night sure thing'},
-    {id:'klaus',     title:'Klaus',                         mood:'family', mins:97,  type:'Film',   grad:'g1', ep:'Feature film', seed:29, prof:{maya:.8, sam:.9, noor:.8}, why:'Warm, funny, everyone stays awake'},
-    {id:'toystory',  title:'Toy Story 2',                   mood:'family', mins:92,  type:'Film',   grad:'g3', ep:'Feature film', seed:30, prof:{maya:.8, sam:.8, noor:.8}, why:'The safe family rewatch'}
+    {id:'emily',     title:'Emily in Paris',                mood:'light',  mins:34,  type:'Series', art:'g1', ep:'S1 E1',  seed:1,  prof:{maya:1,    sam:.95, noor:.4},  why:'Because Maya finished The Diplomat'},
+    {id:'brooklyn',  title:'Brooklyn Nine-Nine',           mood:'light',  mins:22,  type:'Series', art:'g2', ep:'S1 E1',  seed:2,  prof:{maya:.8,   sam:1,   noor:.8},  why:'Sam’s comfort rewatch'},
+    {id:'goodplace', title:'The Good Place',                mood:'light',  mins:24,  type:'Series', art:'g4', ep:'S1 E1',  seed:3,  prof:{maya:.9,   sam:.9,  noor:.7},  why:'Smart, short and new to you'},
+    {id:'diplomat',  title:'The Diplomat',                  mood:'light',  mins:50,  type:'Series', art:'g6', ep:'S3 E1',  seed:4,  prof:{maya:.95,  sam:.8,  noor:.3},  why:'New season · Maya watched S2'},
+    {id:'loveblind', title:'Love Is Blind',                 mood:'light',  mins:48,  type:'Series', art:'g4', ep:'S8 E1',  seed:5,  prof:{maya:1,    sam:.4,  noor:.8},  why:'Maya’s guilty pleasure'},
+    {id:'modern',    title:'Modern Family',                 mood:'light',  mins:22,  type:'Series', art:'g5', ep:'S1 E1',  seed:6,  prof:{maya:.8,   sam:.8,  noor:.7},  why:'Dinner-time comfort'},
+    {id:'kims',      title:'Kim’s Convenience',             mood:'light',  mins:22,  type:'Series', art:'g3', ep:'S1 E1',  seed:7,  prof:{maya:.7,   sam:.8,  noor:.8},  why:'Easy laugh, 22 minutes'},
+    {id:'blackmirror',title:'Black Mirror',                 mood:'scare',  mins:52,  type:'Series', art:'g6', ep:'S7 E1',  seed:11, prof:{maya:.9,   sam:1,   noor:.5},  why:'New season · Sam watched S6'},
+    {id:'stranger',  title:'Stranger Things',               mood:'scare',  mins:51,  type:'Series', art:'g4', ep:'S5 E1',  seed:12, prof:{maya:.8,   sam:1,   noor:1},   why:'Everyone’s in for this one'},
+    {id:'hillhouse', title:'The Haunting of Hill House',    mood:'scare',  mins:58,  type:'Series', art:'g6', ep:'S1 E1',  seed:13, prof:{maya:1,    sam:.6,  noor:.5},  why:'Maya’s slow-burn pick'},
+    {id:'twilight',  title:'The Twilight Zone',             mood:'scare',  mins:25,  type:'Series', art:'g2', ep:'S1 E1',  seed:14, prof:{maya:.6,   sam:.8,  noor:.6},  why:'A 25-minute classic'},
+    {id:'goosebumps',title:'Goosebumps',                    mood:'scare',  mins:26,  type:'Series', art:'g5', ep:'S1 E1',  seed:15, prof:{maya:.5,   sam:.8,  noor:.9},  why:'Noor’s pick'},
+    {id:'creeped',   title:'Creeped Out',                   mood:'scare',  mins:24,  type:'Series', art:'g4', ep:'S1 E1',  seed:16, prof:{maya:.5,   sam:.7,  noor:.8},  why:'Short scare, no commitment'},
+    {id:'afraid',    title:'Are You Afraid of the Dark?',   mood:'scare',  mins:24,  type:'Series', art:'g1', ep:'S1 E1',  seed:17, prof:{maya:.5,   sam:.7,  noor:.8},  why:'Campfire stories, one sitting'},
+    {id:'bluey',     title:'Bluey',                         mood:'family', mins:8,   type:'Series', art:'g2', ep:'S1 E1',  seed:21, prof:{maya:.9,   sam:.9,  noor:.9},  why:'Eight minutes, everyone smiles'},
+    {id:'shaun',     title:'Shaun the Sheep',               mood:'family', mins:7,   type:'Series', art:'g3', ep:'S1 E1',  seed:22, prof:{maya:.9,   sam:.9,  noor:.9},  why:'A seven-minute win'},
+    {id:'puffin',    title:'Puffin Rock',                   mood:'family', mins:24,  type:'Series', art:'g1', ep:'S1 E1',  seed:23, prof:{maya:.8,   sam:.8,  noor:.9},  why:'Calm, gentle, winding down'},
+    {id:'gruffalo',  title:'The Gruffalo',                  mood:'family', mins:27,  type:'Film',   art:'g5', ep:'Short film', seed:24, prof:{maya:.8, sam:.9, noor:.9}, why:'A bedtime classic in 27 minutes'},
+    {id:'stickman',  title:'Stick Man',                     mood:'family', mins:27,  type:'Film',   art:'g6', ep:'Short film', seed:25, prof:{maya:.8, sam:.8, noor:.9}, why:'One more story before bed'},
+    {id:'broom',     title:'Room on the Broom',             mood:'family', mins:27,  type:'Film',   art:'g4', ep:'Short film', seed:26, prof:{maya:.8, sam:.8, noor:.9}, why:'The whole sofa will like it'},
+    {id:'seabeast',  title:'The Sea Beast',                 mood:'family', mins:115, type:'Film',   art:'g2', ep:'Feature film', seed:27, prof:{maya:.8, sam:.8, noor:.9}, why:'Everyone’s home tonight'},
+    {id:'paddington',title:'Paddington',                    mood:'family', mins:95,  type:'Film',   art:'g5', ep:'Feature film', seed:28, prof:{maya:.8, sam:.8, noor:.9}, why:'A family-night sure thing'},
+    {id:'klaus',     title:'Klaus',                         mood:'family', mins:97,  type:'Film',   art:'g1', ep:'Feature film', seed:29, prof:{maya:.8, sam:.9, noor:.8}, why:'Warm, funny, everyone stays awake'},
+    {id:'toystory',  title:'Toy Story 2',                   mood:'family', mins:92,  type:'Film',   art:'g3', ep:'Feature film', seed:30, prof:{maya:.8, sam:.8, noor:.8}, why:'The safe family rewatch'}
   ];
 
   const byId = Object.fromEntries(TITLES.map(t => [t.id, t]));
@@ -377,12 +408,17 @@
   const $ = id => document.getElementById(id);
   const picksEl = $('picks'), playBtn = $('playBtn'), playLabel = $('playLabel');
   const tvStatus = $('tvStatus'), memList = $('memList'), resetMem = $('resetMem');
-  const player = $('player');
+  const player = $('player'), memOverlay = $('memOverlay');
 
   const fmt = m => m >= 60 ? `${Math.floor(m/60)}h ${m % 60 ? (m%60)+'m' : ''}`.trim() : `${m} min`;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const peopleLabel = () => [...state.people].map(p => PEOPLE[p]);
   const joinNames = arr => arr.length <= 1 ? (arr[0] || '') : arr.slice(0,-1).join(', ') + ' & ' + arr[arr.length-1];
+  const matchPct = t => {
+    const people = [...state.people];
+    if(!people.length) return 0;
+    return Math.round(people.reduce((a,p) => a + (t.prof[p] ?? 0), 0) / people.length * 100);
+  };
 
   function saveMemory(){
     try { localStorage.setItem(MEM_KEY, JSON.stringify([...state.rejected])); } catch(e) {}
@@ -406,6 +442,21 @@
   let currentPicks = [];
   let shuffleShift = 0;
 
+  function renderProfile(){
+    $('profileList').innerHTML = Object.keys(PEOPLE).map(p => {
+      const on = state.people.has(p);
+      return `<button class="prow" type="button" data-person="${p}" aria-pressed="${on}">
+        <span class="pav lg ${p}">${PEOPLE[p][0]}</span>
+        <span class="who">${PEOPLE[p]}<small>${on ? 'Watching tonight' : 'Not watching'}</small></span>
+        <span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+      </button>`;
+    }).join('');
+    const names = [...state.people];
+    const first = names[0] || 'maya';
+    $('hdrAv').className = 'pav ' + first;
+    $('hdrAv').textContent = PEOPLE[first][0];
+  }
+
   function renderPicks(){
     currentPicks = computePicks();
     if(currentPicks.length > 1 && shuffleShift) shuffleShift %= currentPicks.length;
@@ -413,38 +464,35 @@
     state.selected = Math.min(state.selected, Math.max(currentPicks.length - 1, 0));
     const max = WINDOWS[state.win].max;
     const longest = currentPicks.reduce((m,t) => Math.max(m, t.mins), 0);
-    const names = peopleLabel();
-
-    $('whosLine').innerHTML = names.length
-      ? `Good evening, <b>${esc(joinNames(names))}</b><br>${esc(MOODS[state.mood].label)} · ${esc(WINDOWS[state.win].label)}`
-      : `Pick at least one viewer`;
 
     const metaBits = currentPicks.length
-      ? [`${currentPicks.length} pick${currentPicks.length === 1 ? '' : 's'}`, longest ? `longest ${fmt(longest)}` : '', WINDOWS[state.win].label]
-      : ['No picks fit — widen the window or reset memory'];
+      ? [`${currentPicks.length} pick${currentPicks.length === 1 ? '' : 's'}`, longest ? `longest ${fmt(longest)}` : '', MOODS[state.mood].label, WINDOWS[state.win].label]
+      : ['No picks fit'];
     $('picksMeta').textContent = metaBits.filter(Boolean).join(' · ');
 
     if(!currentPicks.length){
-      picksEl.innerHTML = `<div class="empty"><b>Nothing left that fits.</b>${state.rejected.size ? 'You’ve said no to everything in this window or mood. Try another window, mood or reset tonight’s memory.' : 'Try a wider window, another mood, or add a viewer.'}</div>`;
+      picksEl.innerHTML = `<div class="empty"><b>Nothing left that fits.</b>Try a different time, mood or who’s watching — or reset the remembered “no”.</div>`;
     } else {
       picksEl.innerHTML = currentPicks.map((t,i) => {
         const sel = i === state.selected;
         const allIn = ['maya','sam','noor'].every(p => state.people.has(p) && (t.prof[p] ?? 0) >= 0.6);
-        const fit = t.mins <= max ? WINDOWS[state.win].phrase : '';
+        const fit = t.mins <= max ? WINDOWS[state.win].phrase : 'Over the window';
         return `
-          <article class="pick ${sel ? 'selected' : ''}" style="animation-delay:${i*35}ms">
-            <div class="poster grad-${t.grad}">
-              <div class="ptop"><span class="kind">${esc(t.type)}</span><span class="num">${i === 0 ? 'Pick 1' : 'Pick ' + (i+1)}</span></div>
-              <h3>${esc(t.title)}</h3>
-            </div>
-            <button type="button" class="pickmain" data-pick="${i}" aria-pressed="${sel}" aria-label="Select ${esc(t.title)} as tonight’s pick">
-              <span class="ttl">${esc(t.title)}</span>
-              <span class="meta">${esc(MOODS[t.mood].label)} · ${esc(fmt(t.mins))} · ${esc(t.type)}</span>
-              <span class="why">${esc(t.why)}${allIn ? ' · everyone’s in' : ''}</span>
+          <article class="pick ${sel ? 'selected' : ''}" style="animation-delay:${i*40}ms">
+            <button type="button" class="pickmain" data-pick="${i}" aria-pressed="${sel}" aria-label="Pick ${esc(t.title)} — ${esc(fmt(t.mins))}">
+              <span class="poster ${t.art}" data-mark="${esc(t.title[0])}">
+                <span class="ptop"><span class="pickno"><b>${i+1}</b> Pick</span><span class="kind">${esc(t.type)}</span></span>
+                <span class="arttitle">${esc(t.title)}</span>
+              </span>
+              <span class="pickbody">
+                <span class="ttl">${esc(t.title)}</span>
+                <span class="meta">${esc(fmt(t.mins))} · ${esc(MOODS[t.mood].label)} · ${esc(t.ep)}</span>
+                <span class="why">${esc(t.why)}${allIn ? ' · everyone’s in' : ''}</span>
+              </span>
             </button>
             <div class="pickfoot">
-              <span class="fit">${esc(fit || 'Over the window')}</span>
-              <button type="button" class="reject" data-reject="${esc(t.id)}" aria-label="Not for us: swap ${esc(t.title)} and remember the no">Not for us</button>
+              <span class="fit ${t.mins <= max ? '' : 'over'}">${esc(fit)}</span>
+              <button type="button" class="rej" data-reject="${esc(t.id)}" aria-label="Not for us: swap ${esc(t.title)}">Not for us</button>
             </div>
           </article>`;
       }).join('');
@@ -452,20 +500,44 @@
 
     const selT = currentPicks[state.selected];
     playBtn.disabled = !selT;
-    playLabel.textContent = selT ? `Play ${selT.title}` : 'Play pick 1';
+    playLabel.textContent = selT ? `Play ${selT.title}` : 'Play';
     $('shuffleBtn').disabled = currentPicks.length < 2;
+    const bdReject = $('bdReject');
+    bdReject.disabled = !selT;
+    if(selT) bdReject.dataset.reject = selT.id;
+
+    // billboard
+    const bdArt = $('bdArt');
+    if(selT){
+      $('bdTitle').textContent = selT.title;
+      $('bdKicker').textContent = `Pick ${state.selected + 1} of ${currentPicks.length} · ${MOODS[selT.mood].label}`;
+      $('bdMeta').innerHTML = `<span class="match">${matchPct(selT)}% match</span><span>${esc(selT.type)}</span><span>${esc(fmt(selT.mins))}</span><span class="pg">${esc(selT.ep)}</span><span>${esc(selT.mood === 'family' ? 'All ages' : '13+')}</span>`;
+      $('bdWhy').textContent = selT.why + '.';
+      bdArt.className = 'bd-art ' + selT.art;
+      bdArt.dataset.mark = selT.title.split(' ')[0];
+    } else {
+      $('bdTitle').textContent = 'No picks yet';
+      $('bdKicker').textContent = 'Tonight';
+      $('bdMeta').innerHTML = '';
+      $('bdWhy').textContent = 'Change the time, mood or who’s watching.';
+      bdArt.className = 'bd-art';
+      bdArt.dataset.mark = '';
+    }
 
     document.querySelectorAll('#winSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.win === state.win)));
     document.querySelectorAll('#peopleChips button').forEach(b => b.setAttribute('aria-pressed', String(state.people.has(b.dataset.person))));
     document.querySelectorAll('#moodTabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mood === state.mood)));
+    renderProfile();
     renderMemory();
   }
 
   function renderMemory(){
     const ids = [...state.rejected].filter(id => byId[id]);
     resetMem.disabled = ids.length === 0;
+    $('memCount').textContent = ids.length;
+    $('memBtn').disabled = ids.length === 0;
     if(!ids.length){
-      memList.innerHTML = `<li class="mempty"><b>No rejections yet.</b> Hit “Not for us” on any pick — it swaps instantly and the no is remembered here.</li>`;
+      memList.innerHTML = `<li class="mempty"><b>No “no” yet.</b>Hit “Not for us” on a pick. It swaps straight away and is remembered here.</li>`;
       return;
     }
     memList.innerHTML = ids.map(id => {
@@ -474,19 +546,10 @@
     }).join('');
   }
 
-  // Filters
-  $('winSeg').addEventListener('click', e => {
-    const b = e.target.closest('button[data-win]'); if(!b) return;
-    state.win = b.dataset.win; state.selected = 0; shuffleShift = 0;
-    tvStatus.textContent = `Window set to ${WINDOWS[state.win].label}. Rebuilt the three picks.`;
-    renderPicks();
-  });
-  $('peopleChips').addEventListener('click', e => {
-    const b = e.target.closest('button[data-person]'); if(!b) return;
-    const p = b.dataset.person;
+  function togglePerson(p){
     if(state.people.has(p)){
       if(state.people.size === 1){
-        tvStatus.textContent = 'At least one viewer has to be watching.';
+        tvStatus.textContent = 'At least one person has to be watching.';
         return;
       }
       state.people.delete(p);
@@ -494,13 +557,29 @@
       state.people.add(p);
     }
     state.selected = 0; shuffleShift = 0;
-    tvStatus.textContent = `Watching: ${joinNames(peopleLabel())}. Rebuilt the three picks.`;
+    tvStatus.textContent = `Watching: ${joinNames(peopleLabel())}. New picks ready.`;
     renderPicks();
+  }
+
+  // Filters
+  $('winSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-win]'); if(!b) return;
+    state.win = b.dataset.win; state.selected = 0; shuffleShift = 0;
+    tvStatus.textContent = `Time set to ${WINDOWS[state.win].label}. New picks ready.`;
+    renderPicks();
+  });
+  $('peopleChips').addEventListener('click', e => {
+    const b = e.target.closest('button[data-person]'); if(!b) return;
+    togglePerson(b.dataset.person);
+  });
+  $('profileList').addEventListener('click', e => {
+    const b = e.target.closest('button[data-person]'); if(!b) return;
+    togglePerson(b.dataset.person);
   });
   $('moodTabs').addEventListener('click', e => {
     const b = e.target.closest('button[data-mood]'); if(!b) return;
     state.mood = b.dataset.mood; state.selected = 0; shuffleShift = 0;
-    tvStatus.textContent = `Tonight theme: ${MOODS[state.mood].label}. Three new picks.`;
+    tvStatus.textContent = `Mood: ${MOODS[state.mood].label}. New picks ready.`;
     renderPicks();
   });
 
@@ -516,8 +595,8 @@
       renderPicks();
       const next = currentPicks[0];
       tvStatus.textContent = next
-        ? `Not for us: ${t.title}. Swapped for ${next.title} — and remembered.`
-        : `Not for us: ${t.title}. Nothing else fits this window right now.`;
+        ? `Not for us: ${t.title}. Swapped for ${next.title}.`
+        : `Not for us: ${t.title}. Nothing else fits right now.`;
       return;
     }
     const main = e.target.closest('[data-pick]');
@@ -525,24 +604,71 @@
       state.selected = Number(main.dataset.pick);
       renderPicks();
       const t = currentPicks[state.selected];
-      if(t) tvStatus.textContent = `Selected ${t.title}. One press to play.`;
+      if(t) tvStatus.textContent = `${t.title} selected. Play starts it in one press.`;
     }
+  });
+  $('bdReject').addEventListener('click', () => {
+    const id = $('bdReject').dataset.reject;
+    if(id) document.querySelector(`.rej[data-reject="${id}"]`)?.click();
   });
 
   $('shuffleBtn').addEventListener('click', () => {
-    // Deterministic re-order of the current three; simulates a fresh set without inventing new titles.
+    // Re-order the same three picks.
     if(currentPicks.length < 2) return;
     shuffleShift = (shuffleShift + 1) % currentPicks.length;
     state.selected = 0;
     renderPicks();
-    tvStatus.textContent = 'Shuffled the three. Still three picks — no rows to browse.';
+    tvStatus.textContent = 'Shuffled the three. Same three picks.';
   });
 
+  // Memory modal
+  function openMem(){
+    renderMemory();
+    memOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('memClose').focus();
+  }
+  function closeMem(){
+    memOverlay.hidden = true;
+    document.body.style.overflow = '';
+    $('memBtn').focus();
+  }
+  $('memBtn').addEventListener('click', openMem);
+  $('memClose').addEventListener('click', closeMem);
+  memOverlay.addEventListener('click', e => { if(e.target === memOverlay) closeMem(); });
   resetMem.addEventListener('click', () => {
     state.rejected.clear(); saveMemory(); state.selected = 0; shuffleShift = 0;
-    tvStatus.textContent = 'Rejection memory cleared for this prototype.';
     renderPicks();
+    closeMem();
+    tvStatus.textContent = 'Memory cleared. All picks are back.';
   });
+
+  // Profile dropdown
+  const profile = $('profile'), profileBtn = $('profileBtn');
+  function setProfile(open){
+    profile.classList.toggle('open', open);
+    profileBtn.setAttribute('aria-expanded', String(open));
+  }
+  profileBtn.addEventListener('click', e => { e.stopPropagation(); setProfile(!profile.classList.contains('open')); });
+  document.addEventListener('click', e => { if(!profile.contains(e.target)) setProfile(false); });
+
+  // Header chrome + logo
+  const toastEl = $('chromeToast');
+  let toastT = null;
+  function chromeToast(msg){
+    toastEl.textContent = msg;
+    toastEl.style.opacity = '1';
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { toastEl.style.opacity = '0'; }, 2600);
+  }
+  document.querySelectorAll('[data-chrome]').forEach(b => b.addEventListener('click', () => {
+    chromeToast('This prototype only does Tonight. Use the three picks below.');
+  }));
+  $('logoHome').addEventListener('click', e => { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
+
+  // Header goes solid when scrolling
+  const hdr = $('hdr');
+  window.addEventListener('scroll', () => { hdr.classList.toggle('solid', window.scrollY > 24); }, {passive:true});
 
   // Player
   let timer = null, elapsed = 0, paused = false;
@@ -552,16 +678,17 @@
     stopTimer();
     elapsed = 0; paused = false;
     $('plTitle').textContent = t.title;
-    $('plMeta').textContent = `${MOODS[t.mood].label} · ${fmt(t.mins)} · ${t.type} · ${t.ep}`;
+    $('plMeta').textContent = `${t.type} · ${fmt(t.mins)} · ${MOODS[t.mood].label} · ${t.ep}`;
     $('pTotal').textContent = fmtClock(t.mins * 60);
     $('pElapsed').textContent = '0:00';
     $('pFill').style.width = '0%';
-    $('pSource').textContent = `Picked from 3 · 1 press`;
+    $('pSource').textContent = 'Started in one press · simulated';
     $('pauseBtn').textContent = 'Pause';
     $('pauseBtn').setAttribute('aria-pressed','false');
     $('app').hidden = true;
     player.hidden = false;
-    // Simulated playback runs at ~60x so the demo finishes without waiting 34 real minutes.
+    document.body.style.overflow = 'hidden';
+    // Simulated playback runs at ~60x so the demo finishes.
     const total = t.mins * 60;
     timer = setInterval(() => {
       if(paused) return;
@@ -579,6 +706,7 @@
     stopTimer();
     player.hidden = true;
     $('app').hidden = false;
+    document.body.style.overflow = '';
     playBtn.focus();
   }
   playBtn.addEventListener('click', () => {
@@ -587,20 +715,23 @@
     tvStatus.textContent = `Playing ${t.title}.`;
     startPlayer(t);
   });
-  $('backBtn').addEventListener('click', () => { closePlayer(); tvStatus.textContent = 'Back to Tonight. Still three picks.'; });
+  $('backBtn').addEventListener('click', () => { closePlayer(); tvStatus.textContent = 'Back to Tonight. Your three picks are still here.'; });
   $('pauseBtn').addEventListener('click', () => {
     paused = !paused;
     $('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
     $('pauseBtn').setAttribute('aria-pressed', String(paused));
-    $('pSource').textContent = paused ? 'Paused by viewer' : 'Picked from 3 · 1 press';
+    $('pSource').textContent = paused ? 'Paused' : 'Started in one press · simulated';
   });
+
   document.addEventListener('keydown', e => {
-    if(e.key === 'Escape' && !player.hidden) { closePlayer(); return; }
-    if(player.hidden && (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.pick') && e.target === e.target.closest('.pick')) {
-      e.preventDefault();
-      e.target.querySelector('.pickmain')?.click();
+    if(e.key === 'Escape'){
+      if(!player.hidden){ closePlayer(); return; }
+      if(!memOverlay.hidden){ closeMem(); return; }
+      setProfile(false);
     }
   });
+
+  $('protoClose').addEventListener('click', () => $('proto').hidden = true);
 
   renderPicks();
 })();

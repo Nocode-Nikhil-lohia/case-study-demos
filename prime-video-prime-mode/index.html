@@ -3,418 +3,417 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prime Mode — Prime Video feature prototype — Nikhil Lohia</title>
+<title>Prime Video — Prime Mode (concept prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --blue:#0779FF; --sky:#00A8E8; --cyan:#45C9FF; --orange:#FF9900; --mint:#5CE0B0;
-    --navy:#0B141C; --deep:#070E14; --panel:#111E29; --panel2:#0E1820; --paper:#F1F6F9;
-    --ink:#0A131B; --mut:#9FB2BF; --mut2:#6D8292; --line:rgba(226,240,250,.14); --line2:rgba(226,240,250,.26);
-  }
+  :root{--bg:#0B131C;--bg2:#0F1923;--panel:#16222F;--panel2:#1B2A3A;--line:#25384B;--text:#F4F7FA;--mut:#A6B7C8;--dim:#7C90A4;--blue:#1399FF;--cyan:#00A8E1;--gold:#FFB43A;--green:#5BE49B;--red:#FF5C5C}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Manrope',system-ui,-apple-system,sans-serif;color:#EEF5F9;background:
-    radial-gradient(900px 620px at 88% -12%,rgba(7,121,255,.3),transparent 62%),
-    radial-gradient(700px 520px at -4% 42%,rgba(255,153,0,.09),transparent 60%),
-    linear-gradient(170deg,#070E14 0%,#081019 55%,#070D13 100%);
-    -webkit-font-smoothing:antialiased;min-height:100vh}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   button{font-family:inherit;cursor:pointer;color:inherit}
-  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-  [hidden]{display:none !important}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   a{color:inherit}
-  em{font-style:normal}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 28px;background:rgba(7,14,20,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(12px)}
-  .topbar .left{display:flex;align-items:center;gap:11px;min-width:0}
-  .topbar .left img{height:25px;width:auto;display:block;filter:brightness(0) invert(1)}
-  .topbar .slash{color:var(--mut2);font-weight:700}
-  .topbar .feat{font-size:12.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;color:#F4F9FC}
-  .topbar .feat span{color:var(--cyan);font-weight:700}
-  .topbar .right{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;color:var(--mut);white-space:nowrap}
-  .backlink{text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;background:rgba(226,240,250,.05);font-size:11.5px;font-weight:800;color:var(--paper)}
-  .backlink:hover{border-color:var(--paper)}
-  .flag{display:inline-flex;align-items:center;gap:6px}
-  .flag i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:block}
-  .wrap{max-width:1240px;margin:0 auto;padding:34px 28px 26px}
-  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:24px}
-  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
-  h1{font-size:clamp(33px,4.35vw,52px);line-height:1.03;letter-spacing:-.04em;font-weight:800;margin:10px 0 0;max-width:880px;color:#F4F9FC}
-  h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--cyan);display:block}
-  .lede{font-size:15px;line-height:1.55;font-weight:500;color:#C6D4DD;max-width:790px;margin:14px 0 0}
-  .lede b{color:#F4F9FC;font-weight:800}
-  .hint{flex:none;max-width:250px;background:linear-gradient(160deg,#132230,#0D1820);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:12px;line-height:1.5;font-weight:600;color:var(--mut);box-shadow:0 12px 30px rgba(0,0,0,.3)}
-  .hint b{display:block;color:#F4F9FC;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;font-weight:800}
-  .layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(285px,.78fr);gap:20px;align-items:start}
-  .tv{background:#08111A;border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 26px 70px rgba(0,0,0,.45)}
-  .tvtop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 8px 10px}
-  .tvscreen-label{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2)}
-  .tvscreen-chip{font-size:10px;font-weight:800;letter-spacing:.04em;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--mut)}
-  .tvframe{position:relative;border-radius:16px;overflow:hidden;background:
-    radial-gradient(860px 460px at 86% -12%,rgba(7,121,255,.25),transparent 58%),
-    linear-gradient(162deg,#0C1823 0%,#0A131B 72%);border:1px solid rgba(226,240,250,.08);min-height:560px}
-  .app{padding:17px 17px 15px;display:flex;flex-direction:column;gap:13px}
-  .appbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .brandmini{display:flex;align-items:center;gap:9px;min-width:0}
-  .brandmini img{height:23px;width:auto;display:block;filter:brightness(0) invert(1)}
-  .brandmini span{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut2);border-left:1px solid var(--line2);padding-left:9px;white-space:nowrap}
-  .billpill{border:1px solid rgba(92,224,176,.4);background:rgba(92,224,176,.08);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;color:#DDF6EC;white-space:nowrap}
-  .billpill b{color:var(--mint);font-weight:800}
-  .billpill:hover{background:rgba(92,224,176,.15)}
-
+  [hidden]{display:none !important}
+  /* header */
+  .top{position:sticky;top:0;z-index:50;height:64px;display:flex;align-items:center;gap:26px;padding:0 28px;background:linear-gradient(180deg,rgba(11,19,28,.98),rgba(11,19,28,.86));backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .top .logo{display:flex;align-items:center;flex:none}
+  .top .logo img{height:23px;width:auto;filter:brightness(1.55) saturate(1.1)}
+  .topnav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
+  .topnav button{border:none;background:none;padding:22px 0;color:#c9d6e3;position:relative;font-weight:500}
+  .topnav button:hover{color:#fff}
+  .topnav button.on{color:#fff;font-weight:700}
+  .topnav button.on:after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:var(--blue);border-radius:2px}
+  .top .spacer{flex:1}
+  .top .iconbtn{border:none;background:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#dbe6f0}
+  .top .iconbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+  .pillbill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(19,153,255,.45);background:rgba(19,153,255,.12);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+  .pillbill:hover{background:rgba(19,153,255,.24)}
+  .pillbill b{font-weight:800;color:#8fd0ff}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#1399FF,#0B5CAD);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+  /* shell */
+  .shell{display:flex;align-items:flex-start;min-height:calc(100vh - 64px)}
+  .rail{position:sticky;top:64px;width:72px;flex:none;height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 0;border-right:1px solid rgba(255,255,255,.05);background:rgba(11,19,28,.6)}
+  .rail button{width:54px;border:none;background:none;border-radius:10px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--dim);letter-spacing:.01em}
+  .rail button svg{width:22px;height:22px}
+  .rail button:hover{color:#fff;background:rgba(255,255,255,.05)}
+  .rail button.on{color:#fff;background:rgba(19,153,255,.14)}
+  .rail button.on svg{color:var(--blue)}
+  .content{flex:1;min-width:0;display:flex;align-items:flex-start}
+  .main{flex:1;min-width:0;padding-bottom:10px}
   /* mode bar */
-  .modebar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:14px;padding:11px 13px;border:1px solid var(--line);background:rgba(226,240,250,.035);transition:background .2s ease,border-color .2s ease}
-  .modebar.on{background:linear-gradient(120deg,rgba(92,224,176,.13),rgba(7,121,255,.1));border-color:rgba(92,224,176,.42)}
-  .modebar.off{background:linear-gradient(120deg,rgba(255,153,0,.12),rgba(255,153,0,.03));border-color:rgba(255,153,0,.38)}
-  .modelabel{display:flex;align-items:center;gap:10px;min-width:0}
-  .modelabel .mdot{width:9px;height:9px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 0 4px rgba(92,224,176,.16)}
-  .modebar.off .mdot{background:var(--orange);box-shadow:0 0 0 4px rgba(255,153,0,.16)}
-  .modelabel b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.15;color:#F4F9FC}
-  .modelabel span{display:block;font-size:10.5px;font-weight:700;color:var(--mut);margin-top:2px;line-height:1.3}
-  .switch{position:relative;width:46px;height:26px;border-radius:999px;border:1px solid var(--line2);background:rgba(0,0,0,.35);padding:0;flex:none;transition:background .18s ease,border-color .18s ease}
-  .switch i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#D8E4EC;transition:transform .18s ease,background .18s ease;display:block}
-  .switch[aria-checked="true"]{background:var(--mint);border-color:var(--mint)}
-  .switch[aria-checked="true"] i{transform:translateX(20px);background:#06251B}
+  .modebar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 28px;background:linear-gradient(90deg,rgba(19,153,255,.12),rgba(19,153,255,.02) 60%,transparent);border-bottom:1px solid rgba(255,255,255,.05)}
+  .switch{width:48px;height:27px;border-radius:999px;border:none;background:#3a4c5e;position:relative;flex:none;padding:0;transition:background .18s}
+  .switch:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .18s}
+  .switch[aria-checked="true"]{background:var(--blue)}
+  .switch[aria-checked="true"]:after{transform:translateX(21px)}
   .switch.mini{width:40px;height:23px}
-  .switch.mini i{width:15px;height:15px}
-  .switch.mini[aria-checked="true"] i{transform:translateX(17px)}
-  .homebar{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:2px 2px 0}
-  .hstate{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 8px;margin-bottom:5px;background:rgba(92,224,176,.14);color:var(--mint);border:1px solid rgba(92,224,176,.35)}
-  .store .hstate{background:rgba(255,153,0,.13);color:#FFB54D;border-color:rgba(255,153,0,.4)}
-  .homebar h2{font-size:18.5px;letter-spacing:-.025em;font-weight:800;margin:0;line-height:1.1;color:#F4F9FC}
-  .homebar h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--cyan);letter-spacing:0}
-  .store .homebar h2 em{color:#FFB54D}
-  .hsub{font-size:10.5px;font-weight:700;color:var(--mut);text-align:right;line-height:1.35;max-width:48%}
-  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-  .vcard{position:relative;background:#101D27;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;padding:0;text-align:left;transition:border-color .16s ease,transform .16s ease;animation:pop .22s ease both}
-  .vcard:hover{transform:translateY(-2px);border-color:rgba(226,240,250,.42)}
-  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .vposter{position:relative;height:106px;padding:9px 9px 9px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-  .vposter:after{content:"";position:absolute;inset:0;background:radial-gradient(110px 80px at 88% 8%,rgba(255,255,255,.22),transparent 70%);pointer-events:none}
-  .vtop{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:5px}
-  .vtype{font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.42);color:rgba(255,255,255,.9);border-radius:999px;padding:3px 6px;white-space:nowrap;backdrop-filter:blur(4px)}
-  .vtitle{position:relative;z-index:2;font-weight:800;font-size:18px;line-height:.98;letter-spacing:-.025em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4);text-wrap:balance}
-  .lab{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 7px;white-space:nowrap;line-height:1}
-  .lab-included{background:#113D31;border:1px solid rgba(92,224,176,.6);color:#8FF3D0}
-  .lab-paid{background:#3C2608;border:1px solid rgba(255,153,0,.62);color:#FFD08A}
-  .lab-ads{background:rgba(226,240,250,.1);border:1px solid rgba(226,240,250,.22);color:#C2D2DD}
-  .vbody{padding:8px 9px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
-  .vbody b{font-size:11.5px;font-weight:800;letter-spacing:-.005em;line-height:1.25;color:#F1F7FB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .vbody .vm{font-size:9.5px;font-weight:700;color:var(--mut);line-height:1.35}
-  .vbody .vs{font-size:9.5px;font-weight:800;line-height:1.35;margin-top:auto;padding-top:2px}
-  .vs.inc{color:#8FF3D0}
-  .vs.paid{color:#FFC266}
-  .grad-b1{background:linear-gradient(135deg,#052B5C 0%,#0779FF 55%,#45C9FF 100%)}
-  .grad-b2{background:linear-gradient(135deg,#092838 0%,#0B6785 52%,#00A8E8 100%)}
-  .grad-b3{background:linear-gradient(135deg,#0E2A3D 0%,#16617F 52%,#5CE0B0 100%)}
-  .grad-b4{background:linear-gradient(135deg,#151E2C 0%,#32465F 52%,#00A8E8 100%)}
-  .grad-b5{background:linear-gradient(135deg,#3B1906 0%,#B85700 52%,#FF9900 100%)}
-  .grad-b6{background:linear-gradient(135deg,#061A28 0%,#0A4767 52%,#45C9FF 100%)}
-  .grad-b7{background:linear-gradient(135deg,#12261A 0%,#0C6446 52%,#5CE0B0 100%)}
-  .grad-b8{background:linear-gradient(135deg,#10163A 0%,#223E97 52%,#45C9FF 100%)}
-  .grad-b9{background:linear-gradient(135deg,#083545 0%,#0B7265 52%,#A9EED6 100%)}
-  .grad-b10{background:linear-gradient(135deg,#382207 0%,#A86200 52%,#FFC266 100%)}
-  .grad-b11{background:linear-gradient(135deg,#2B0F12 0%,#7C1B1B 52%,#FF9900 100%)}
-  .grad-b12{background:linear-gradient(135deg,#0E2A1A 0%,#0B6B47 52%,#8FEEC0 100%)}
-  .grad-b13{background:linear-gradient(135deg,#111118 0%,#2A2A34 52%,#FF9900 100%)}
-  .grad-b14{background:linear-gradient(135deg,#081A40 0%,#0779FF 52%,#45C9FF 100%)}
-  .status{margin:11px 8px 2px;min-height:16px;font-size:10.5px;line-height:1.45;font-weight:700;color:var(--mut)}
-  .status b{color:#F4F9FC;font-weight:800}
-
-  /* sheet + player overlays */
-  .sheet,.player{position:absolute;inset:0;z-index:12;background:linear-gradient(165deg,#0D1A25 0%,#09121A 72%);overflow:auto;padding:16px 17px 18px;animation:fade .18s ease}
-  .player{z-index:14}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
-  .sheetbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-  .ghostbtn{border:1px solid var(--line2);background:rgba(226,240,250,.05);color:#F1F7FB;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800}
-  .ghostbtn:hover{border-color:#F1F7FB}
-  .sheetflag{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
-  .shero{position:relative;border-radius:14px;padding:16px 16px 15px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;margin-bottom:12px}
-  .shero:after{content:"";position:absolute;inset:0;background:radial-gradient(240px 160px at 86% 6%,rgba(255,255,255,.22),transparent 70%)}
-  .shero .lab{align-self:flex-start;position:relative;z-index:2;font-size:10px;padding:5px 9px}
-  .shero h3{position:relative;z-index:2;font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.035em;line-height:.97;margin:6px 0 0;color:#fff;text-shadow:0 3px 20px rgba(0,0,0,.4);text-wrap:balance}
-  .shero .shtype{position:relative;z-index:2;font-size:11px;font-weight:700;color:rgba(255,255,255,.86)}
-  .shexplain{font-size:13px;line-height:1.55;font-weight:600;color:#D9E5ED;background:rgba(226,240,250,.045);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
-  .shexplain b{color:#fff;font-weight:800}
-  .shexplain .ads{display:inline-flex;margin-top:6px}
-  .shmeta{margin:9px 2px 0;font-size:11px;font-weight:700;color:var(--mut)}
-  .shprimary{width:100%;border:none;border-radius:12px;padding:13px 15px;font-size:13px;font-weight:800;margin-top:12px;letter-spacing:.01em;transition:filter .15s ease,transform .12s ease}
-  .shprimary.inc{background:var(--mint);color:#06251B}
-  .shprimary.paid{background:var(--orange);color:#241300}
-  .shprimary:hover{filter:brightness(1.06)}
-  .shprimary:active{transform:translateY(1px)}
-  .shnote{font-size:10.5px;line-height:1.5;font-weight:600;color:var(--mut2);margin:9px 2px 0}
-  .confirm .cfbox{background:rgba(255,153,0,.07);border:1px solid rgba(255,153,0,.4);border-radius:14px;padding:15px 15px 16px}
-  .confirm .cftag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#FFB54D;margin-bottom:7px}
-  .confirm h3{font-size:23px;letter-spacing:-.025em;line-height:1.08;margin:0 0 8px;font-weight:800;color:#F4F9FC}
-  .confirm p{font-size:12.5px;line-height:1.55;font-weight:600;color:#CCD9E2;margin:0}
-  .confirm p b{color:#fff;font-weight:800}
-  .confirm .cfbtns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-  .cfprimary{border:none;border-radius:12px;background:var(--orange);color:#241300;padding:13px 15px;font-size:13px;font-weight:800}
-  .cfprimary:hover{filter:brightness(1.06)}
-  .cfghost{border:1px solid var(--line2);background:transparent;color:#F1F7FB;border-radius:12px;padding:11px 14px;font-size:12px;font-weight:800}
-  .cfghost:hover{border-color:#F1F7FB}
-  .confirm .cfnote{font-size:10.5px;line-height:1.5;font-weight:600;color:var(--mut2);margin-top:10px}
-  .player{display:flex;flex-direction:column;justify-content:space-between;padding:18px}
-  .player .pback{align-self:flex-start}
-  .player .pcenter{padding:8px 4px 0}
-  .player .plabel{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
-  .player h3{font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-.04em;line-height:.96;margin:9px 0 9px;color:#fff;text-wrap:balance}
-  .player p{margin:0;font-size:12px;font-weight:700;color:#C9D8E2}
-  .player .pnote{margin-top:8px;font-size:10.5px;font-weight:600;color:var(--mut2)}
-  .pbar{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:11px 13px;backdrop-filter:blur(8px)}
-  .ptrack{height:5px;border-radius:99px;background:rgba(226,240,250,.2);overflow:hidden;margin-bottom:8px}
-  .ptrack i{display:block;height:100%;width:0%;background:var(--cyan);border-radius:99px;transition:width .2s linear}
-  .prow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10.5px;font-weight:800}
-  .prow .psource{font-size:10px;font-weight:700;color:var(--mut)}
-  .ppause{border:1px solid var(--line2);background:transparent;color:#fff;border-radius:999px;padding:5px 10px;font-size:10px;font-weight:800}
-  .ppause:hover{background:rgba(255,255,255,.1)}
-
-  /* side */
-  .side{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .card{background:linear-gradient(160deg,#13222E 0%,#0C161E 100%);border:1px solid var(--line);border-radius:18px;padding:17px 17px 18px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
-  .card.flash{animation:flash 1s ease}
-  @keyframes flash{0%{box-shadow:0 0 0 2px var(--mint),0 16px 40px rgba(0,0,0,.28)}100%{box-shadow:0 16px 40px rgba(0,0,0,.28)}}
-  .kicker{display:block;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan)}
-  .cardh{font-size:21.5px;letter-spacing:-.025em;line-height:1.1;margin:5px 0 0;font-weight:800;color:#F4F9FC}
-  .cardh em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--cyan)}
-  .sub{font-size:11.5px;line-height:1.5;font-weight:600;color:var(--mut);margin:7px 0 0}
-  .sub b{color:#F4F9FC;font-weight:800}
-  .billlist{margin-top:12px;display:flex;flex-direction:column;gap:1px}
-  .billrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid rgba(226,240,250,.09)}
-  .billrow:first-child{border-top:none}
-  .billrow b{display:block;font-size:11.5px;font-weight:800;line-height:1.3;color:#F1F7FB}
-  .billrow span{display:block;font-size:10px;font-weight:600;color:var(--mut);line-height:1.4;margin-top:1px}
-  .billrow .amt{font-size:12px;font-weight:800;color:#F1F7FB;flex:none;padding-top:0}
-  .billrow .amt.extra{color:#FFC266}
-  .bitems{list-style:none;margin:0 0 2px;padding:0 0 4px;display:flex;flex-direction:column;gap:4px}
-  .bitem{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:700;color:var(--mut);background:rgba(226,240,250,.035);border-radius:8px;padding:6px 8px}
-  .bitem span b{color:#DAE6EE;font-weight:800}
-  .bitem .bamt{color:var(--mut);white-space:nowrap}
-  .bitem button{border:1px solid var(--line2);background:transparent;border-radius:999px;color:#F1F7FB;font-size:9.5px;font-weight:800;padding:3px 8px;white-space:nowrap}
-  .bitem button.arm{border-color:var(--orange);color:#FFB54D;background:rgba(255,153,0,.1)}
-  .billtotal{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-top:1px solid var(--line);margin-top:4px;padding-top:11px}
-  .billtotal .lbl{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-  .billtotal .num{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1;color:#F4F9FC}
-  .billtotal .num small{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:0;margin-right:3px}
-  .billnext{font-size:10.5px;line-height:1.45;font-weight:700;color:#B9CAD6;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(7,121,255,.1);border:1px solid rgba(7,121,255,.28)}
-  .billnext.none{background:rgba(226,240,250,.04);border-color:var(--line);color:var(--mut)}
-  .billnext b{color:#F4F9FC;font-weight:800}
-  .remindrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;padding-top:11px;border-top:1px solid rgba(226,240,250,.09)}
-  .remindrow b{display:block;font-size:11px;font-weight:800;line-height:1.3;color:#EAF3F8}
-  .remindrow span{display:block;font-size:9.5px;font-weight:600;color:var(--mut);margin-top:2px;line-height:1.35}
-  .legend{margin-top:13px;display:flex;flex-direction:column;gap:7px}
-  .lrow{display:flex;align-items:flex-start;gap:8px;font-size:10.5px;line-height:1.4;font-weight:600;color:var(--mut)}
-  .lrow .lab{flex:none;margin-top:0}
-  .gate{margin-top:12px;display:flex;align-items:center;gap:8px;border-radius:11px;padding:9px 10px;background:rgba(92,224,176,.09);border:1px solid rgba(92,224,176,.34);font-size:10.5px;line-height:1.4;font-weight:800;color:#B9F3DF}
-  .gate i{width:18px;height:18px;border-radius:50%;background:rgba(92,224,176,.2);color:var(--mint);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;flex:none}
-  .keep{margin-top:12px;font-size:11px;line-height:1.5;font-weight:600;color:var(--mut);border-top:1px solid var(--line);padding-top:11px}
-  .keep b{color:#F4F9FC;font-weight:800}
-  .steplist{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-  .steplist li{display:flex;gap:9px;align-items:flex-start}
-  .steplist .n{width:21px;height:21px;border-radius:50%;background:rgba(69,201,255,.13);border:1px solid rgba(69,201,255,.4);color:var(--cyan);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
-  .steplist b{display:block;font-size:11.5px;font-weight:800;line-height:1.3;color:#F1F7FB}
-  .steplist span{display:block;font-size:10.5px;font-weight:600;line-height:1.45;color:var(--mut);margin-top:1px}
-  footer{max-width:1240px;margin:0 auto;padding:6px 28px 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.5;font-weight:600;color:var(--mut2)}
-  footer a{color:#F4F9FC;font-weight:800;text-decoration-color:var(--mut2);text-underline-offset:2px}
-  @media (max-width:1080px){
-    .layout{grid-template-columns:1fr}
-    .side{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-    .intro{flex-direction:column;align-items:flex-start}
-    .hint{max-width:none}
+  .switch.mini:after{width:17px;height:17px}
+  .switch.mini[aria-checked="true"]:after{transform:translateX(17px)}
+  .modelabel{display:flex;align-items:center;gap:12px;min-width:0}
+  .modelabel b{display:block;font-size:15px;font-weight:800;letter-spacing:.01em}
+  .modelabel span{display:block;font-size:12.5px;color:var(--mut);margin-top:1px}
+  .modecount{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#dbe6f0;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+  .chip.inc{color:#9fdcff;border-color:rgba(19,153,255,.4)}
+  .chip.paid{color:#ffd28a;border-color:rgba(255,180,58,.4)}
+  /* hero */
+  .hero{position:relative;margin:18px 28px 8px;border-radius:12px;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;background:linear-gradient(120deg,#1a0a12 0%,#3d1220 38%,#7a1f2c 70%,#c2402f 100%)}
+  .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 18%,rgba(255,200,120,.28),transparent 65%),linear-gradient(90deg,rgba(8,14,21,.95) 0%,rgba(8,14,21,.72) 42%,rgba(8,14,21,.1) 78%),linear-gradient(0deg,rgba(8,14,21,.82) 0%,transparent 46%)}
+  .hero:after{content:"THE BOYS";position:absolute;right:2%;top:4%;font-size:clamp(64px,10vw,148px);font-weight:900;letter-spacing:-.05em;line-height:.85;color:rgba(0,0,0,.28);text-align:right;white-space:nowrap;user-select:none}
+  .hero-in{position:relative;z-index:2;padding:64px 32px 26px;max-width:620px}
+  .badge-inc{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#9fdcff;margin-bottom:10px}
+  .badge-inc .ck{width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .hero h1{font-size:clamp(36px,4.6vw,58px);font-weight:900;letter-spacing:-.035em;line-height:.98;margin:0 0 10px}
+  .herometa{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#d3dfeb;font-weight:500;margin-bottom:10px}
+  .herometa .dot{color:var(--dim)}
+  .hero p.desc{font-size:14.5px;line-height:1.5;color:#e6edf4;margin:0 0 16px;max-width:480px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:8px;font-size:15px;font-weight:700;padding:11px 22px;transition:filter .15s,background .15s;white-space:nowrap}
+  .btn svg{width:17px;height:17px}
+  .btn.white{background:#fff;color:#0B131C}
+  .btn.white:hover{filter:brightness(.9)}
+  .btn.ghost{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px)}
+  .btn.ghost:hover{background:rgba(255,255,255,.24)}
+  .btn.blue{background:var(--blue);color:#fff}
+  .btn.blue:hover{filter:brightness(1.1)}
+  .btn.dark{background:#243447;color:#fff}
+  .btn.dark:hover{background:#2f445c}
+  /* rows */
+  .row{padding:18px 28px 2px}
+  .rowhead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .rowhead h2{font-size:18px;font-weight:800;letter-spacing:-.01em;margin:0}
+  .rowhead span{font-size:12.5px;color:var(--dim);font-weight:500}
+  .cards{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .cards::-webkit-scrollbar{height:6px}
+  .cards::-webkit-scrollbar-thumb{background:#2b3f54;border-radius:99px}
+  .vcard{flex:0 0 268px;scroll-snap-align:start;border:none;background:none;padding:0;text-align:left;color:inherit;border-radius:8px;position:relative;transition:transform .16s ease}
+  .vcard:hover{transform:translateY(-2px)}
+  .vposter{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--art,#1b2a3a);box-shadow:0 6px 18px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+  .vposter:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 78% 20%,rgba(255,255,255,.22),transparent 60%),linear-gradient(0deg,rgba(0,0,0,.6) 0%,transparent 55%)}
+  .vposter:after{content:attr(data-mark);position:absolute;right:8px;top:-10px;font-size:70px;font-weight:900;letter-spacing:-.05em;color:rgba(0,0,0,.28);line-height:1}
+  .vtop{position:absolute;z-index:2;left:9px;right:9px;top:9px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+  .vbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(8,14,21,.72);backdrop-filter:blur(4px);color:#fff;white-space:nowrap}
+  .vbadge.inc{color:#9fdcff}
+  .vbadge.inc .ck{width:14px;height:14px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .vbadge.paid{color:#ffd28a}
+  .vbadge.paid svg{width:13px;height:13px;color:var(--gold)}
+  .vtags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .vtag{font-size:10px;font-weight:700;letter-spacing:.03em;padding:4px 7px;border-radius:6px;background:rgba(8,14,21,.6);color:#dbe6f0;white-space:nowrap;backdrop-filter:blur(4px)}
+  .vtag.ads{color:#ffd28a}
+  .vart{position:absolute;z-index:2;left:11px;bottom:9px;right:11px;font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.02;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .vbody{display:block;padding:8px 2px 0}
+  .vbody b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vbody .vm{display:block;font-size:12px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vsub{display:block;font-size:12px;font-weight:600;margin-top:4px}
+  .vsub.inc{color:#7fc8f5}
+  .vsub.paid{color:#ffd28a}
+  .vsub.owned{color:var(--green)}
+  /* art */
+  .b1{--art:linear-gradient(130deg,#1a0a12 0%,#5b1220 45%,#c2402f 100%)}
+  .b2{--art:linear-gradient(130deg,#081521 0%,#0e3a5e 48%,#2089c9 100%)}
+  .b3{--art:linear-gradient(130deg,#06140d 0%,#0d5233 50%,#37b26e 100%)}
+  .b4{--art:linear-gradient(130deg,#1b1407 0%,#6b470b 48%,#e0a020 100%)}
+  .b5{--art:linear-gradient(130deg,#190b24 0%,#57207c 50%,#b46be0 100%)}
+  .b6{--art:linear-gradient(130deg,#06101c 0%,#123a6e 50%,#3e8ee6 100%)}
+  .b7{--art:linear-gradient(130deg,#1c0b0b 0%,#6e1f1f 50%,#dd5b45 100%)}
+  .b8{--art:linear-gradient(130deg,#081418 0%,#0f4b52 50%,#2fb0a8 100%)}
+  .b9{--art:linear-gradient(130deg,#0a1a12 0%,#1d5a3a 46%,#7fd18b 100%)}
+  .b10{--art:linear-gradient(130deg,#1c1206 0%,#7a4210 48%,#f0a640 100%)}
+  .b11{--art:linear-gradient(130deg,#140c1a 0%,#501b4e 48%,#c2609f 100%)}
+  .b12{--art:linear-gradient(130deg,#081320 0%,#1f3560 48%,#7d9fe0 100%)}
+  .b13{--art:linear-gradient(130deg,#0d0d0d 0%,#3b2f10 48%,#c8a52e 100%)}
+  .b14{--art:linear-gradient(130deg,#07101f 0%,#153d8a 48%,#3f8bff 100%)}
+  /* bill drawer */
+  .billpanel{width:372px;flex:none;position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto;background:var(--bg2);border-left:1px solid var(--line);padding:18px 18px 26px;display:none}
+  body.bill-open .billpanel{display:block}
+  body.bill-open .billpanel.flash{animation:flash .9s ease}
+  @keyframes flash{0%{background:#17324d}100%{background:var(--bg2)}}
+  .bhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .bhead h2{margin:0;font-size:20px;font-weight:900;letter-spacing:-.02em}
+  .bhead p{margin:4px 0 0;font-size:12.5px;color:var(--mut);line-height:1.45}
+  .xbtn{border:none;background:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mut);flex:none}
+  .xbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+  .btotal{border-radius:10px;background:linear-gradient(135deg,rgba(19,153,255,.2),rgba(19,153,255,.06));border:1px solid rgba(19,153,255,.35);padding:14px 15px;margin-bottom:14px}
+  .btotal .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8fd0ff}
+  .btotal .num{font-size:32px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:2px}
+  .btotal .num small{font-size:19px;font-weight:800;vertical-align:2px;margin-right:1px}
+  .btotal .ren{font-size:12px;color:var(--mut);margin-top:4px}
+  .brow2{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .brow2 b{display:block;font-size:13.5px;font-weight:700}
+  .brow2 span{display:block;font-size:12px;color:var(--dim);margin-top:2px;line-height:1.4}
+  .brow2 .amt{font-size:14px;font-weight:800;color:var(--text);white-space:nowrap}
+  .brow2 .amt.extra{color:#ffd28a}
+  .bitems{list-style:none;margin:0;padding:0 0 4px;display:flex;flex-direction:column;gap:6px}
+  .bitem{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:7px 9px;line-height:1.35}
+  .bitem b{font-weight:600;color:#e9f1f8}
+  .bitem .bamt{font-weight:700;color:#ffd28a;white-space:nowrap}
+  .bitem button{border:1px solid rgba(255,255,255,.2);background:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:700;color:#dbe6f0;white-space:nowrap}
+  .bitem button:hover{border-color:#fff;color:#fff}
+  .bitem button.arm{background:#4a1f1f;border-color:#ff7b7b;color:#ffd7d7}
+  .emptybill{font-size:12.5px;color:var(--dim);padding:4px 0 6px}
+  .remindrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+  .remindrow b{display:block;font-size:13px;font-weight:700}
+  .remindrow span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.4}
+  .legend{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}
+  .legend .lh{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+  .lrow{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);line-height:1.35}
+  .lrow .tag{flex:none;min-width:96px;text-align:center;font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:5px;background:rgba(255,255,255,.07);color:#e9f1f8}
+  .lrow .tag.inc{color:#9fdcff;background:rgba(19,153,255,.16)}
+  .lrow .tag.ads{color:#ffd28a;background:rgba(255,180,58,.14)}
+  .lrow .tag.paid{color:#ffd28a;background:rgba(255,180,58,.12)}
+  .scrim{display:none}
+  /* sheet */
+  .overlay{position:fixed;inset:0;z-index:80;background:rgba(3,8,13,.82);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+  .sheetbox{width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  .shero{position:relative;aspect-ratio:16/7;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px;background:var(--art,#1b2a3a);overflow:hidden}
+  .shero:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 80% 16%,rgba(255,255,255,.2),transparent 60%),linear-gradient(0deg,rgba(8,14,21,.88) 0%,transparent 62%)}
+  .shero h3{position:relative;z-index:2;margin:6px 0 4px;font-size:clamp(26px,4.4vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1}
+  .shero .shtype{position:relative;z-index:2;font-size:12.5px;color:#d3dfeb;font-weight:500}
+  .shero .lab{position:relative;z-index:2;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:6px;background:rgba(8,14,21,.7);color:#9fdcff;backdrop-filter:blur(4px)}
+  .shero .lab.paid{color:#ffd28a}
+  .shero .lab .ck{width:15px;height:15px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+  .sbody{padding:18px 22px 22px}
+  .sfrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .sfchip{font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:6px;background:rgba(255,255,255,.07);color:#dbe6f0}
+  .sfchip.ads{color:#ffd28a;background:rgba(255,180,58,.14)}
+  .sfchip.inc{color:#9fdcff;background:rgba(19,153,255,.16)}
+  .explain{font-size:14px;line-height:1.55;color:#dbe6f0;margin:0 0 16px}
+  .explain b{color:#fff}
+  .sheetbtns{display:flex;gap:10px;flex-wrap:wrap}
+  .sheetbtns .btn{flex:1;min-width:150px}
+  .sheetnote{font-size:12px;color:var(--dim);line-height:1.5;margin:12px 0 0}
+  .cfbox{padding:24px 22px 22px}
+  .cftag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffd28a;background:rgba(255,180,58,.14);border-radius:6px;padding:5px 9px;margin-bottom:12px}
+  .cfbox h3{font-size:22px;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
+  .cfbox p{font-size:14px;line-height:1.55;color:#dbe6f0;margin:0 0 18px}
+  .cfbox p b{color:#fff}
+  .cfbtns{display:flex;gap:10px;flex-wrap:wrap}
+  .cfbtns .btn{flex:1;min-width:150px}
+  .cfnote{font-size:12px;color:var(--dim);line-height:1.5;text-align:center;margin:12px 0 0 !important}
+  /* player */
+  .player{position:fixed;inset:0;z-index:70;background:#000;display:flex;flex-direction:column;padding:22px 4% 30px}
+  .player:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 70% 24%,rgba(19,153,255,.16),transparent 65%);pointer-events:none}
+  .pback{position:relative;z-index:2;align-self:flex-start;border:none;background:none;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px}
+  .pback:hover{background:rgba(255,255,255,.1)}
+  .pcenter{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:900px}
+  .plabel{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+  .pcenter h3{font-size:clamp(38px,6vw,76px);font-weight:900;letter-spacing:-.035em;line-height:1;margin:0 0 12px}
+  .pcenter p{font-size:15px;color:#cfdbe7;margin:0 0 6px;line-height:1.5}
+  .pnote{color:#8fa3b7 !important;font-size:13px !important;max-width:520px;margin-top:8px !important}
+  .pbar{position:relative;z-index:2}
+  .ptrack{height:4px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+  .ptrack i{display:block;height:100%;width:0;background:var(--blue);transition:width .22s linear}
+  .prow{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:13px;color:#d2dde8;flex-wrap:wrap}
+  .prow .psource{color:var(--dim);flex:1;min-width:160px}
+  .ppause{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:6px;padding:7px 16px;font-size:13px;font-weight:600}
+  .ppause:hover{background:rgba(255,255,255,.12)}
+  .status{font-size:12.5px;color:var(--mut);margin:0;padding:10px 28px 0;min-height:30px;line-height:1.5}
+  .status b{color:#fff;font-weight:700}
+  footer{border-top:1px solid rgba(255,255,255,.07);margin-top:16px;padding:22px 28px 30px;font-size:12.5px;color:var(--dim);line-height:1.6;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer a{color:#cfdbe7;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer b{color:#e9f1f8;font-weight:600}
+  .proto{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(15,25,35,.95);border:1px solid var(--line);color:#fff;font-size:11.5px;font-weight:500;line-height:1;border-radius:999px;padding:7px 7px 7px 12px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100vw - 32px)}
+  .proto i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:block;flex:none}
+  .proto span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proto a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.12);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .proto button{border:none;background:transparent;color:#8fa3b7;font-size:14px;line-height:1;padding:2px 4px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e2f42;border:1px solid var(--line);color:#fff;font-size:13px;padding:10px 16px;border-radius:8px;z-index:75;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;max-width:90vw;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+  .toast.show{opacity:1}
+  @media (max-width:1180px){
+    .rail{display:none}
+    .billpanel{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(390px,92vw);max-height:none;box-shadow:-20px 0 60px rgba(0,0,0,.65);display:block;transform:translateX(102%);transition:transform .22s ease;padding-top:18px}
+    body.bill-open .billpanel{transform:none}
+    .scrim{position:fixed;inset:0;z-index:65;background:rgba(3,8,13,.6);display:none}
+    body.bill-open .scrim{display:block}
   }
-  @media (max-width:780px){
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .side{grid-template-columns:1fr}
-    .topbar{padding:12px 16px;flex-wrap:wrap}
-    .topbar .right{order:3;width:100%;justify-content:space-between;white-space:normal}
-    .wrap{padding:22px 16px 20px}
-    .app{padding:14px 12px 12px}
-    .homebar{flex-direction:column;align-items:flex-start}
-    .hsub{text-align:left;max-width:none}
-    .brandmini span{display:none}
-    footer{padding:6px 16px 26px}
+  @media (max-width:820px){
+    .top{padding:0 16px;gap:12px}
+    .topnav{display:none}
+    .top .logo img{height:20px}
+    .pillbill{padding:7px 11px;font-size:12px}
+    .modebar{padding:12px 16px}
+    .modecount{margin-left:0;width:100%}
+    .hero{margin:14px 16px 6px;min-height:300px}
+    .hero-in{padding:54px 20px 20px}
+    .row{padding:16px 16px 2px}
+    .status{padding:10px 16px 0}
+    footer{padding:20px 16px 70px}
+    .vcard{flex-basis:78vw}
+    .proto{bottom:12px;left:10px}
+    .toast{bottom:64px}
   }
-  @media (max-width:420px){
-    .vtitle{font-size:16px}
-    .grid{gap:8px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
-  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
 </style>
 </head>
-<body>
-<header class="topbar">
-  <div class="left">
-    <img src="../assets/prime-video.svg" alt="Prime Video">
-    <span class="slash">/</span>
-    <span class="feat">Prime Mode <span>· live prototype</span></span>
-  </div>
-  <div class="right">
-    <a class="backlink" href="../">← All four demos</a>
-    <span class="flag"><i></i> Independent concept · not affiliated with Amazon</span>
-  </div>
+<body class="bill-open">
+
+<header class="top">
+  <a class="logo" href="#" id="logoHome" aria-label="Prime Video home"><img src="../assets/prime-video.svg" alt="Prime Video"></a>
+  <nav class="topnav" aria-label="Prime Video navigation">
+    <button type="button" class="on">Home</button>
+    <button type="button" data-chrome="Movies">Movies</button>
+    <button type="button" data-chrome="TV shows">TV shows</button>
+    <button type="button" data-chrome="Live TV">Live TV</button>
+    <button type="button" data-chrome="Sports">Sports</button>
+    <button type="button" data-chrome="Prime">Prime</button>
+  </nav>
+  <span class="spacer"></span>
+  <button class="iconbtn" type="button" aria-label="Search" data-chrome="Search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+  </button>
+  <button class="pillbill" id="billPill" type="button" aria-controls="bill">Your Prime · <b id="pillTotal">$8.98</b></button>
+  <span class="avatar" aria-label="Priya">P</span>
 </header>
 
-<main class="wrap">
-  <div class="intro">
-    <div>
-      <div class="eyebrow">Prime Video · Prime Mode · Feature prototype</div>
-      <h1>Prime Video sells you everything. <em>Show members what they already paid for.</em></h1>
-      <p class="lede">One switch that makes what’s included the default, a plain price label before every play, and one bill for extras. <b>Try it:</b> flip Prime Mode, open any title to see its label, rent something, and watch Your Prime update.</p>
-    </div>
-    <div class="hint"><b>What is clickable</b>Prime Mode filters the home screen live. Every card opens a pre-play label. Rent, buy or add a channel and Your Prime totals update; cancel a channel in two taps.</div>
-  </div>
+<div class="shell">
+  <nav class="rail" aria-label="Prime Video sections">
+    <button type="button" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>Home</button>
+    <button type="button" data-chrome="Movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Movies</button>
+    <button type="button" data-chrome="TV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8M12 18v3"/></svg>TV</button>
+    <button type="button" data-chrome="Live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg>Live</button>
+    <button type="button" data-chrome="Sports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.7 2.7M15.3 15.3 18 18M18 6l-2.7 2.7M8.7 15.3 6 18"/></svg>Sports</button>
+    <button type="button" data-chrome="Prime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c5 3 11 3 16 0M6 14l3-8 3 6 3-6 3 8"/></svg>Prime</button>
+  </nav>
 
-  <div class="layout">
-    <section class="tv" aria-label="Prime Video interface prototype">
-      <div class="tvtop">
-        <span class="tvscreen-label">Prime Video · sample TV session · 8:40 PM</span>
-        <span class="tvscreen-chip">Target: 1 tap to Included</span>
-      </div>
-      <div class="tvframe">
-        <div class="app" id="pvApp">
-          <div class="appbar">
-            <div class="brandmini">
-              <img src="../assets/prime-video.svg" alt="Prime Video">
-              <span>Sample screen · Priya</span>
-            </div>
-            <button class="billpill" id="billPill" type="button" title="Jump to Your Prime">Your Prime · <b id="pillTotal">$8.98</b></button>
-          </div>
-
-          <div class="modebar on" id="modeBar">
-            <div class="modelabel">
-              <span class="mdot"></span>
-              <div>
-                <b>Prime Mode</b>
-                <span id="modeSub">ON · Only what your membership covers</span>
-              </div>
-            </div>
-            <button class="switch" id="modeSw" type="button" role="switch" aria-checked="true" aria-label="Prime Mode"></button>
-          </div>
-
-          <div class="homebar" id="homeBar">
-            <div>
-              <span class="hstate" id="modeState">Prime Mode ON</span>
-              <h2 id="homeTitle">Included with Prime</h2>
-            </div>
-            <span class="hsub" id="homeSub"></span>
-          </div>
-
-          <div class="grid" id="grid"></div>
+  <div class="content">
+    <main class="main" id="pvMain">
+      <div class="modebar" aria-label="Prime Mode">
+        <button class="switch" id="modeSw" type="button" role="switch" aria-checked="true" aria-label="Prime Mode"></button>
+        <div class="modelabel">
+          <div><b>Prime Mode</b><span id="modeSub">On · only titles included with Prime.</span></div>
         </div>
-
-        <!-- TITLE SHEET -->
-        <div class="sheet" id="sheet" hidden>
-          <div class="sheetbar">
-            <button class="ghostbtn" id="sheetBack" type="button">← Back to home</button>
-            <span class="sheetflag">Label shown before play</span>
-          </div>
-
-          <div id="detailView">
-            <div class="shero" id="shHero">
-              <span class="lab" id="shBadge">Included</span>
-              <h3 id="shTitle">—</h3>
-              <span class="shtype" id="shType">—</span>
-            </div>
-            <div class="shexplain" id="shExplain"></div>
-            <p class="shmeta" id="shMeta"></p>
-            <button class="shprimary" id="shPrimary" type="button">▶ Play</button>
-            <p class="shnote" id="shNote"></p>
-          </div>
-
-          <div class="confirm" id="confirmView" hidden>
-            <div class="cfbox">
-              <span class="cftag">Not included with Prime</span>
-              <h3 id="cfTitle">—</h3>
-              <p id="cfText"></p>
-              <div class="cfbtns">
-                <button class="cfprimary" id="cfPrimary" type="button">Confirm</button>
-                <button class="cfghost" id="cfCancel" type="button">Cancel — keep browsing</button>
-              </div>
-              <p class="cfnote" id="cfNote"></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- SIMULATED PLAYER -->
-        <div class="player" id="pvPlayer" hidden aria-label="Simulated playback">
-          <button class="ghostbtn pback" id="pvBack" type="button">← Back to Prime Video</button>
-          <div class="pcenter">
-            <div class="plabel" id="pvLabel">Now playing</div>
-            <h3 id="pvTitle">—</h3>
-            <p id="pvMeta">—</p>
-            <p class="pnote">Simulated playback — no video stream in this prototype. Playback runs 60× faster so you can see it finish.</p>
-          </div>
-          <div class="pbar">
-            <div class="ptrack"><i id="pvFill"></i></div>
-            <div class="prow">
-              <span><span id="pvElapsed">0:00</span> / <span id="pvTotal">0:00</span></span>
-              <span class="psource" id="pvSource">—</span>
-              <button class="ppause" id="pvPause" type="button" aria-pressed="false">Pause</button>
-            </div>
-          </div>
+        <div class="modecount">
+          <span class="chip inc">✓ 8 included</span>
+          <span class="chip paid" id="paidChip">6 extra</span>
         </div>
       </div>
+
+      <section class="hero" aria-label="Featured title">
+        <div class="hero-in">
+          <span class="badge-inc"><span class="ck"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Included with Prime</span>
+          <h1>The Boys</h1>
+          <div class="herometa"><span>Series</span><span class="dot">·</span><span>Season 4</span><span class="dot">·</span><span>8 episodes</span><span class="dot">·</span><span>2024</span><span class="dot">·</span><span>18+</span></div>
+          <p class="desc">Vigilantes take on corrupt superheroes. Sample description.</p>
+          <div class="hero-cta">
+            <button class="btn white" id="heroPlay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play</button>
+            <button class="btn ghost" id="heroMore" type="button">More info</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="rows"></div>
       <p class="status" id="pvStatus" role="status" aria-live="polite"></p>
-    </section>
 
-    <aside class="side">
-      <section class="card" id="bill" aria-label="Your Prime bill">
-        <span class="kicker">Your Prime · this month</span>
-        <h2 class="cardh">One place for <em>what you’ve spent.</em></h2>
-        <p class="sub">What’s included, what’s extra, what happens next. <b>One number for extras</b> — not a surprise on the card statement.</p>
+      <footer>
+        <div><b>Independent concept by Nikhil Lohia.</b> Not affiliated with Amazon or Prime Video. Titles, prices, bills and playback are samples. Nothing is charged or streamed.</div>
+        <div><a href="../">← All four demos</a> · <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></div>
+      </footer>
+    </main>
 
-        <div class="billlist">
-          <div class="billrow">
-            <div><b>Included in Prime</b><span>The Boys, Reacher, Thursday Night Football and more</span></div>
-            <span class="amt">$0</span>
-          </div>
-          <div class="billrow">
-            <div><b>Rentals &amp; purchases</b><span id="rbSub">2 items this month</span></div>
-            <span class="amt extra" id="rbAmt">$8.98</span>
-          </div>
-          <ul class="bitems" id="rbItems"></ul>
-          <div class="billrow">
-            <div><b>Channels</b><span id="chSub">No add-ons active</span></div>
-            <span class="amt extra" id="chAmt">$0.00</span>
-          </div>
-          <ul class="bitems" id="chItems"></ul>
-        </div>
+    <div class="scrim" id="billScrim"></div>
 
-        <div class="billtotal">
-          <div><div class="lbl">Extras this month</div></div>
-          <div class="num" id="extrasTotal"><small>$</small>0.00</div>
-        </div>
-        <div class="billnext none" id="billNext">Next renewal: none</div>
+    <aside class="billpanel" id="bill" aria-label="Your Prime bill">
+      <div class="bhead">
+        <div><h2>Your Prime</h2><p>One place for what you’ve spent.</p></div>
+        <button class="xbtn" id="billClose" type="button" aria-label="Close Your Prime"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
 
-        <div class="remindrow">
-          <div><b>Remind me before any add-on starts</b><span>On by default for a pilot member</span></div>
-          <button class="switch mini" id="remindSw" type="button" role="switch" aria-checked="true" aria-label="Remind me before any add-on starts"></button>
-        </div>
-      </section>
+      <div class="btotal">
+        <div class="lab">Extras this month</div>
+        <div class="num" id="extrasTotal"><small>$</small>8.98</div>
+        <div class="ren" id="billNext">Next renewal: none</div>
+      </div>
 
-      <section class="card" aria-label="Label grammar and how Prime Mode works">
-        <span class="kicker">One label grammar</span>
-        <h2 class="cardh">Plain prices, <em>before the click.</em></h2>
-        <div class="legend">
-          <div class="lrow"><span class="lab lab-included">Included</span><span>Already in your Prime — no extra charge.</span></div>
-          <div class="lrow"><span class="lab lab-ads">Ads included</span><span>In your membership; ad breaks unless you have Ultra.</span></div>
-          <div class="lrow"><span class="lab lab-paid">Rent $3.99</span><span>Not included. The real price is shown before play.</span></div>
-          <div class="lrow"><span class="lab lab-paid">Channel $8.99/mo</span><span>Not included. Monthly add-on — price before you subscribe.</span></div>
-        </div>
-        <div class="gate"><i>✓</i><span id="gateText">6 of 6 paid titles &amp; add-ons labelled before play</span></div>
-        <p class="keep"><b>The home rows stay underneath.</b> Prime Mode is a default view, not a lock; turn it off and the full store returns. Labels stay either way. Pilot target: <b>Included Share of Watch Time +5pp</b> vs. holdout.</p>
-      </section>
+      <div class="brow2">
+        <div><b>Included with Prime</b><span>The Boys, Reacher, Fallout and more</span></div>
+        <span class="amt">$0</span>
+      </div>
+      <div class="brow2">
+        <div><b>Rentals &amp; purchases</b><span id="rbSub">2 items this month</span></div>
+        <span class="amt extra" id="rbAmt">$8.98</span>
+      </div>
+      <ul class="bitems" id="rbItems"></ul>
+      <div class="brow2">
+        <div><b>Channels</b><span id="chSub">No add-ons active</span></div>
+        <span class="amt extra" id="chAmt">$0.00</span>
+      </div>
+      <ul class="bitems" id="chItems"></ul>
+
+      <div class="remindrow">
+        <div><b>Remind me before any add-on starts</b><span>On by default for this sample member.</span></div>
+        <button class="switch mini" id="remindSw" type="button" role="switch" aria-checked="true" aria-label="Remind me before any add-on starts"></button>
+      </div>
+
+      <div class="legend" aria-label="Price labels">
+        <div class="lh">Price labels before play</div>
+        <div class="lrow"><span class="tag inc">✓ Included</span><span>In your Prime. No extra cost.</span></div>
+        <div class="lrow"><span class="tag ads">Ads included</span><span>Included, with ad breaks unless Ultra.</span></div>
+        <div class="lrow"><span class="tag paid">Rent $3.99</span><span>Not included. Price shown first.</span></div>
+        <div class="lrow"><span class="tag paid">Channel $8.99/mo</span><span>Not included. Monthly add-on.</span></div>
+      </div>
     </aside>
   </div>
+</div>
 
-  <footer>
-    <span>Independent portfolio prototype by Nikhil Lohia · not affiliated with or endorsed by Amazon or Prime Video.</span>
-    <span>Single-feature demo, not a full streaming store. Titles, prices, bills and session data are illustrative. <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></span>
-  </footer>
-</main>
+<!-- title sheet -->
+<div class="overlay" id="sheetOverlay" hidden>
+  <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div id="detailView">
+      <div class="shero" id="shHero">
+        <span class="lab" id="shBadge">Included</span>
+        <h3 id="shTitle">—</h3>
+        <span class="shtype" id="shType">—</span>
+      </div>
+      <div class="sbody">
+        <div class="sfrow" id="shChips"></div>
+        <p class="explain" id="shExplain"></p>
+        <div class="sheetbtns">
+          <button class="btn white" id="shPrimary" type="button">Play</button>
+          <button class="btn dark" id="sheetBack" type="button">Back</button>
+        </div>
+        <p class="sheetnote" id="shNote"></p>
+      </div>
+    </div>
+
+    <div class="cfbox" id="confirmView" hidden>
+      <span class="cftag">Not included with Prime</span>
+      <h3 id="cfTitle">—</h3>
+      <p id="cfText"></p>
+      <div class="cfbtns">
+        <button class="btn blue" id="cfPrimary" type="button">Confirm</button>
+        <button class="btn dark" id="cfCancel" type="button">Cancel</button>
+      </div>
+      <p class="cfnote" id="cfNote"></p>
+    </div>
+  </div>
+</div>
+
+<!-- player -->
+<div class="player" id="pvPlayer" hidden aria-label="Simulated playback">
+  <button class="pback" id="pvBack" type="button">← Back to Prime Video</button>
+  <div class="pcenter">
+    <div class="plabel" id="pvLabel">Now playing</div>
+    <h3 id="pvTitle">—</h3>
+    <p id="pvMeta">—</p>
+    <p class="pnote">Sample playback only — no video stream. It runs 60× faster so you can see it finish.</p>
+  </div>
+  <div class="pbar">
+    <div class="ptrack"><i id="pvFill"></i></div>
+    <div class="prow">
+      <span><span id="pvElapsed">0:00</span> / <span id="pvTotal">0:00</span></span>
+      <span class="psource" id="pvSource">—</span>
+      <button class="ppause" id="pvPause" type="button" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+</div>
+
+<div class="proto" id="proto" role="note">
+  <i></i><span>Prototype · flip Prime Mode, open a title</span><a href="../">All demos</a><button type="button" id="protoClose" aria-label="Dismiss prototype note">×</button>
+</div>
+<div class="toast" id="chromeToast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -422,22 +421,22 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = n => '$' + n.toFixed(2);
 
-  // Illustrative sample catalogue. Included titles are membership-covered (ads unless Ultra).
+  // Sample catalogue. Included titles are covered by Prime (ads unless Ultra).
   const TITLES = [
-    {id:'boys',      title:'The Boys',                 type:'Series',  meta:'Prime original · S4 · 8 eps',        kind:'included', ad:true, grad:'b1'},
-    {id:'wildrobot', title:'The Wild Robot',           type:'Film',    meta:'2024 · 1h 42m',                      kind:'rent',     price:3.99, grad:'b9'},
-    {id:'reacher',   title:'Reacher',                  type:'Series',  meta:'Prime original · S3 · 8 eps',        kind:'included', ad:true, grad:'b2'},
-    {id:'dune',      title:'Dune: Part Two',           type:'Film',    meta:'2024 · 2h 46m',                      kind:'rent',     price:4.99, grad:'b10'},
-    {id:'starz',     title:'Starz',                    type:'Channel', meta:'Add-on channel · cancel anytime',    kind:'channel',  price:8.99, grad:'b13'},
-    {id:'fallout',   title:'Fallout',                  type:'Series',  meta:'Prime original · S2 · 8 eps',        kind:'included', ad:true, grad:'b4'},
-    {id:'sinners',   title:'Sinners',                  type:'Film',    meta:'2025 · 2h 17m',                      kind:'buy',      price:14.99, grad:'b11'},
-    {id:'tnf',       title:'Thursday Night Football',  type:'Live',    meta:'Live sport · included with Prime',   kind:'included', ad:true, grad:'b3'},
-    {id:'wicked',    title:'Wicked',                   type:'Film',    meta:'2024 · 2h 40m',                      kind:'rent',     price:4.99, grad:'b12'},
-    {id:'maisel',    title:'The Marvelous Mrs. Maisel',type:'Series',  meta:'Prime original · 5 seasons',        kind:'included', ad:true, grad:'b5'},
-    {id:'paramount', title:'Paramount+',               type:'Channel', meta:'Add-on channel · cancel anytime',    kind:'channel',  price:7.99, grad:'b14'},
-    {id:'invincible',title:'Invincible',               type:'Series',  meta:'Prime original · S4 · 8 eps',        kind:'included', ad:true, grad:'b6'},
-    {id:'grandtour', title:'The Grand Tour',           type:'Series',  meta:'Prime original · specials',          kind:'included', ad:true, grad:'b7'},
-    {id:'rings',     title:'The Rings of Power',       type:'Series',  meta:'Prime original · S3',                kind:'included', ad:true, grad:'b8'}
+    {id:'boys',      title:'The Boys',                 type:'Series',  meta:'S4 · 8 episodes',          kind:'included', ad:true, art:'b1',  short:'|'},
+    {id:'wildrobot', title:'The Wild Robot',           type:'Film',    meta:'2024 · 1h 42m',            kind:'rent',     price:3.99, art:'b9'},
+    {id:'reacher',   title:'Reacher',                  type:'Series',  meta:'S3 · 8 episodes',          kind:'included', ad:true, art:'b2'},
+    {id:'dune',      title:'Dune: Part Two',           type:'Film',    meta:'2024 · 2h 46m',            kind:'rent',     price:4.99, art:'b10'},
+    {id:'starz',     title:'Starz',                    type:'Channel', meta:'Add-on channel',           kind:'channel',  price:8.99, art:'b13'},
+    {id:'fallout',   title:'Fallout',                  type:'Series',  meta:'S2 · 8 episodes',          kind:'included', ad:true, art:'b4'},
+    {id:'sinners',   title:'Sinners',                  type:'Film',    meta:'2025 · 2h 17m',            kind:'buy',      price:14.99, art:'b11'},
+    {id:'tnf',       title:'Thursday Night Football',  type:'Live',    meta:'Live sport',               kind:'included', ad:true, art:'b3'},
+    {id:'wicked',    title:'Wicked',                   type:'Film',    meta:'2024 · 2h 40m',            kind:'rent',     price:4.99, art:'b12'},
+    {id:'maisel',    title:'The Marvelous Mrs. Maisel',type:'Series',  meta:'5 seasons',                kind:'included', ad:true, art:'b5'},
+    {id:'paramount', title:'Paramount+',               type:'Channel', meta:'Add-on channel',           kind:'channel',  price:7.99, art:'b14'},
+    {id:'invincible',title:'Invincible',               type:'Series',  meta:'S4 · 8 episodes',          kind:'included', ad:true, art:'b6'},
+    {id:'grandtour', title:'The Grand Tour',           type:'Series',  meta:'Specials',                 kind:'included', ad:true, art:'b7'},
+    {id:'rings',     title:'The Rings of Power',       type:'Series',  meta:'S3',                       kind:'included', ad:true, art:'b8'}
   ];
   const byId = Object.fromEntries(TITLES.map(t => [t.id, t]));
 
@@ -454,55 +453,77 @@
   };
 
   const isOwned = id => state.extras.some(e => e.id === id);
-  const extrasTotal = () => state.extras.reduce((a,e) => a + e.price, 0);
+  const extrasTotal = () => state.extras.reduce((a,e) => a + Number(e.price || 0), 0);
   const rbItems = () => state.extras.filter(e => e.kind === 'rent' || e.kind === 'buy');
   const chItems = () => state.extras.filter(e => e.kind === 'channel');
-  const subTotal = arr => arr.reduce((a,e) => a + e.price, 0);
+  const subTotal = arr => arr.reduce((a,e) => a + Number(e.price || 0), 0);
 
   function labelFor(t){
-    if(t.kind === 'included') return {text:'Included', cls:'lab-included'};
-    if(t.kind === 'rent') return {text:`Rent ${money(t.price)}`, cls:'lab-paid'};
-    if(t.kind === 'buy') return {text:`Buy ${money(t.price)}`, cls:'lab-paid'};
-    return {text:`Channel ${money(t.price)}/mo`, cls:'lab-paid'};
+    if(t.kind === 'included') return {text:'Included', cls:'inc'};
+    if(t.kind === 'rent') return {text:`Rent ${money(t.price)}`, cls:'paid'};
+    if(t.kind === 'buy') return {text:`Buy ${money(t.price)}`, cls:'paid'};
+    return {text:`Channel ${money(t.price)}/mo`, cls:'paid'};
   }
   function sublineFor(t){
-    if(t.kind === 'included') return {text: t.ad ? 'Included with Prime · ads unless Ultra' : 'Included with Prime', cls:'inc'};
-    if(t.kind === 'rent') return isOwned(t.id) ? {text:'In your Prime · rented this month', cls:'inc'} : {text:'Not included · one-time rental', cls:'paid'};
-    if(t.kind === 'buy') return isOwned(t.id) ? {text:'In your Prime · purchased', cls:'inc'} : {text:'Not included · one-time purchase', cls:'paid'};
-    return isOwned(t.id) ? {text:'Active add-on · manage in Your Prime', cls:'inc'} : {text:'Not included · monthly add-on', cls:'paid'};
+    if(t.kind === 'included') return {text:'Included with Prime', cls:'inc'};
+    if(t.kind === 'rent') return isOwned(t.id) ? {text:'In your Prime · rented', cls:'owned'} : {text:'Not included · one-time rental', cls:'paid'};
+    if(t.kind === 'buy') return isOwned(t.id) ? {text:'In your Prime · bought', cls:'owned'} : {text:'Not included · one-time purchase', cls:'paid'};
+    return isOwned(t.id) ? {text:'Active add-on · in Your Prime', cls:'owned'} : {text:'Not included · monthly add-on', cls:'paid'};
   }
 
-  function renderGrid(){
-    const list = state.mode ? TITLES.filter(t => t.kind === 'included') : TITLES;
-    $('grid').innerHTML = list.map((t,i) => {
-      const lab = labelFor(t);
-      const sl = sublineFor(t);
-      return `
-        <button type="button" class="vcard" data-id="${t.id}" style="animation-delay:${i*22}ms" aria-label="${esc(t.title)} — ${esc(lab.text)}. Open label and details.">
-          <div class="vposter grad-${t.grad}">
-            <div class="vtop"><span class="lab ${lab.cls}">${esc(lab.text)}</span><span class="vtype">${esc(t.type)}</span></div>
-            <div class="vtitle">${esc(t.title)}</div>
-          </div>
-          <div class="vbody">
-            <b>${esc(t.title)}</b>
-            <span class="vm">${esc(t.meta)}</span>
-            <span class="vs ${sl.cls}">${esc(sl.text)}</span>
-          </div>
-        </button>`;
-    }).join('');
+  const BAG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 8V7a5 5 0 0 1 10 0v1h2.2l1 12.2a1 1 0 0 1-1 1.1H4.8a1 1 0 0 1-1-1.1L4.8 8H7Zm2 0h6V7a3 3 0 0 0-6 0v1Z"/></svg>';
+  const CK = '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>';
 
-    const app = $('pvApp');
-    const bar = $('modeBar');
-    app.classList.toggle('store', !state.mode);
-    bar.classList.toggle('on', state.mode);
-    bar.classList.toggle('off', !state.mode);
+  function cardHTML(t, i){
+    const sub = sublineFor(t);
+    let badge, tags = '';
+    if(t.kind === 'included'){
+      badge = `<span class="vbadge inc"><span class="ck">${CK}</span>Included</span>`;
+      if(t.ad) tags = '<span class="vtag ads">Ads included</span>';
+    } else {
+      badge = `<span class="vbadge paid">${BAG}${esc(labelFor(t).text)}</span>`;
+      if(isOwned(t.id)) tags = '<span class="vtag">In Your Prime</span>';
+      else if(t.kind === 'channel') tags = '<span class="vtag">Add-on</span>';
+    }
+    return `
+      <button type="button" class="vcard" data-id="${t.id}" style="animation-delay:${i*20}ms" aria-label="${esc(t.title)} — ${esc(labelFor(t).text)}. Open details.">
+        <span class="vposter ${t.art}" data-mark="${esc(t.title[0])}">
+          <span class="vtop">${badge}<span class="vtags">${tags}</span></span>
+          <span class="vart">${esc(t.title)}</span>
+        </span>
+        <span class="vbody">
+          <b>${esc(t.title)}</b>
+          <span class="vm">${esc(t.type)} · ${esc(t.meta)}</span>
+          <span class="vsub ${sub.cls}">${esc(sub.text)}</span>
+        </span>
+      </button>`;
+  }
+
+  function rowBlock(title, sub, list){
+    if(!list.length) return '';
+    return `<section class="row" aria-label="${esc(title)}">
+      <div class="rowhead"><h2>${esc(title)}</h2><span>${esc(sub)}</span></div>
+      <div class="cards">${list.map(cardHTML).join('')}</div>
+    </section>`;
+  }
+
+  function renderRows(){
+    const included = TITLES.filter(t => t.kind === 'included');
+    const paid = TITLES.filter(t => t.kind === 'rent' || t.kind === 'buy');
+    const channels = TITLES.filter(t => t.kind === 'channel');
+    let html = '';
+    if(state.mode){
+      html = rowBlock('Included with Prime', `${included.length} titles · no extra cost`, included);
+    } else {
+      html = rowBlock('Included with Prime', `${included.length} titles · no extra cost`, included)
+        + rowBlock('Rent or buy', `${paid.length} titles · price shown first`, paid)
+        + rowBlock('Channels', `${channels.length} add-ons · monthly`, channels);
+    }
+    $('rows').innerHTML = html;
+
     $('modeSw').setAttribute('aria-checked', String(state.mode));
-    $('modeSub').textContent = state.mode ? 'ON · Only what your membership covers' : 'OFF · Store, rentals and add-ons are back';
-    $('modeState').textContent = state.mode ? 'Prime Mode ON' : 'Store view · Prime Mode off';
-    $('homeTitle').innerHTML = state.mode ? 'Included with Prime' : 'Home <em>· everything mixed</em>';
-    $('homeSub').textContent = state.mode
-      ? `${list.length} included titles in this demo · nothing here costs extra`
-      : `${list.length} cards · rentals, purchases and add-ons sit beside what’s included`;
+    $('modeSub').textContent = state.mode ? 'On · only titles included with Prime.' : 'Off · everything is shown. Prices are labelled.';
+    $('paidChip').style.opacity = state.mode ? '.55' : '1';
   }
 
   function renderBill(){
@@ -513,47 +534,55 @@
     $('chAmt').textContent = money(subTotal(ch));
     $('rbItems').innerHTML = rb.map(e => {
       const t = byId[e.id];
-      return `<li class="bitem"><span><b>${esc(t.title)}</b> · ${e.kind === 'rent' ? 'Rented' : 'Purchased'}</span><span class="bamt">${money(e.price)}</span></li>`;
+      return `<li class="bitem"><span><b>${esc(t.title)}</b> · ${e.kind === 'rent' ? 'Rented' : 'Bought'}</span><span class="bamt">${money(e.price)}</span></li>`;
     }).join('');
-    $('chItems').innerHTML = ch.map(e => {
+    $('chItems').innerHTML = ch.length ? ch.map(e => {
       const t = byId[e.id];
       const armed = state.cancelArm === e.id;
       return `<li class="bitem"><span><b>${esc(t.title)}</b> · ${money(e.price)}/mo · renews monthly</span><button type="button" data-cancel="${e.id}" class="${armed ? 'arm' : ''}" aria-label="${armed ? 'Confirm cancel ' + esc(t.title) : 'Manage ' + esc(t.title) + ' — tap twice to cancel'}">${armed ? 'Tap again to cancel' : 'Manage'}</button></li>`;
-    }).join('');
+    }).join('') : `<li class="emptybill">No channels yet. Add one from the Channels row.</li>`;
     const total = extrasTotal();
     $('extrasTotal').innerHTML = `<small>$</small>${total.toFixed(2)}`;
     $('pillTotal').textContent = money(total);
-    const next = $('billNext');
     if(ch.length){
-      next.classList.remove('none');
-      next.innerHTML = `Next renewal: <b>${ch.map(e => `${esc(byId[e.id].title)} ${money(e.price)}/mo`).join(' + ')}</b> · cancel in 2 taps above`;
+      $('billNext').innerHTML = `Next renewal: <b>${ch.map(e => `${esc(byId[e.id].title)} ${money(e.price)}/mo`).join(' + ')}</b>`;
     } else {
-      next.classList.add('none');
-      next.textContent = 'Next renewal: none';
+      $('billNext').textContent = 'Next renewal: none';
     }
-    $('gateText').textContent = `${TITLES.filter(t => t.kind !== 'included').length} of ${TITLES.filter(t => t.kind !== 'included').length} paid titles & add-ons labelled before play`;
   }
 
-  function renderAll(){ renderGrid(); renderBill(); }
+  function renderAll(){ renderRows(); renderBill(); }
 
   // Prime Mode toggle
   $('modeSw').addEventListener('click', () => {
     state.mode = !state.mode;
-    renderGrid();
+    renderRows();
     $('pvStatus').innerHTML = state.mode
-      ? '<b>Prime Mode on.</b> Store hidden — only what your membership covers.'
-      : '<b>Prime Mode off.</b> Store view is back; labels stay on every title.';
+      ? '<b>Prime Mode on.</b> Only titles included with Prime are shown.'
+      : '<b>Prime Mode off.</b> Everything is shown. Every price is labelled.';
   });
 
-  // Your Prime shortcut
+  // Your Prime drawer
+  const bill = $('bill');
+  function openBill(){
+    document.body.classList.add('bill-open');
+    bill.scrollTop = 0;
+  }
+  function closeBill(){
+    if(window.matchMedia('(max-width:1180px)').matches) document.body.classList.remove('bill-open');
+  }
   function goToBill(){
-    const bill = $('bill');
-    bill.scrollIntoView({behavior:'smooth', block:'center'});
+    document.body.classList.add('bill-open');
     bill.classList.remove('flash');
     void bill.offsetWidth;
     bill.classList.add('flash');
+    if(window.matchMedia('(max-width:1180px)').matches) bill.scrollTop = 0;
+    else bill.scrollIntoView({behavior:'smooth', block:'nearest'});
   }
   $('billPill').addEventListener('click', goToBill);
+  $('billClose').addEventListener('click', () => document.body.classList.remove('bill-open'));
+  $('billScrim').addEventListener('click', () => document.body.classList.remove('bill-open'));
+  if(!window.matchMedia('(min-width:1181px)').matches) document.body.classList.remove('bill-open');
 
   // Remind toggle
   $('remindSw').addEventListener('click', () => {
@@ -561,15 +590,21 @@
     $('remindSw').setAttribute('aria-checked', String(state.remind));
     $('pvStatus').innerHTML = state.remind
       ? '<b>Reminders on.</b> You’ll see any add-on before it starts.'
-      : '<b>Reminders off.</b> For this prototype, add-ons start immediately.';
+      : '<b>Reminders off.</b> Add-ons start straight away in this prototype.';
   });
 
   // Card → detail sheet
-  const sheet = $('sheet'), detailView = $('detailView'), confirmView = $('confirmView');
-  $('grid').addEventListener('click', e => {
+  const sheetOverlay = $('sheetOverlay'), detailView = $('detailView'), confirmView = $('confirmView');
+  $('rows').addEventListener('click', e => {
     const card = e.target.closest('.vcard');
     if(!card) return;
     openDetail(card.dataset.id);
+  });
+  $('heroMore').addEventListener('click', () => openDetail('boys'));
+  $('heroPlay').addEventListener('click', () => {
+    const t = byId.boys;
+    $('pvStatus').innerHTML = `<b>${esc(t.title)}</b> · included with Prime.`;
+    startPlayer(t, 'Included with Prime · 1 press');
   });
 
   function openDetail(id){
@@ -578,60 +613,71 @@
     state.detailId = id;
     state.confirmId = null;
     const lab = labelFor(t);
-    $('shHero').className = 'shero grad-' + t.grad;
+    $('shHero').className = 'shero ' + t.art;
     const badge = $('shBadge');
-    badge.className = 'lab ' + lab.cls;
-    badge.textContent = lab.text;
+    badge.className = 'lab' + (lab.cls === 'inc' ? '' : ' paid');
+    badge.innerHTML = (lab.cls === 'inc' ? `<span class="ck">${CK}</span>` : BAG + ' ') + esc(lab.text);
     $('shTitle').textContent = t.title;
     $('shType').textContent = `${t.type} · ${t.meta}`;
-    $('shMeta').textContent = `Plain label before play · ${t.meta}`;
 
-    const explain = $('shExplain'), primary = $('shPrimary'), note = $('shNote');
+    const chips = [], explain = $('shExplain'), primary = $('shPrimary'), note = $('shNote');
     if(t.kind === 'included'){
-      explain.innerHTML = `<b>Included with Prime — no extra charge.</b> ${t.ad ? 'Ads included: ad breaks apply unless you have Ultra ($4.99/mo).' : 'Already covered by your membership.'}`;
-      primary.className = 'shprimary inc';
-      primary.textContent = '▶ Play · Included with Prime';
-      note.textContent = 'One press starts playback from the label. Included titles never ask you to rent or buy.';
+      chips.push('<span class="sfchip inc">✓ Included with Prime</span>');
+      if(t.ad) chips.push('<span class="sfchip ads">Ads included</span>');
+      chips.push('<span class="sfchip">No extra cost</span>');
+      explain.innerHTML = `<b>Included with Prime.</b> ${t.ad ? 'Ad breaks apply unless you have Ultra.' : 'Already covered by your membership.'}`;
+      primary.className = 'btn white';
+      primary.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play · Included';
+      note.textContent = 'One press starts playback. Included titles never ask you to rent or buy.';
     } else if(t.kind === 'rent' || t.kind === 'buy'){
       if(isOwned(t.id)){
-        explain.innerHTML = `<b>Already in Your Prime this month.</b> This ${t.kind === 'rent' ? 'rental' : 'purchase'} was added to your extras total — no second charge.`;
-        primary.className = 'shprimary inc';
-        primary.textContent = '▶ Play · ' + (t.kind === 'rent' ? 'Rented' : 'Purchased');
-        note.textContent = 'You can watch it now; the charge already appears in Your Prime.';
+        chips.push(`<span class="sfchip inc">In Your Prime · ${t.kind === 'rent' ? 'rented' : 'bought'}</span>`);
+        chips.push(`<span class="sfchip">${money(t.price)} · already added</span>`);
+        explain.innerHTML = `<b>Already in Your Prime this month.</b> No second charge.`;
+        primary.className = 'btn white';
+        primary.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Play · ' + (t.kind === 'rent' ? 'Rented' : 'Bought');
+        note.textContent = 'The charge is already in Your Prime.';
       } else {
-        explain.innerHTML = `<b>Not included with Prime.</b> One-time ${t.kind === 'rent' ? 'rental' : 'purchase'} — <b>${money(t.price)}</b> will be added to Your Prime. The price is shown here, before you press play.`;
-        primary.className = 'shprimary paid';
+        chips.push(`<span class="sfchip ads">${esc(lab.text)}</span>`);
+        chips.push('<span class="sfchip">Not included with Prime</span>');
+        explain.innerHTML = `<b>Not included with Prime.</b> ${t.kind === 'rent' ? 'One-time rental' : 'One-time purchase'} — <b>${money(t.price)}</b> goes on Your Prime. The price is shown before you press play.`;
+        primary.className = 'btn blue';
         primary.textContent = `${t.kind === 'rent' ? 'Rent' : 'Buy'} for ${money(t.price)} →`;
-        note.textContent = 'You’ll confirm once more before any charge. No surprise on the card statement.';
+        note.textContent = 'You’ll confirm once before any charge.';
       }
     } else {
       if(isOwned(t.id)){
-        explain.innerHTML = `<b>Subscribed · ${money(t.price)}/mo.</b> Active in Your Prime. Renews monthly; cancel in 2 taps from the bill.`;
-        primary.className = 'shprimary inc';
+        chips.push(`<span class="sfchip inc">Active · ${money(t.price)}/mo</span>`);
+        chips.push('<span class="sfchip">Renews monthly</span>');
+        explain.innerHTML = `<b>Subscribed · ${money(t.price)}/mo.</b> Active in Your Prime. Cancel in two taps from the bill.`;
+        primary.className = 'btn white';
         primary.textContent = 'Manage in Your Prime →';
-        note.textContent = 'A channel is an add-on, not part of Prime. The monthly price stays visible in Your Prime.';
+        note.textContent = 'A channel is an add-on, not part of Prime.';
       } else {
-        explain.innerHTML = `<b>Not included with Prime.</b> A monthly add-on — <b>${money(t.price)}/mo</b>, renews monthly. Cancel in 2 taps from Your Prime.`;
-        primary.className = 'shprimary paid';
+        chips.push(`<span class="sfchip ads">Channel ${money(t.price)}/mo</span>`);
+        chips.push('<span class="sfchip">Not included with Prime</span>');
+        explain.innerHTML = `<b>Not included with Prime.</b> A monthly add-on — <b>${money(t.price)}/mo</b>, renews monthly. Cancel in two taps from Your Prime.`;
+        primary.className = 'btn blue';
         primary.textContent = `Add channel · ${money(t.price)}/mo →`;
-        note.textContent = state.remind ? 'Reminder is on: we’ll show this add-on before it starts.' : 'Reminder is off in this prototype; the add-on starts immediately.';
+        note.textContent = state.remind ? 'Reminder is on: we’ll show this add-on before it starts.' : 'Reminder is off in this prototype; the add-on starts straight away.';
       }
     }
-
+    $('shChips').innerHTML = chips.join('');
     detailView.hidden = false;
     confirmView.hidden = true;
-    sheet.hidden = false;
-    $('pvApp').setAttribute('aria-hidden','true');
+    sheetOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
     $('sheetBack').focus();
   }
 
   function closeSheet(){
-    sheet.hidden = true;
+    sheetOverlay.hidden = true;
     state.detailId = null;
     state.confirmId = null;
-    $('pvApp').removeAttribute('aria-hidden');
+    document.body.style.overflow = '';
   }
   $('sheetBack').addEventListener('click', closeSheet);
+  sheetOverlay.addEventListener('click', e => { if(e.target === sheetOverlay) closeSheet(); });
 
   $('shPrimary').addEventListener('click', () => {
     const t = byId[state.detailId];
@@ -641,11 +687,11 @@
       startPlayer(t, 'Included with Prime · 1 press');
     } else if((t.kind === 'rent' || t.kind === 'buy') && isOwned(t.id)){
       closeSheet();
-      startPlayer(t, `${t.kind === 'rent' ? 'Rented' : 'Purchased'} · in Your Prime`);
+      startPlayer(t, `${t.kind === 'rent' ? 'Rented' : 'Bought'} · in Your Prime`);
     } else if(t.kind === 'channel' && isOwned(t.id)){
       closeSheet();
       goToBill();
-      $('pvStatus').innerHTML = `<b>Your Prime:</b> manage or cancel ${esc(t.title)} above. Two taps to cancel.`;
+      $('pvStatus').innerHTML = `<b>Your Prime:</b> manage or cancel ${esc(t.title)} in the bill. Two taps to cancel.`;
     } else {
       openConfirm(t);
     }
@@ -658,19 +704,19 @@
     const cfTitle = $('cfTitle'), cfText = $('cfText'), cfBtn = $('cfPrimary'), cfNote = $('cfNote');
     if(t.kind === 'rent'){
       cfTitle.textContent = `Rent “${t.title}” for ${money(t.price)}?`;
-      cfText.innerHTML = `<b>This is not included with Prime.</b> The one-time rental of <b>${money(t.price)}</b> will be added to Your Prime as soon as you confirm.`;
+      cfText.innerHTML = `<b>Not included with Prime.</b> A one-time rental of <b>${money(t.price)}</b> will be added to Your Prime when you confirm.`;
       cfBtn.textContent = `Confirm rent · ${money(t.price)}`;
-      cfNote.textContent = 'Label shown before play · one-time charge · no subscription.';
+      cfNote.textContent = 'Price shown before play · one-time charge · no subscription.';
     } else if(t.kind === 'buy'){
       cfTitle.textContent = `Buy “${t.title}” for ${money(t.price)}?`;
-      cfText.innerHTML = `<b>This is not included with Prime.</b> The one-time purchase of <b>${money(t.price)}</b> will be added to Your Prime as soon as you confirm.`;
+      cfText.innerHTML = `<b>Not included with Prime.</b> A one-time purchase of <b>${money(t.price)}</b> will be added to Your Prime when you confirm.`;
       cfBtn.textContent = `Confirm purchase · ${money(t.price)}`;
-      cfNote.textContent = 'Label shown before play · one-time charge · yours to keep.';
+      cfNote.textContent = 'Price shown before play · one-time charge · yours to keep.';
     } else {
       cfTitle.textContent = `Add ${t.title} for ${money(t.price)}/mo?`;
-      cfText.innerHTML = `<b>This is not included with Prime.</b> A monthly add-on — <b>${money(t.price)}/mo</b>, renews monthly. ${state.remind ? 'A reminder is set before it starts.' : 'Reminders are off in this prototype.'}`;
+      cfText.innerHTML = `<b>Not included with Prime.</b> A monthly add-on — <b>${money(t.price)}/mo</b>, renews monthly. ${state.remind ? 'A reminder is set before it starts.' : 'Reminders are off in this prototype.'}`;
       cfBtn.textContent = `Start ${t.title} · ${money(t.price)}/mo`;
-      cfNote.textContent = 'Label shown before subscribing · cancel in 2 taps from Your Prime.';
+      cfNote.textContent = 'Price shown before you subscribe · cancel in two taps from Your Prime.';
     }
     $('cfCancel').focus();
   }
@@ -687,18 +733,19 @@
       state.extras.push({id:t.id, kind:t.kind, price:t.price});
       state.cancelArm = null;
       renderBill();
+      renderRows();
     }
     closeSheet();
     if(t.kind === 'channel'){
       goToBill();
-      $('pvStatus').innerHTML = `<b>${esc(t.title)} added.</b> ${money(t.price)}/mo is in Your Prime — cancel in 2 taps.`;
+      $('pvStatus').innerHTML = `<b>${esc(t.title)} added.</b> ${money(t.price)}/mo is in Your Prime — cancel in two taps.`;
     } else {
-      startPlayer(t, `${t.kind === 'rent' ? 'Rented' : 'Purchased'} for ${money(t.price)} · added to Your Prime`);
+      startPlayer(t, `${t.kind === 'rent' ? 'Rented' : 'Bought'} for ${money(t.price)} · added to Your Prime`);
       $('pvStatus').innerHTML = `<b>${esc(t.title)}</b> added to Your Prime. Extras this month: <b>${money(extrasTotal())}</b>.`;
     }
   });
 
-  // Cancel a channel in 2 taps (from the bill)
+  // Cancel a channel in two taps
   $('chItems').addEventListener('click', e => {
     const b = e.target.closest('[data-cancel]');
     if(!b) return;
@@ -708,7 +755,8 @@
       state.extras = state.extras.filter(x => x.id !== id);
       state.cancelArm = null;
       renderBill();
-      $('pvStatus').innerHTML = `<b>${esc(t.title)} cancelled.</b> No future renewal; removed from Your Prime.`;
+      renderRows();
+      $('pvStatus').innerHTML = `<b>${esc(t.title)} cancelled.</b> No future renewal. Removed from Your Prime.`;
     } else {
       state.cancelArm = id;
       renderBill();
@@ -727,16 +775,16 @@
     const mins = t.kind === 'included' ? 48 : 102, total = mins * 60;
     $('pvLabel').textContent = 'Now playing · ' + labelFor(t).text;
     $('pvTitle').textContent = t.title;
-    $('pvMeta').textContent = `${t.meta}${t.ad ? ' · Ads included (unless Ultra)' : ''}`;
+    $('pvMeta').textContent = `${t.type} · ${t.meta}${t.kind === 'included' && t.ad ? ' · Ads included (unless Ultra)' : ''}`;
     $('pvSource').textContent = source;
     $('pvElapsed').textContent = '0:00';
     $('pvTotal').textContent = fmtClock(total);
     $('pvFill').style.width = '0%';
     $('pvPause').textContent = 'Pause';
     $('pvPause').setAttribute('aria-pressed','false');
-    $('pvApp').hidden = true;
-    sheet.hidden = true;
+    sheetOverlay.hidden = true;
     player.hidden = false;
+    document.body.style.overflow = 'hidden';
     timer = setInterval(() => {
       if(paused) return;
       elapsed = Math.min(total, elapsed + 60);
@@ -749,8 +797,7 @@
   function closePlayer(){
     stopTimer();
     player.hidden = true;
-    $('pvApp').hidden = false;
-    $('pvApp').removeAttribute('aria-hidden');
+    document.body.style.overflow = '';
     $('pvBack').focus();
   }
   $('pvBack').addEventListener('click', () => {
@@ -763,14 +810,31 @@
     $('pvPause').setAttribute('aria-pressed', String(paused));
   });
 
+  // Header chrome
+  const toastEl = $('chromeToast');
+  let toastT = null;
+  function chromeToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+  document.querySelectorAll('[data-chrome]').forEach(b => b.addEventListener('click', () => {
+    chromeToast('This prototype only does Prime Mode. Use the toggle and titles here.');
+  }));
+  $('logoHome').addEventListener('click', e => { e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
+  $('protoClose').addEventListener('click', () => $('proto').hidden = true);
+
   document.addEventListener('keydown', e => {
     if(e.key !== 'Escape') return;
     if(!player.hidden){ closePlayer(); return; }
-    if(!sheet.hidden){
+    if(!sheetOverlay.hidden){
       if(!confirmView.hidden){
         detailView.hidden = false; confirmView.hidden = true; state.confirmId = null; $('shPrimary').focus();
       } else closeSheet();
+      return;
     }
+    if(document.body.classList.contains('bill-open')) document.body.classList.remove('bill-open');
   });
 
   renderAll();

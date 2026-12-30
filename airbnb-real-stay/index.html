@@ -3,439 +3,591 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real Stay — Airbnb feature prototype — Nikhil Lohia</title>
+<title>Entire loft in Lisbon · Airbnb (concept prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --coral:#FF385C; --coral-d:#D7264A; --ink:#1F1D1A; --muted:#6F6A63; --line:#E7E0D7;
-    --paper:#FBF8F4; --card:#FFFFFF; --cream:#F3EDE4; --green:#0B7A5D; --green-bg:#E5F5EF;
-    --amber:#9A5B00; --amber-bg:#FFF0D4; --amber-line:#F0CF94;
+    --rausch:#FF385C; --grad:linear-gradient(90deg,#E61E4D 0%,#E31C5F 50%,#D70466 100%);
+    --ink:#222222; --grey:#6A6A6A; --line:#DDDDDD; --line2:#EBEBEB; --soft:#F7F7F7; --green:#008A05; --amber:#9A5B00;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-  button{font-family:inherit;cursor:pointer}
-  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+  body{margin:0;font-family:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #222;outline-offset:2px;border-radius:6px}
   a{color:inherit}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(251,248,244,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
-  .topbar .left{display:flex;align-items:center;gap:12px;min-width:0}
-  .topbar img{height:28px;width:auto;display:block}
-  .topbar .slash{color:#C9C0B4;font-weight:700}
-  .topbar .feat{font-size:13px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
-  .topbar .feat span{color:var(--coral-d)}
-  .topbar .right{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
-  .backlink{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;font-size:11.5px;font-weight:800;color:var(--ink)}
-  .backlink:hover{border-color:var(--ink)}
-  .flag{display:inline-flex;align-items:center;gap:6px}
-  .flag i{width:6px;height:6px;border-radius:50%;background:var(--coral);display:block}
-  .wrap{max-width:1200px;margin:0 auto;padding:34px 28px 26px}
-  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
-  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--coral-d)}
-  h1{font-size:clamp(34px,4.8vw,57px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:10px 0 0;max-width:840px}
-  h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--coral)}
-  .lede{font-size:15px;line-height:1.55;font-weight:500;color:#4A453E;max-width:760px;margin:14px 0 0}
-  .lede b{color:var(--ink);font-weight:800}
-  .hint{flex:none;max-width:230px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:12px;line-height:1.5;font-weight:600;color:var(--muted);box-shadow:0 8px 24px rgba(31,29,26,.04)}
-  .hint b{display:block;color:var(--ink);font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px;font-weight:800}
-  .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:start}
-  .listing,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 38px rgba(31,29,26,.06)}
-  .listing{overflow:hidden}
-  .photos{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:150px 150px;gap:6px;padding:6px;background:#fff;position:relative}
-  .photos img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
-  .photos .main{grid-row:1 / 3}
-  .vbadge{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:6px;background:rgba(17,15,13,.82);color:#fff;border-radius:999px;padding:7px 11px;font-size:10.5px;font-weight:800;letter-spacing:.02em;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}
-  .vbadge i{width:6px;height:6px;border-radius:50%;background:#5CE0B0;display:block}
-  .listhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:17px 22px 15px;border-bottom:1px solid var(--line)}
-  .listhead h2{font-size:24px;letter-spacing:-.03em;margin:0;line-height:1.1;font-weight:800}
-  .listhead p{margin:5px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
-  .price{text-align:right;flex:none}
-  .price b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1}
-  .price span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:3px}
-  .reality{padding:18px 22px 20px}
-  .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
-  .kicker{display:block;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--coral-d)}
-  h3{font-size:22px;letter-spacing:-.03em;line-height:1.12;margin:5px 0 0;font-weight:800}
-  .walk{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--cream);border-radius:999px;padding:5px 9px;white-space:nowrap}
-  .facts{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .facts li{display:flex;gap:9px;align-items:flex-start;background:#FAF7F2;border:1px solid #F0EAE1;border-radius:12px;padding:9px 10px;min-width:0}
-  .facts .ico{width:20px;height:20px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none;margin-top:1px}
-  .facts b{display:block;font-size:12px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
-  .facts span{display:block;font-size:10.5px;line-height:1.35;color:var(--muted);font-weight:600;margin-top:1px}
-  .nothere{margin-top:12px;background:#FFF4E8;border:1px solid #F5D8BC;border-left:4px solid #E07A1F;border-radius:12px;padding:10px 13px}
-  .nothere b{display:block;font-size:9.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#9A4A00;margin-bottom:3px}
-  .nothere span{font-size:12.5px;line-height:1.45;font-weight:700;color:#4A2B0E}
-  .footnote{font-size:10.5px;line-height:1.45;color:#8C857C;font-weight:600;margin:0;padding:0 22px 18px}
-  .side{display:flex;flex-direction:column;gap:16px;min-width:0}
-  .groupfit,.promise{padding:19px 20px 20px}
-  .groupfit .sub{font-size:12.5px;line-height:1.5;font-weight:600;color:var(--muted);margin:8px 0 0}
-  .groupfit .sub b{color:var(--ink);font-weight:800}
-  .travellers{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-  .trav{background:#FAF7F2;border:1px solid #EFE8DE;border-radius:14px;padding:10px 11px 11px}
-  .trav.flagged{background:#FFFBF4;border-color:#F0D9B5}
-  .travhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-  .travid{display:flex;align-items:center;gap:8px;min-width:0}
-  .av{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex:none}
-  .av.maya{background:#B4532A}.av.sam{background:#3D6B8C}.av.noor{background:#6D5A9C}
-  .travid b{font-size:12.5px;display:block;line-height:1.1}
-  .travid span{display:block;font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin-top:1px}
-  .tcount{font-size:10px;font-weight:800;border-radius:999px;padding:4px 8px;white-space:nowrap;background:var(--green-bg);color:var(--green)}
-  .tcount.flag{background:var(--amber-bg);color:var(--amber)}
+  img{display:block}
+  [hidden]{display:none !important}
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line2);height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 40px}
+  .nav-left a{display:flex;align-items:center;gap:6px;text-decoration:none;color:#FF385C}
+  .nav-left img{height:32px;width:32px}
+  .nav-left b{color:var(--ink);font-size:19px;font-weight:800;letter-spacing:-.03em}
+  .nav-search{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:48px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.05);overflow:hidden;max-width:460px;flex:1}
+  .nav-search button{border:none;background:transparent;text-align:left;padding:0 16px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+  .nav-search button b{font-size:12px;font-weight:600;white-space:nowrap}
+  .nav-search button span{font-size:12px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-search .where{flex:1.4;border-radius:999px}
+  .nav-search .where:hover,.nav-search .when:hover,.nav-search .who:hover{background:var(--soft)}
+  .nav-search .when{flex:1;border-left:1px solid var(--line2);border-right:1px solid var(--line2)}
+  .nav-search .sbtn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--rausch);margin-right:8px;padding:0;display:flex;align-items:center;justify-content:center;flex-direction:row}
+  .nav-right{display:flex;align-items:center;gap:6px}
+  .nav-right .host{font-size:14px;font-weight:600;padding:10px 14px;border:none;background:transparent;border-radius:999px}
+  .nav-right .host:hover{background:var(--soft)}
+  .nav-right .iconbtn{width:40px;height:40px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center}
+  .nav-right .iconbtn:hover{background:var(--soft)}
+  .profilemenu{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 8px 5px 10px;background:#fff}
+  .profilemenu:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .profilemenu img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+  /* ---------- layout ---------- */
+  .page{max-width:1160px;margin:0 auto;padding:24px 40px 0}
+  .titlebar h1{font-size:27px;font-weight:600;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+  .titlebar .sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--ink);font-weight:500}
+  .titlebar .sub .dot{color:var(--grey)}
+  .titlebar .sub .rev{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .titlebar .sub .heart{color:var(--rausch)}
+  .titlebar .loc{font-size:14px;color:var(--grey);text-decoration:underline;text-underline-offset:2px;margin-top:2px;display:inline-block}
+  /* gallery */
+  .gallery{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:430px;border-radius:16px;overflow:hidden;margin-top:20px}
+  .gallery .g-1{grid-row:1 / span 2;grid-column:1}
+  .gallery img{width:100%;height:100%;object-fit:cover;cursor:pointer;transition:filter .15s ease}
+  .gallery img:hover{filter:brightness(.94)}
+  .gallery .g4{object-position:center 70%}
+  .gallery .g3{object-position:center 40%}
+  .showall{position:absolute;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #222;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600}
+  .showall:hover{background:var(--soft)}
+  .gal-actions{position:absolute;right:24px;top:24px;display:flex;gap:10px}
+  .gal-actions button{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;padding:9px 13px;font-size:14px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .gal-actions button:hover{background:var(--soft)}
+  .mobile-count{display:none}
+  /* content */
+  .body{display:grid;grid-template-columns:minmax(0,1fr) 388px;gap:72px;padding:30px 0 40px;align-items:start}
+  .col h2{font-size:23px;font-weight:600;letter-spacing:-.015em;margin:0 0 12px}
+  .hostrow{display:flex;align-items:center;gap:14px;padding:6px 0 22px;border-bottom:1px solid var(--line2)}
+  .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#F6B8A0,#E0567A);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none}
+  .hostrow b{display:block;font-size:17px;font-weight:600}
+  .hostrow span{display:block;font-size:13px;color:var(--grey);margin-top:2px}
+  .highlights{display:flex;flex-direction:column;gap:18px;padding:22px 0;border-bottom:1px solid var(--line2)}
+  .hl{display:flex;gap:16px;align-items:flex-start}
+  .hl svg{flex:none;margin-top:1px;color:var(--ink)}
+  .hl b{display:block;font-size:15px;font-weight:600}
+  .hl span{display:block;font-size:13px;color:var(--grey);margin-top:2px;line-height:1.4}
+  .desc{padding:22px 0;border-bottom:1px solid var(--line2);font-size:15px;line-height:1.55;color:#3B3B3B}
+  /* real stay card */
+  .realstay{padding:24px 0;border-bottom:1px solid var(--line2)}
+  .rs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .rs-head h2{margin:0}
+  .rs-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#0B7A5D;background:#E8F6F0;border:1px solid #C7E9DC;border-radius:999px;padding:4px 10px;margin-bottom:7px}
+  .rs-tag i{width:7px;height:7px;border-radius:50%;background:#0B7A5D;display:block}
+  .rs-meta{font-size:13px;color:var(--grey);text-align:right;line-height:1.45}
+  .rs-card{border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;background:linear-gradient(180deg,#fff 0%,#FAFAFA 100%)}
+  .rs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+  .rs-fact{display:flex;gap:11px;align-items:flex-start;padding:9px 0}
+  .rs-fact .tick{width:22px;height:22px;border-radius:50%;background:#E8F6F0;color:#0B7A5D;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+  .rs-fact b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+  .rs-fact span{display:block;font-size:12.5px;color:var(--grey);line-height:1.4;margin-top:2px}
+  .rs-not{margin-top:10px;padding-top:12px;border-top:1px solid var(--line2);display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:#5A4A2A}
+  .rs-not i{width:20px;height:20px;border-radius:50%;background:#FFF0D4;color:#9A5B00;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:12px;flex:none;margin-top:1px}
+  .rs-not b{color:#3D3000;font-weight:700}
+  .rs-gap{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFF6F6;border:1px solid #FFD9DC;flex-wrap:wrap}
+  .rs-gap p{margin:0;font-size:13px;line-height:1.45;color:#4A2A2C;max-width:520px}
+  .rs-gap p b{font-weight:700;color:#2A1214}
+  .linkbtn{border:none;background:transparent;font-size:14px;font-weight:700;color:#E31C5F;text-decoration:underline;text-underline-offset:3px;padding:4px 0;white-space:nowrap}
+  .linkbtn:hover{color:#B0123F}
+  /* sleep */
+  .sleep{padding:24px 0;border-bottom:1px solid var(--line2)}
+  .sleepgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+  .bed{border:1px solid var(--line);border-radius:12px;padding:16px 16px 15px}
+  .bed svg{color:var(--ink);margin-bottom:12px}
+  .bed b{display:block;font-size:15px;font-weight:600}
+  .bed span{display:block;font-size:13px;color:var(--grey);margin-top:3px}
+  /* amenities */
+  .amen{padding:24px 0 0}
+  .amengrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:4px}
+  .amenitem{display:flex;align-items:flex-start;gap:14px;font-size:15px;font-weight:500;line-height:1.35}
+  .amenitem svg{flex:none;color:var(--ink);margin-top:1px}
+  .amenitem small{display:block;font-size:12.5px;color:var(--grey);font-weight:400;margin-top:1px}
+  /* booking card */
+  .bookcol{position:sticky;top:104px}
+  .book{border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.12);padding:22px 24px 20px;background:#fff}
+  .brow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .price b{font-size:23px;font-weight:700;letter-spacing:-.02em}
+  .price span{font-size:15px;color:var(--grey);font-weight:400}
+  .rating{font-size:13px;color:var(--ink);display:inline-flex;align-items:center;gap:4px;font-weight:500}
+  .rating svg{color:#222}
+  .dates{margin-top:16px;border:1px solid #B0B0B0;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .dates button{background:#fff;border:none;text-align:left;padding:10px 12px 9px;display:flex;flex-direction:column;gap:1px;min-height:54px}
+  .dates button:hover{background:var(--soft)}
+  .dates .co{border-left:1px solid #B0B0B0}
+  .dates label{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .dates span{font-size:13px;color:#484848}
+  .guests-line{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-top:1px solid #B0B0B0;font-size:13px;font-weight:600}
+  .guests-line span{color:#484848;font-weight:400}
+  /* group fit inside booking card */
+  .gf{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+  .gfhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+  .gfhead b{font-size:14.5px;font-weight:600}
+  .gfhead .pill{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#0B7A5D;background:#E8F6F0;border:1px solid #C7E9DC;border-radius:999px;padding:3px 8px}
+  .trav{padding:10px 0 9px;border-top:1px solid var(--line2)}
+  .trav:first-child{border-top:none;padding-top:0}
+  .travhead{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+  .travhead .ic{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+  .travhead b{font-size:13.5px;font-weight:600}
+  .travhead small{font-size:11.5px;color:var(--grey);margin-left:auto}
+  .travhead small.ok{color:var(--green);font-weight:600}
+  .travhead small.bad{color:var(--amber);font-weight:600}
   .needs{display:flex;flex-wrap:wrap;gap:6px}
-  .need{border:1px solid #DED4C6;background:#fff;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;color:#2C2823;display:inline-flex;align-items:center;gap:5px;transition:all .15s ease}
-  .need:hover{border-color:#B9AC9A}
-  .need[aria-pressed="false"]{opacity:.48;text-decoration:line-through;background:transparent}
-  .need .res{font-size:10px;font-weight:800}
-  .need.pass .res{color:var(--green)}
-  .need.flag{background:#FFF0D4;border-color:var(--amber-line);color:#6B3D00}
-  .need.flag .res{color:var(--amber)}
-  .need[aria-pressed="false"] .res{color:var(--muted)}
-  .summary{margin-top:11px;border-radius:12px;padding:9px 11px;font-size:11.5px;line-height:1.45;font-weight:700;background:var(--cream);color:#3C3832;border:1px solid #EAE1D5}
-  .summary b{font-weight:800;color:var(--ink)}
-  .summary .flagtxt{color:#8A4B00}
-  .primary{width:100%;border:none;border-radius:12px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:800;padding:12px 14px;margin-top:11px;letter-spacing:.01em;box-shadow:0 6px 18px rgba(255,56,92,.23);transition:transform .12s ease,background .15s ease}
-  .primary:hover{background:var(--coral-d)}
-  .primary:active{transform:translateY(1px)}
-  .toast{min-height:18px;margin-top:8px;font-size:11px;line-height:1.4;font-weight:700;color:var(--green);text-align:center}
-  .toast.warn{color:var(--amber)}
-  .promise{background:linear-gradient(160deg,#FFFDF9 0%,#FFF5ED 100%);border-color:#F2DFD1}
-  .promise p{font-size:12.5px;line-height:1.55;font-weight:600;color:#5B4C42;margin:9px 0 0}
-  .promise p b{color:var(--ink);font-weight:800}
-  .steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
-  .step{background:#fff;border:1px solid #EFE1D5;border-radius:11px;padding:8px 8px 9px;min-width:0}
-  .step i{width:17px;height:17px;border-radius:50%;background:#FFE3E9;color:var(--coral-d);font-style:normal;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:5px}
-  .step b{display:block;font-size:10.5px;line-height:1.25;font-weight:800;letter-spacing:-.005em}
-  .step span{display:block;font-size:9.5px;line-height:1.35;color:var(--muted);font-weight:600;margin-top:2px}
-  .promise .ghost{width:100%;margin-top:12px;border:1.5px solid #D9C7B7;background:#fff;color:var(--ink);border-radius:11px;padding:10px 12px;font-size:12px;font-weight:800;transition:border-color .15s ease}
-  .promise .ghost:hover{border-color:var(--coral)}
-  footer{max-width:1200px;margin:0 auto;padding:6px 28px 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.5;font-weight:600;color:#8C857C}
-  footer a{color:var(--ink);font-weight:800;text-decoration-color:#C9B9A8;text-underline-offset:2px}
-
+  .need{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;line-height:1.25;min-height:28px}
+  .need:hover{border-color:#222}
+  .need .res{font-weight:500;color:var(--grey)}
+  .need.pass{background:#F3FAF5;border-color:#BFE3CC;color:#0B6B34}
+  .need.pass .res{color:#0B7A45}
+  .need.flag{background:#FFF6E5;border-color:#F0D18E;color:#7A4B00}
+  .need.flag .res{color:#9A5B00}
+  .need.off{background:var(--soft);color:#8A8A8A;border-color:var(--line2);text-decoration:line-through}
+  .need.off .res{text-decoration:none}
+  .gfsummary{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--grey);background:var(--soft);border-radius:9px;padding:8px 10px}
+  .gfsummary b{color:var(--ink);font-weight:700}
+  .gfsummary.warn{background:#FFF8EC;color:#6A4A10}
+  .gfsummary.warn b{color:#4A3300}
+  .reserve{width:100%;margin-top:16px;border:none;border-radius:9px;background:var(--grad);color:#fff;font-size:16px;font-weight:700;padding:14px 16px;letter-spacing:.005em}
+  .reserve:hover{filter:brightness(.95)}
+  .sendcard{width:100%;margin-top:9px;border:1px solid #222;border-radius:9px;background:#fff;font-size:14px;font-weight:600;padding:11px 14px}
+  .sendcard:hover{background:var(--soft)}
+  .nofee{text-align:center;font-size:12.5px;color:var(--grey);margin:12px 0 14px}
+  .breakdown{font-size:14px;color:#484848;display:flex;flex-direction:column;gap:10px}
+  .breakdown div{display:flex;justify-content:space-between;gap:12px}
+  .breakdown .u{text-decoration:underline;text-underline-offset:2px}
+  .breakdown .tot{border-top:1px solid var(--line2);padding-top:12px;font-weight:700;color:var(--ink);margin-top:2px}
+  .trust{margin-top:18px;text-align:center;font-size:12px;color:var(--grey)}
+  .trust b{font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#222;color:#fff;font-size:13.5px;font-weight:500;line-height:1.45;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-width:min(560px,92vw);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
   /* modal */
-  .overlay{position:fixed;inset:0;background:rgba(24,19,15,.55);backdrop-filter:blur(4px);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
   .overlay.open{display:flex}
-  .modal{background:#FFFDF9;border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.32);border:1px solid #F0E3D6}
-  .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
-  .mhead h3{font-size:21px;margin-top:4px}
-  .mhead p{margin:6px 0 0;font-size:11.5px;line-height:1.45;font-weight:600;color:var(--muted);max-width:420px}
-  .x{border:1px solid var(--line);background:#fff;width:30px;height:30px;border-radius:50%;font-size:15px;line-height:1;color:var(--ink);flex:none;font-weight:700}
-  .mbody{padding:16px 20px 20px}
-  .gap-step{display:none}
-  .gap-step.on{display:block}
-  .issue{display:flex;flex-direction:column;gap:7px;margin:0 0 12px;padding:0;border:0}
-  .issue legend{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-  .issue label{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
-  .issue label:has(input:checked){border-color:var(--coral);background:#FFF6F7;box-shadow:0 0 0 1px var(--coral)}
-  .issue input{accent-color:var(--coral);width:15px;height:15px;margin:0}
-  .notefield{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 11px;font-size:12.5px;font-family:inherit;font-weight:600;color:var(--ink);background:#fff;resize:vertical;min-height:62px}
-  .notefield::placeholder{color:#A79D90}
-  .mbtn{width:100%;border:none;border-radius:11px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;padding:12px 14px;margin-top:10px}
-  .mbtn:hover{background:#332E28}
-  .mbtn.coral{background:var(--coral)}
-  .mbtn.coral:hover{background:var(--coral-d)}
-  .mbtn.ghost2{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:7px}
-  .timeline{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
-  .tstep{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
-  .tstep .dot{width:21px;height:21px;border-radius:50%;background:#EFE7DB;color:#84786A;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
-  .tstep.done{background:#F2FAF6;border-color:#CDEBDD}
-  .tstep.done .dot{background:var(--green);color:#fff}
-  .tstep.active{border-color:var(--coral);background:#FFF8F8;box-shadow:0 0 0 1px rgba(255,56,92,.18)}
-  .tstep.active .dot{background:#FFE3E9;color:var(--coral-d)}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:0 24px 64px rgba(0,0,0,.35);position:relative}
+  .mhead{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line2);position:sticky;top:0;background:#fff;z-index:2}
+  .mhead b{font-size:17px;font-weight:700}
+  .xbtn{width:32px;height:32px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center}
+  .xbtn:hover{background:var(--soft)}
+  .mbody{padding:22px 24px 24px}
+  .mbody h3{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:0 0 6px}
+  .mbody .msub{font-size:14px;color:var(--grey);line-height:1.5;margin:0 0 16px}
+  .issue{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;font-size:14px;font-weight:500;cursor:pointer}
+  .issue:has(input:checked){border-color:#222;box-shadow:0 0 0 1px #222}
+  .issue input{margin:3px 0 0;accent-color:#222}
+  .issue small{display:block;color:var(--grey);font-weight:400;margin-top:1px}
+  .notebox{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;width:100%;resize:vertical;min-height:64px;margin-top:8px;color:var(--ink)}
+  .mbtn{width:100%;border:none;border-radius:9px;padding:13px 16px;font-size:15px;font-weight:700;margin-top:14px}
+  .mbtn.primary{background:var(--grad);color:#fff}
+  .mbtn.dark{background:#222;color:#fff}
+  .mbtn.ghost{background:#fff;border:1px solid #222;color:#222}
+  .mbtn:hover{filter:brightness(.96)}
+  .mnote{font-size:12px;color:var(--grey);line-height:1.5;margin:10px 0 0;text-align:center}
+  .tstep{display:flex;gap:12px;align-items:flex-start;padding:12px 0;position:relative}
+  .tstep .dot{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--grey);flex:none;background:#fff}
+  .tstep b{display:block;font-size:14.5px;font-weight:600}
+  .tstep span{display:block;font-size:13px;color:var(--grey);line-height:1.45;margin-top:2px}
+  .tstep.done .dot{background:#E8F6F0;border-color:#8FD3B8;color:#0B7A5D}
+  .tstep.active .dot{border-color:#222;color:#222}
   .tstep.pending{opacity:.55}
-  .tstep b{display:block;font-size:12px;font-weight:800;line-height:1.3}
-  .tstep span{display:block;font-size:11px;line-height:1.4;font-weight:600;color:var(--muted);margin-top:2px}
-  .tstep .hostmsg{margin-top:6px;background:#F6F3EE;border-radius:8px;padding:7px 9px;font-size:11px;line-height:1.45;font-weight:600;color:#3F3A33;font-style:italic}
-  .decision{margin-top:12px;background:#F3FAF6;border:1px solid #CBE8DA;border-radius:12px;padding:12px}
-  .decision b{display:block;font-size:12.5px;font-weight:800;color:#075E47}
-  .decision span{display:block;font-size:11px;line-height:1.45;font-weight:600;color:#3A5B50;margin-top:2px}
-  .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .ops .mbtn{margin-top:0}
-  .donebox{margin-top:11px;background:#E5F5EF;border:1px solid #B9E2D1;border-radius:11px;padding:10px 11px;font-size:11.5px;line-height:1.45;font-weight:700;color:#075E47}
-  .demo-reset{background:none;border:none;padding:0;font-size:10.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:2px;margin-top:8px}
-  @media (max-width:980px){
-    .grid{grid-template-columns:1fr}
-    .intro{flex-direction:column;align-items:flex-start}
-    .hint{max-width:none}
+  .tline:before{content:"";position:absolute;left:12.5px;top:38px;bottom:-4px;width:1.5px;background:var(--line2)}
+  .tstep:last-of-type:before{display:none}
+  .hostmsg{font-size:13px;line-height:1.45;color:#333;background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:6px}
+  .donebox{background:#F3FAF5;border:1px solid #BFE3CC;border-radius:10px;padding:11px 13px;font-size:13.5px;line-height:1.5;font-weight:600;color:#0B5A2E;margin-top:10px}
+  .mbtns2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .mbtns2 .mbtn{margin-top:0}
+  /* mobile bar */
+  .mbar{display:none}
+  /* footer */
+  footer{border-top:1px solid var(--line2);margin-top:24px;padding:26px 40px 34px;max-width:1160px;margin-left:auto;margin-right:auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--grey)}
+  footer a{color:var(--ink);font-weight:500;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .fnote{font-size:12px;line-height:1.5;color:var(--grey);max-width:640px}
+  /* prototype pill */
+  .proto{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:rgba(34,34,34,.9);color:#fff;font-family:'Figtree',system-ui,sans-serif;font-size:11.5px;font-weight:500;line-height:1;border-radius:999px;padding:7px 7px 7px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 36px);backdrop-filter:blur(8px)}
+  .proto i{width:6px;height:6px;border-radius:50%;background:#7CE38B;display:block;flex:none}
+  .proto span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proto a{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.16);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .proto a:hover{background:rgba(255,255,255,.28)}
+  .proto button{border:none;background:transparent;color:#CFCFCF;font-size:14px;line-height:1;padding:2px 4px}
+  @media (max-width:1080px){
+    .body{gap:40px}
   }
-  @media (max-width:680px){
-    .topbar{padding:12px 16px;flex-wrap:wrap}
-    .topbar .right{order:3;width:100%;justify-content:space-between;white-space:normal}
-    .wrap{padding:22px 16px 20px}
-    .photos{grid-template-rows:120px 120px}
-    .facts{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr}
-    .listhead{padding:15px 16px 13px}
-    .reality{padding:16px}
-    .footnote{padding:0 16px 16px}
-    h1{font-size:36px}
-    footer{padding:6px 16px 26px}
+  @media (max-width:920px){
+    .nav{padding:0 20px;height:64px}
+    .nav-search,.nav-right .host,.nav-right .iconbtn,.nav-left b{display:none}
+    .page{padding:16px 20px 0}
+    .titlebar h1{font-size:22px}
+    .gallery{height:auto;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:12px;margin:14px 0 0;scrollbar-width:none}
+    .gallery::-webkit-scrollbar{display:none}
+    .gallery img{width:100%;height:300px;flex:0 0 100%;scroll-snap-align:center}
+    .gallery .g-1{display:none}
+    .gallery .g4,.gallery .g3{object-position:center}
+    .showall,.gal-actions{display:none}
+    .mobile-count{display:flex;gap:6px;justify-content:center;margin-top:10px}
+    .mobile-count i{width:6px;height:6px;border-radius:50%;background:#D6D6D6;display:block}
+    .mobile-count i:first-child{background:#222}
+    .body{grid-template-columns:1fr;padding-top:16px;gap:24px}
+    .col h2{font-size:20px}
+    .bookcol{position:static;order:-1;margin-bottom:2px}
+    .book{border:none;box-shadow:none;padding:0}
+    .book .dates,.book .guests-line{display:none}
+    .book .gf{margin-top:0;padding-top:0;border-top:none}
+    .book .reserve{margin-top:14px}
+    .book .breakdown,.book .nofee,.book .trust{display:none}
+    .rs-grid{grid-template-columns:1fr}
+    .sleepgrid,.amengrid{grid-template-columns:1fr}
+    .rs-meta{text-align:left}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line2);padding:12px 20px;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+    .mbar div b{font-size:15px;font-weight:700}
+    .mbar div span{font-size:12.5px;color:var(--grey);display:block}
+    .mbar button{border:none;border-radius:9px;background:var(--grad);color:#fff;font-size:14px;font-weight:700;padding:11px 16px;white-space:nowrap}
+    footer{padding:24px 20px 96px;margin-top:8px}
+    .proto{bottom:76px;left:12px}
+    .toast{bottom:86px}
+  }
+  @media (max-width:520px){
+    .rs-gap{align-items:flex-start;flex-direction:column;gap:6px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;scroll-behavior:auto !important}
   }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="left">
-    <img src="../assets/airbnb.svg" alt="Airbnb">
-    <span class="slash">/</span>
-    <span class="feat">Real Stay <span>· live prototype</span></span>
+
+<header class="nav">
+  <div class="nav-left">
+    <a href="#" aria-label="Airbnb home"><img src="../assets/airbnb.svg" alt=""><b>airbnb</b></a>
   </div>
-  <div class="right">
-    <a class="backlink" href="../">← All four demos</a>
-    <span class="flag"><i></i> Independent concept · not affiliated with Airbnb</span>
+  <div class="nav-search" role="search">
+    <button class="where" type="button"><b>Where</b><span>Lisbon, Portugal</span></button>
+    <button class="when" type="button"><b>When</b><span>12 – 16 Dec</span></button>
+    <button class="who" type="button"><b>Who</b><span>3 guests</span></button>
+    <span class="sbtn" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></span>
+  </div>
+  <div class="nav-right">
+    <button class="host" type="button">Become a host</button>
+    <button class="iconbtn" type="button" aria-label="Choose a language and region"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></button>
+    <button class="profilemenu" type="button" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><img src="../assets/profile-circle.png" alt=""></button>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="intro">
-    <div>
-      <div class="eyebrow">Airbnb · Real Stay · Feature prototype</div>
-      <h1>Book the proof, <em>not just the promise.</em></h1>
-      <p class="lede">A verified facts card, a shared must-have check for the group, and a fast path if a verified fact turns out wrong. <b>Try it:</b> toggle any traveller’s need, send the group card, or report a gap after check-in.</p>
-    </div>
-    <div class="hint"><b>What is clickable</b>Claim chips recalculate pass / flag live against the Reality Card. The report-gap flow simulates the pilot’s 4-hour host reply and 24-hour decision.</div>
+<main class="page">
+  <div class="titlebar">
+    <h1>Entire loft in Lisbon, Portugal</h1>
+    <div class="sub"><span>2 bedrooms</span><span class="dot">·</span><span>2 beds</span><span class="dot">·</span><span>2 baths</span><span class="dot">·</span><span class="rev"><span class="heart">★</span> 4.96 (128 reviews)</span><span class="dot">·</span><span>Superhost</span></div>
+    <span class="loc">Alfama, Lisbon</span>
   </div>
 
-  <div class="grid">
-    <section class="listing" aria-label="Casa Lume listing with Reality Card">
-      <div class="photos">
-        <img class="main" src="../assets/room1.jpg" alt="Casa Lume living room and kitchen">
-        <img src="../assets/room2.jpg" alt="Casa Lume lounge">
-        <img src="../assets/room3.jpg" alt="Casa Lume bedroom">
-        <span class="vbadge"><i></i> Real Stay · Verified 12 Nov 2026</span>
-      </div>
-      <div class="listhead">
-        <div>
-          <h2>Casa Lume · Lisbon</h2>
-          <p>2 bedrooms · 2 baths · sleeps 4 · 4.96 ★ · sample listing</p>
-        </div>
-        <div class="price"><b>$31</b><span>/ night · sample</span></div>
-      </div>
-      <div class="reality">
-        <div class="sechead">
-          <div><span class="kicker">01 · Reality Card</span><h3>Know what is true.</h3></div>
-          <span class="walk">0:58 host walkthrough · 10% human-audited</span>
-        </div>
-        <ul class="facts">
-          <li><span class="ico">✓</span><div><b>Beds: 2 queen + 1 sofa bed</b><span>Two bedrooms; sofa bed in the living room.</span></div></li>
-          <li><span class="ico">✓</span><div><b>Baths: hot water, step-in shower</b><span>One step-in shower; hot water tested.</span></div></li>
-          <li><span class="ico">✓</span><div><b>Step-free from street; lift works</b><span>Flat entry from the street; lift to the door.</span></div></li>
-          <li><span class="ico">✓</span><div><b>Wifi: 312 Mbps measured</b><span>Tested in the living room during walkthrough.</span></div></li>
-          <li><span class="ico">✓</span><div><b>Night noise: 34 dB, quiet street</b><span>Measured at 11:30 PM with windows shut.</span></div></li>
-          <li><span class="ico">✓</span><div><b>Workspace: desk + chair, 1 window</b><span>Desk in bedroom 2; natural light.</span></div></li>
-        </ul>
-        <div class="nothere">
-          <b>What’s not here — mandatory</b>
-          <span>No parking. Stairs inside to the mezzanine. Bedroom 2 is off the living room.</span>
-        </div>
-      </div>
-      <p class="footnote">Sample listing and measurements · proposed Real Stay feature, not an existing Airbnb product or a real property.</p>
-    </section>
+  <section class="gallery" aria-label="Photos">
+    <img class="g-1" src="../assets/room1.jpg" alt="Sunlit living room and kitchen of the loft">
+    <img class="g2" src="../assets/room2.jpg" alt="Living room with sofa and workspace">
+    <img class="g3" src="../assets/room3.jpg" alt="Bedroom with queen bed">
+    <img class="g4" src="../assets/room1.jpg" alt="Dining table and kitchen">
+    <img class="g5" src="../assets/room2.jpg" alt="Sofa bed in the living room">
+    <div class="gal-actions">
+      <button type="button">Share</button>
+      <button type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z"/></svg>Save</button>
+    </div>
+    <button class="showall" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Show all 24 photos</button>
+  </section>
+  <div class="mobile-count" aria-hidden="true"><i></i><i></i><i></i></div>
 
-    <aside class="side">
-      <section class="card groupfit" aria-label="Group Fit shared must-have check">
-        <span class="kicker">02 · Group Fit</span>
-        <h3>Let the group decide.</h3>
-        <p class="sub">One link, every traveller’s must-haves. <b>Click a need</b> to toggle it and see pass or flag against the Reality Card.</p>
-        <div class="travellers" id="travellers"></div>
-        <div class="summary" id="gfSummary" aria-live="polite"></div>
-        <button class="primary" id="sendCard" type="button">Send one card to the group</button>
-        <div class="toast" id="gfToast" role="status" aria-live="polite"></div>
+  <div class="body">
+    <div class="col">
+      <div class="hostrow">
+        <span class="avatar" aria-hidden="true">I</span>
+        <div><b>Hosted by Inês</b><span>Superhost · 8 years hosting</span></div>
+      </div>
+
+      <div class="highlights">
+        <div class="hl">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>
+          <div><b>Entire loft · Self check-in</b><span>Self check-in with smart lock.</span></div>
+        </div>
+        <div class="hl">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <div><b>Dedicated workspace</b><span>Desk and chair, fast wifi.</span></div>
+        </div>
+        <div class="hl">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <div><b>Free cancellation before 12 Dec</b><span>Full refund if plans change.</span></div>
+        </div>
+      </div>
+
+      <p class="desc">A calm loft in Alfama. Two sleeping areas, step-free entry and a desk. Cafés and the river are close. Quiet at night.</p>
+
+      <!-- REAL STAY -->
+      <section class="realstay" aria-label="Real Stay verified facts">
+        <div class="rs-head">
+          <div>
+            <span class="rs-tag"><i></i>Real Stay · checked 12 Nov 2026</span>
+            <h2>Know what’s true</h2>
+          </div>
+          <div class="rs-meta">0:58 video tour<br>10% human-checked</div>
+        </div>
+        <div class="rs-card">
+          <div class="rs-grid">
+            <div class="rs-fact"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><div><b>Beds: 2 queen + 1 sofa bed</b><span>Two bedrooms. Sofa bed in the living room.</span></div></div>
+            <div class="rs-fact"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><div><b>Baths: hot water, step-in shower</b><span>Step-in shower. Hot water tested.</span></div></div>
+            <div class="rs-fact"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><div><b>Step-free from street; lift works</b><span>Flat entry. Lift works.</span></div></div>
+            <div class="rs-fact"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><div><b>Wifi: 312 Mbps measured</b><span>Tested in the living room.</span></div></div>
+            <div class="rs-fact"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><div><b>Night noise: 34 dB, quiet street</b><span>Measured at 11:30 PM.</span></div></div>
+            <div class="rs-fact"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><div><b>Workspace: desk + chair, 1 window</b><span>Desk in bedroom 2.</span></div></div>
+          </div>
+          <div class="rs-not"><i>!</i><div><b>What’s not here:</b> no parking. Stairs inside to the mezzanine. Bedroom 2 is off the living room.</div></div>
+        </div>
+        <div class="rs-gap">
+          <p><b>Something wrong after check-in?</b> One photo and three questions. Host replies in 4 hours. Airbnb decides in 24: rebook or refund.</p>
+          <button class="linkbtn" id="openGap" type="button">Report a gap →</button>
+        </div>
       </section>
 
-      <section class="card promise" aria-label="After check-in promise">
-        <span class="kicker">03 · After check-in</span>
-        <h3>Make it right, fast.</h3>
-        <p>A verified fact turns out wrong? <b>One photo + three questions.</b> The host replies in 4 hours and Airbnb decides rebook or refund within 24 hours — instead of sending the guest back into the queue.</p>
-        <div class="steps">
-          <div class="step"><i>1</i><b>Report a gap</b><span>1 photo · 3 taps</span></div>
-          <div class="step"><i>2</i><b>Host replies</b><span>Within 4 hours</span></div>
-          <div class="step"><i>3</i><b>Decision</b><span>Rebook or refund ≤24h</span></div>
+      <section class="sleep" aria-label="Where you’ll sleep">
+        <h2>Where you’ll sleep</h2>
+        <div class="sleepgrid">
+          <div class="bed">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 18h18M3 18v2M21 18v2M6 9V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M7 12h4"/></svg>
+            <b>Bedroom 1</b><span>1 queen bed</span>
+          </div>
+          <div class="bed">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 14h18M6 9.5h4"/></svg>
+            <b>Living room</b><span>1 sofa bed · shared living space</span>
+          </div>
         </div>
-        <button class="ghost" id="openGap" type="button">Report a gap → test the promise</button>
       </section>
+
+      <section class="amen" aria-label="What this place offers">
+        <h2>What this place offers</h2>
+        <div class="amengrid">
+          <div class="amenitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9a12 12 0 0 1 16 0M7 12.5a8 8 0 0 1 10 0M10 16a3.5 3.5 0 0 1 4 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg><div>Wifi<small>312 Mbps measured</small></div></div>
+          <div class="amenitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 20V8l7-4 7 4v12M9 20v-5h6v5"/></svg><div>Step-free entrance<small>Flat entry from the street</small></div></div>
+          <div class="amenitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><div>Dedicated workspace<small>Desk in bedroom 2</small></div></div>
+          <div class="amenitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 5.5 5 10a5 5 0 0 1-10 0c0-1.6.6-3.1 1.5-4.4"/></svg><div>Hot water<small>Tested during walkthrough</small></div></div>
+          <div class="amenitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16M6 15l1-4h10l1 4M7 15v3M17 15v3"/></svg><div>Kitchen<small>Coffee maker, stove, fridge</small></div></div>
+          <div class="amenitem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M6 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 12v6M20 12v6"/><path d="M4 4 20 20"/></svg><div style="color:#8A8A8A;text-decoration:line-through">Parking</div></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOOKING CARD -->
+    <aside class="bookcol">
+      <div class="book" id="bookCard">
+        <div class="brow">
+          <div class="price"><b>$31</b> <span>/ night</span></div>
+          <span class="rating"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z"/></svg>4.96 · 128 reviews</span>
+        </div>
+
+        <div class="dates">
+          <button type="button"><label>Check-in</label><span>12/12/2026</span></button>
+          <button type="button" class="co"><label>Check-out</label><span>16/12/2026</span></button>
+          <div class="guests-line" style="grid-column:1 / -1"><span>Guests</span><b>3 guests</b></div>
+        </div>
+
+        <!-- GROUP FIT -->
+        <div class="gf">
+          <div class="gfhead"><b>Who’s coming</b><span class="pill">Group Fit</span></div>
+          <div id="travellers"></div>
+          <div class="gfsummary" id="gfSummary" aria-live="polite"></div>
+        </div>
+
+        <button class="reserve" type="button">Reserve</button>
+        <button class="sendcard" id="sendCard" type="button">Send card to group</button>
+        <p class="nofee">You won’t be charged yet</p>
+        <div class="breakdown">
+          <div><span class="u">$31 × 4 nights</span><span>$124</span></div>
+          <div><span class="u">Airbnb service fee</span><span>$18</span></div>
+          <div class="tot"><span>Total before taxes</span><span>$142</span></div>
+        </div>
+        <p class="trust">🛡️ <b>AirCover</b> included · Free cancellation before 12 Dec</p>
+      </div>
     </aside>
   </div>
-
-  <footer>
-    <span>Independent portfolio prototype by Nikhil Lohia · not affiliated with or endorsed by Airbnb.</span>
-    <span>Single-feature demo, not a full booking site. All data illustrative. <a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a></span>
-  </footer>
 </main>
 
-<!-- GAP REPORT MODAL -->
+<footer>
+  <div class="fnote"><b>Independent concept prototype by Nikhil Lohia</b> — not affiliated with, endorsed by or connected to Airbnb. Listing, measurements, prices and guests are illustrative sample data. No booking or payment is possible.<br><a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a> · <a href="../">All four prototypes</a></div>
+  <div>Loft photo set is illustrative · <a href="#">Terms</a> · <a href="#">Privacy</a></div>
+</footer>
+
+<!-- Report a gap modal -->
 <div class="overlay" id="gapOverlay" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gapTitle">
     <div class="mhead">
-      <div>
-        <span class="kicker">After check-in · pilot SLA simulation</span>
-        <h3 id="gapTitle">Report a gap</h3>
-        <p>Pick what was wrong. This is a simulated flow with sample timings, not a live Airbnb claim.</p>
-      </div>
-      <button class="x" id="gapClose" type="button" aria-label="Close">×</button>
+      <b id="gapTitle">Report a gap</b>
+      <button class="xbtn" id="gapClose" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </div>
     <div class="mbody">
-      <!-- step 1 -->
-      <div class="gap-step on" data-step="1">
-        <fieldset class="issue">
-          <legend>What was wrong?</legend>
-          <label><input type="radio" name="issue" value="Wifi was slower than 312 Mbps" checked> Wifi was slower than the verified 312 Mbps</label>
-          <label><input type="radio" name="issue" value="Step-free entry was blocked"> Step-free entry was blocked</label>
-          <label><input type="radio" name="issue" value="Night noise was louder than 34 dB"> Night noise was louder than the verified 34 dB</label>
-          <label><input type="radio" name="issue" value="The workspace was missing"> The workspace was missing</label>
-        </fieldset>
-        <textarea class="notefield" id="gapNote" placeholder="One line about what happened (optional) — e.g. speed test showed 18 Mbps in the living room."></textarea>
-        <button class="mbtn coral" id="gapSend" type="button">Send report with 1 photo →</button>
+      <!-- step wrapper for JS visibility -->
+      <div id="gapStep1">
+        <h3>What was wrong?</h3>
+        <p class="msub">Pick what was wrong. Sample timings — not a real claim.</p>
+        <label class="issue"><input type="radio" name="issue" value="Wifi was slower than 312 Mbps" checked><span>Wifi was slower than 312 Mbps<small>Measured 9 Mbps in the living room</small></span></label>
+        <label class="issue"><input type="radio" name="issue" value="Steps, not step-free"><span>Steps, not step-free<small>Entry had steps, lift was out</small></span></label>
+        <label class="issue"><input type="radio" name="issue" value="Beds not as shown"><span>Beds not as shown<small>Sofa bed is in the living room</small></span></label>
+        <textarea class="notebox" id="gapNote" rows="2" placeholder="Add a note or photo caption (optional)" aria-label="Add a note"></textarea>
+        <button class="mbtn primary" id="gapSend" type="button">Send report · 1 photo + 3 questions</button>
+        <p class="mnote">One photo, three questions. Host has 4 hours to reply.</p>
       </div>
 
-      <!-- step 2 -->
-      <div class="gap-step" data-step="2">
-        <ol class="timeline">
-          <li class="tstep done" id="tl1">
-            <span class="dot">✓</span>
-            <div><b>Report sent · 1 photo + 3 questions</b><span id="tl1txt">Gap reported: Wifi was slower than 312 Mbps.</span></div>
-          </li>
-          <li class="tstep active" id="tl2">
-            <span class="dot">2</span>
-            <div id="tl2body"><b>Host replies · within 4 hours</b><span>Waiting for the host’s right of reply.</span></div>
-          </li>
-          <li class="tstep pending" id="tl3">
-            <span class="dot">3</span>
-            <div><b>Airbnb decides · within 24 hours</b><span>Rebook or refund. Badge paused while the claim is reviewed.</span></div>
-          </li>
-        </ol>
-        <button class="mbtn coral" id="gapHostBtn" type="button">Next → see host reply (4h)</button>
-        <button class="mbtn ghost2" id="gapDecisionBtn" type="button" hidden>Next → see Airbnb decision (24h)</button>
+      <div id="gapStep2" hidden>
+        <h3>Gap reported</h3>
+        <p class="msub" id="tl1txt">Gap reported. Waiting for the host.</p>
+        <div class="tstep done tline"><span class="dot"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span><div><b>Report sent · 1 photo + 3 questions</b><span id="tl1txt2">Gap reported.</span></div></div>
+        <div class="tstep active tline" id="tl2"><span class="dot">2</span><div id="tl2body"><b>Host replies · 4 hours</b><span>Waiting for the host.</span></div></div>
+        <div class="tstep pending tline" id="tl3"><span class="dot">3</span><div><b>Airbnb decides · 24 hours</b><span>Rebook or refund.</span></div></div>
+        <button class="mbtn dark" id="gapHostBtn" type="button">Host reply · 4 hours later</button>
+        <p class="mnote" id="tlHostFinal" hidden></p>
       </div>
 
-      <!-- step 3 -->
-      <div class="gap-step" data-step="3">
-        <ol class="timeline">
-          <li class="tstep done">
-            <span class="dot">✓</span>
-            <div><b>Report sent · 1 photo + 3 questions</b><span id="tl1txt2">Gap reported: Wifi was slower than 312 Mbps.</span></div>
-          </li>
-          <li class="tstep done">
-            <span class="dot">✓</span>
-            <div><b>Host replied · within 4 hours</b><span id="tlHostFinal">Host: “The mesh repeater was offline. Fixed and re-tested at 312 Mbps.”</span></div>
-          </li>
-          <li class="tstep done">
-            <span class="dot">✓</span>
-            <div><b>Airbnb decision · within 24 hours</b><span>Verified fact was wrong → guest chooses a rebook or refund.</span></div>
-          </li>
-        </ol>
-        <div class="decision">
-          <b>Your choice as the guest</b>
-          <span>The badge pauses while the claim is reviewed. Rebook first, refund if a suitable home isn’t available.</span>
-          <div class="ops">
-            <button class="mbtn coral" id="gapRebook" type="button">Rebook me</button>
-            <button class="mbtn" id="gapRefund" type="button">Refund $31</button>
-          </div>
+      <div id="gapStep3" hidden>
+        <h3>Airbnb decides</h3>
+        <p class="msub">In 24 hours: rebook or refund.</p>
+        <div id="gapDone" class="donebox" hidden></div>
+        <div class="mbtns2">
+          <button class="mbtn primary" id="gapRebook" type="button">Rebook me</button>
+          <button class="mbtn ghost" id="gapRefund" type="button">Refund $31</button>
         </div>
-        <div class="donebox" id="gapDone" hidden></div>
-        <button class="mbtn ghost2" id="gapClose2" type="button">Done · close</button>
+        <button class="mbtn ghost" id="gapClose2" type="button">Close</button>
       </div>
     </div>
   </div>
 </div>
 
+<!-- mobile booking bar -->
+<div class="mbar">
+  <div><b>★ 4.96 · $31 <span style="font-weight:400;color:#6A6A6A;font-size:13px">night</span></b><span>3 guests · 12 – 16 Dec</span></div>
+  <button type="button" id="mbarBtn">Check availability</button>
+</div>
+
+<div class="proto" id="proto" role="note">
+  <i></i><span>Prototype · tap a guest need</span><a href="../">All demos</a><button type="button" id="protoClose" aria-label="Dismiss prototype note">×</button>
+</div>
+
+<div class="toast" id="gfToast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
-  const facts = {
-    stepfree: {label:'Step-free entry', pass:true},
-    workspace: {label:'Workspace', pass:true},
-    quiet: {label:'Quiet street', pass:true},
-    wifi: {label:'Wifi ≥ 100 Mbps', pass:true},
-    separate: {label:'Separate beds', pass:false, reason:'Sofa bed is in the shared living room, not a private third bed.'}
-  };
   const travellers = [
-    {id:'maya', name:'Maya', role:'Trip organiser', needs:['stepfree','workspace']},
-    {id:'sam', name:'Sam', role:'Traveller', needs:['quiet','wifi']},
-    {id:'noor', name:'Noor', role:'Traveller', needs:['separate','stepfree']}
+    {id:'maya', name:'Maya', role:'Trip organiser', color:'#C2410C', needs:[
+      {key:'stepfree', label:'Step-free entry', pass:true,  reason:'Flat entry from the street; lift works.'},
+      {key:'workspace',label:'Workspace',       pass:true,  reason:'Desk and chair in bedroom 2, with a door.'}
+    ]},
+    {id:'sam', name:'Sam', role:'Traveller', color:'#1D4ED8', needs:[
+      {key:'quiet', label:'Quiet street', pass:true,  reason:'34 dB measured at 11:30 PM with windows shut.'},
+      {key:'wifi',  label:'Wifi ≥ 100 Mbps', pass:true, reason:'312 Mbps measured in the living room.'}
+    ]},
+    {id:'noor', name:'Noor', role:'Traveller', color:'#7C3AED', needs:[
+      {key:'separate', label:'Separate beds', pass:false, reason:'Sofa bed is in the shared living room, not a private third bed.'},
+      {key:'stepfree', label:'Step-free entry', pass:true, reason:'Flat entry from the street; lift works.'}
+    ]}
   ];
+  const facts = {
+    stepfree:{label:'Step-free entry', pass:true},
+    workspace:{label:'Workspace', pass:true},
+    quiet:{label:'Quiet street', pass:true},
+    wifi:{label:'Wifi ≥ 100 Mbps', pass:true},
+    separate:{label:'Separate beds', pass:false, reason:'Sofa bed is in the shared living room, not a private third bed.'}
+  };
   const state = {};
-  travellers.forEach(t => t.needs.forEach(n => state[t.id+':'+n] = true));
+  travellers.forEach(t => t.needs.forEach(n => { state[t.id + ':' + n.key] = true; }));
 
   const el = document.getElementById('travellers');
   const summary = document.getElementById('gfSummary');
   const toast = document.getElementById('gfToast');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   function render(){
-    el.innerHTML = '';
-    let total = 0, passed = 0;
-    const flags = [];
-    travellers.forEach(t => {
-      let tPass = 0, tCount = 0;
-      const needsHtml = t.needs.map(n => {
-        const on = state[t.id+':'+n];
-        const f = facts[n];
-        const ok = on && f.pass;
-        const flag = on && !f.pass;
-        if(on){ tCount++; total++; if(f.pass){ tPass++; passed++; } else { flags.push({who:t.name, label:f.label, reason:f.reason}); } }
-        const res = !on ? 'off' : (f.pass ? '✓ pass' : '✗ flag');
-        const cls = 'need ' + (!on ? '' : (f.pass ? 'pass' : 'flag'));
-        return `<button type="button" class="${cls}" data-t="${t.id}" data-n="${n}" aria-pressed="${on}" title="${f.pass ? 'Verified in the Reality Card' : f.reason}">${f.label} <span class="res">${res}</span></button>`;
+    el.innerHTML = travellers.map(t => {
+      const selected = t.needs.filter(n => state[t.id + ':' + n.key]);
+      const flags = selected.filter(n => !facts[n.key].pass).length;
+      const chips = t.needs.map(n => {
+        const on = state[t.id + ':' + n.key];
+        const f = facts[n.key];
+        const cls = !on ? 'need off' : (f.pass ? 'need pass' : 'need flag');
+        const res = f.pass ? '✓ pass' : '! flag';
+        const title = on ? f.reason : 'Off — tap to add this need';
+        return `<button type="button" class="${cls}" data-t="${t.id}" data-n="${n.key}" aria-pressed="${on}" title="${esc(title)}">${esc(n.label)} <span class="res">${on ? res : 'off'}</span></button>`;
       }).join('');
-      const flagOn = t.needs.some(n => state[t.id+':'+n] && !facts[n].pass);
-      el.insertAdjacentHTML('beforeend', `
-        <div class="trav ${flagOn ? 'flagged' : ''}">
-          <div class="travhead">
-            <div class="travid">
-              <span class="av ${t.id}">${t.name[0]}</span>
-              <div><b>${t.name}</b><span>${t.role}</span></div>
-            </div>
-            <span class="tcount ${flagOn ? 'flag' : ''}">${flagOn ? '1 flag' : tPass + '/' + tCount + ' pass'}</span>
-          </div>
-          <div class="needs">${needsHtml}</div>
-        </div>`);
-    });
-    const flag = flags[0];
-    summary.innerHTML = flag
-      ? `<b>${passed} of ${total} needs pass.</b> <span class="flagtxt">1 flag: ${flag.who} — ${flag.label}.</span> ${flag.reason}`
-      : `<b>All ${total} selected needs pass.</b> No flags to resolve before booking.`;
-    toast.textContent = '';
-    toast.className = 'toast';
+      const tag = !selected.length ? 'No needs selected' : (flags ? flags + ' flag' : 'All pass');
+      return `<div class="trav">
+        <div class="travhead"><span class="ic" style="background:${t.color}">${t.name[0]}</span><b>${t.name}</b><small class="${flags ? 'bad' : (selected.length ? 'ok' : '')}">${tag}</small></div>
+        <div class="needs">${chips}</div>
+      </div>`;
+    }).join('');
+
+    const total = Object.values(state).filter(Boolean).length;
+    const flagged = [];
+    travellers.forEach(t => t.needs.forEach(n => {
+      if(state[t.id + ':' + n.key] && !facts[n.key].pass) flagged.push({who:t.name, key:n.key, label:facts[n.key].label, reason:facts[n.key].reason});
+    }));
+    summary.className = 'gfsummary' + (flagged.length ? ' warn' : '');
+    if(!total){
+      summary.innerHTML = 'No needs selected yet. Tap a need to add it to the group’s must-haves.';
+    } else if(!flagged.length){
+      summary.innerHTML = `<b>All ${total} selected needs pass.</b> No flags to resolve before booking.`;
+    } else {
+      summary.innerHTML = `<b>${total - flagged.length} of ${total} needs pass · ${flagged.length} flag${flagged.length > 1 ? 's' : ''}: ${esc(flagged[0].who)} — ${esc(flagged[0].label)}.</b> ${esc(flagged[0].reason)}`;
+    }
   }
 
   el.addEventListener('click', e => {
-    const btn = e.target.closest('.need');
+    const btn = e.target.closest('button[data-t]');
     if(!btn) return;
     const key = btn.dataset.t + ':' + btn.dataset.n;
     state[key] = !state[key];
     render();
+    const b = el.querySelector(`button[data-t="${btn.dataset.t}"][data-n="${btn.dataset.n}"]`);
+    if(b) b.focus();
   });
 
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove('show'), 4200);
+  }
   document.getElementById('sendCard').addEventListener('click', () => {
-    const flags = travellers.flatMap(t => t.needs.filter(n => state[t.id+':'+n] && !facts[n].pass).map(n => t.name + ' — ' + facts[n].label));
-    toast.className = 'toast' + (flags.length ? ' warn' : '');
-    toast.textContent = flags.length
-      ? `One card sent to Maya, Sam & Noor · ${flags.length} flag to decide together: ${flags[0]}.`
-      : `One card sent to Maya, Sam & Noor · every selected need passes.`;
+    const flagged = [];
+    travellers.forEach(t => t.needs.forEach(n => {
+      if(state[t.id + ':' + n.key] && !facts[n.key].pass) flagged.push(t.name + ' — ' + facts[n.key].label);
+    }));
+    showToast(flagged.length
+      ? `Card sent to Maya, Sam & Noor · ${flagged.length} flag to decide together: ${flagged[0]}.`
+      : 'Card sent to Maya, Sam & Noor · every selected need passes.');
   });
+  document.querySelector('.reserve').addEventListener('click', () => showToast('Prototype only. No real booking.'));
+  document.getElementById('mbarBtn').addEventListener('click', () => {
+    document.getElementById('bookCard').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  document.getElementById('protoClose').addEventListener('click', () => document.getElementById('proto').hidden = true);
 
-  // Gap report modal
+  // ---------- gap modal ----------
   const overlay = document.getElementById('gapOverlay');
-  const steps = [...document.querySelectorAll('.gap-step')];
-  const openBtn = document.getElementById('openGap');
-  const selectedIssue = () => document.querySelector('input[name="issue"]:checked').value;
+  const step1 = document.getElementById('gapStep1'), step2 = document.getElementById('gapStep2'), step3 = document.getElementById('gapStep3');
+  const hostBtn = document.getElementById('gapHostBtn'), decisionBtn = null;
   function showStep(n){
-    steps.forEach(s => s.classList.toggle('on', s.dataset.step === String(n)));
-    const focusEl = overlay.querySelector('.gap-step.on .mbtn:not([hidden]), .gap-step.on input');
-    if(focusEl) focusEl.focus();
+    step1.hidden = n !== 1; step2.hidden = n !== 2; step3.hidden = n !== 3;
+    const focusEl = overlay.querySelector('#' + (n === 1 ? 'gapSend' : n === 2 ? 'gapHostBtn' : 'gapRebook'));
+    if(focusEl && !focusEl.hidden) focusEl.focus();
   }
   function resetGap(){
     showStep(1);
     document.getElementById('gapNote').value = '';
-    document.getElementById('gapHostBtn').hidden = false;
-    document.getElementById('gapDecisionBtn').hidden = true;
+    hostBtn.hidden = false;
+    document.getElementById('tl2').className = 'tstep active tline';
+    document.getElementById('tl2').querySelector('.dot').textContent = '2';
+    document.getElementById('tl2body').innerHTML = '<b>Host replies · 4 hours</b><span>Waiting for the host.</span>';
+    document.getElementById('tl3').className = 'tstep pending tline';
+    document.getElementById('tl3').querySelector('.dot').textContent = '3';
+    document.getElementById('tlHostFinal').hidden = true;
     document.getElementById('gapDone').hidden = true;
-    const tl2 = document.getElementById('tl2');
-    tl2.className = 'tstep active';
-    tl2.querySelector('.dot').textContent = '2';
-    document.getElementById('tl2body').innerHTML = '<b>Host replies · within 4 hours</b><span>Waiting for the host’s right of reply.</span>';
-    const tl3 = document.getElementById('tl3');
-    tl3.className = 'tstep pending';
-    tl3.querySelector('.dot').textContent = '3';
   }
   function openGap(){
     resetGap();
@@ -448,46 +600,42 @@
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
-    openBtn.focus();
+    document.getElementById('openGap').focus();
   }
-  openBtn.addEventListener('click', openGap);
+  document.getElementById('openGap').addEventListener('click', openGap);
   document.getElementById('gapClose').addEventListener('click', closeGap);
   document.getElementById('gapClose2').addEventListener('click', closeGap);
   overlay.addEventListener('click', e => { if(e.target === overlay) closeGap(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('open')) closeGap(); });
 
   document.getElementById('gapSend').addEventListener('click', () => {
-    const issue = selectedIssue();
+    const issue = document.querySelector('input[name="issue"]:checked').value;
     document.getElementById('tl1txt').textContent = `Gap reported: ${issue}.`;
     document.getElementById('tl1txt2').textContent = `Gap reported: ${issue}.`;
     showStep(2);
   });
-  document.getElementById('gapHostBtn').addEventListener('click', () => {
+  hostBtn.addEventListener('click', () => {
     const tl2 = document.getElementById('tl2');
-    tl2.className = 'tstep done';
-    tl2.querySelector('.dot').textContent = '✓';
+    tl2.className = 'tstep done tline';
+    tl2.querySelector('.dot').innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>';
     document.getElementById('tl2body').innerHTML = '<b>Host replied · within 4 hours</b><div class="hostmsg">“The mesh repeater was offline. Fixed and re-tested at 312 Mbps.”</div><span>Host’s right of reply recorded.</span>';
-    document.getElementById('tlHostFinal').textContent = 'Host: “The mesh repeater was offline. Fixed and re-tested at 312 Mbps.”';
     const tl3 = document.getElementById('tl3');
-    tl3.className = 'tstep active';
+    tl3.className = 'tstep active tline';
     tl3.querySelector('.dot').textContent = '3';
-    document.getElementById('gapHostBtn').hidden = true;
-    document.getElementById('gapDecisionBtn').hidden = false;
-    document.getElementById('gapDecisionBtn').focus();
-  });
-  document.getElementById('gapDecisionBtn').addEventListener('click', () => {
+    const finalT = document.getElementById('tlHostFinal');
+    finalT.hidden = false;
+    finalT.textContent = 'Host: “The mesh repeater was offline. Fixed and re-tested at 312 Mbps.”';
+    hostBtn.hidden = true;
+    hostBtn.blur();
+    // step 3 button (was the mock decision trigger in the wall walkthrough) — reuse hostBtn replaced by direct advance
     showStep(3);
-    document.getElementById('gapDone').hidden = true;
-    const done = document.getElementById('gapDone');
-    done.hidden = true;
-    document.querySelectorAll('#gapStep3Btn') // no-op
   });
   function resolveGap(choice){
     const done = document.getElementById('gapDone');
     done.hidden = false;
     done.textContent = choice === 'rebook'
-      ? 'Resolved in 24h (pilot SLA): rebooked to a verified nearby home. Badge stays paused while reviewed.'
-      : 'Resolved in 24h (pilot SLA): $31 night refunded. Badge stays paused while reviewed.';
+      ? 'Done in 24 hours: rebooked to a checked nearby home.'
+      : 'Done in 24 hours: $31 night refunded.';
   }
   document.getElementById('gapRebook').addEventListener('click', () => resolveGap('rebook'));
   document.getElementById('gapRefund').addEventListener('click', () => resolveGap('refund'));
