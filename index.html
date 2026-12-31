@@ -129,6 +129,38 @@
   .pv-bill b{color:#FFC266;font-weight:800}
   .pv-bill small{display:block;font-size:7.5px;font-weight:700;color:#9FB2BF;margin-top:1px}
 
+
+  /* PRD band */
+  .top-actions{display:flex;gap:8px;align-items:center}
+  .prdsec{margin:26px 0 10px;background:#100F0E;color:#fff;border-radius:28px;padding:34px 30px 22px;position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(40,30,20,.16)}
+  .prdsec:before{content:"";position:absolute;inset:0;background:radial-gradient(620px 300px at 92% -10%,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+  .prd-head{position:relative;z-index:1;max-width:720px}
+  .prd-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E9B98E}
+  .prd-head h2{font-size:clamp(30px,4.4vw,48px);line-height:.98;letter-spacing:-.04em;font-weight:800;margin:10px 0 0;color:#fff}
+  .prd-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:#FFB199}
+  .prd-head p{font-size:14px;line-height:1.55;font-weight:500;color:#BEB8AF;margin:12px 0 0;max-width:600px}
+  .prd-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .prd-card{background:var(--bg);border-top:2px solid var(--c);border-radius:16px;padding:16px 15px 14px;display:flex;flex-direction:column;min-height:186px;text-decoration:none;color:#fff;position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease;border-left:1px solid rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+  .prd-card:before{content:"";position:absolute;right:-50px;top:-70px;width:170px;height:150px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%);pointer-events:none}
+  .prd-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.32)}
+  .prd-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .prd-card .prd-n{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  .prd-card h3{position:relative;font-size:22px;line-height:1;letter-spacing:-.03em;font-weight:800;margin:8px 0 0;color:#fff}
+  .prd-card h3 em{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:16px;letter-spacing:0;color:rgba(255,255,255,.62);margin-top:3px}
+  .prd-card p{position:relative;font-size:11.5px;line-height:1.45;font-weight:500;color:rgba(255,255,255,.66);margin:9px 0 0}
+  .prd-card .prd-open{position:relative;margin-top:auto;padding-top:12px;font-size:11px;font-weight:800;color:#fff;display:flex;justify-content:space-between;align-items:center;letter-spacing:.01em}
+  .prd-card .prd-open i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--c);color:#0A0A0A;display:inline-flex;align-items:center;justify-content:center;font-size:11px;transition:transform .18s ease}
+  .prd-card:hover .prd-open i{transform:translate(2px,-2px)}
+  .prd-foot{position:relative;z-index:1;margin:16px 0 0;font-size:10.5px;line-height:1.5;font-weight:600;color:#8B857D}
+  .prd-foot a{color:#fff;font-weight:800;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:2px}
+  @media (max-width:900px){
+    .prd-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .prdsec{padding:24px 16px 16px;border-radius:22px}
+    .prd-grid{grid-template-columns:1fr;gap:10px}
+    .prd-card{min-height:0}
+  }
   /* note strip */
   .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 0 8px}
   .note{border-top:1.5px solid var(--ink);padding-top:11px}
@@ -161,7 +193,10 @@
       <img src="assets/profile-circle.png" alt="Nikhil Lohia">
       <div><b>Nikhil Lohia</b><span>Product case studies · 2026</span></div>
     </div>
-    <a class="toplink" href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <div class="top-actions">
+      <a class="toplink" href="#prd">PRDs ↓</a>
+      <a class="toplink" href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
   </header>
 
   <section class="hero">
@@ -275,6 +310,42 @@
         <div class="cta"><b>Open live prototype <span class="arrow"><i>→</i></span></b><span style="font-size:10px;font-weight:800;opacity:.62">Prime Video colors</span></div>
       </div>
     </a>
+  </section>
+
+
+  <section class="prdsec" id="prd" aria-label="One-page PRDs">
+    <div class="prd-head">
+      <span class="prd-eyebrow">The PRD · one page each</span>
+      <h2>The spec behind <em>each idea.</em></h2>
+      <p>Each feature written the way a product team builds it: problem, goals, requirements, success metrics, rollout gates and kill criteria. Click a card to read the one-page PRD.</p>
+    </div>
+    <div class="prd-grid">
+      <a class="prd-card" style="--bg:#190E11;--c:#FF385C" href="prd/airbnb-real-stay.pdf" target="_blank" rel="noopener">
+        <span class="prd-n">01 · Airbnb</span>
+        <h3>Real Stay<em>One-page PRD</em></h3>
+        <p>Recorded facts before booking, one shared group check, a fix in 24 hours.</p>
+        <span class="prd-open">Open PRD <i>↗</i></span>
+      </a>
+      <a class="prd-card" style="--bg:#0D190A;--c:#58CC02" href="prd/duolingo-speak-streak.pdf" target="_blank" rel="noopener">
+        <span class="prd-n">02 · Duolingo</span>
+        <h3>Speak Streak<em>One-page PRD</em></h3>
+        <p>A 60-second Lily task at the Energy wall. +10 Energy once a day.</p>
+        <span class="prd-open">Open PRD <i>↗</i></span>
+      </a>
+      <a class="prd-card" style="--bg:#0A0A0A;--c:#E50914" href="prd/netflix-tonight.pdf" target="_blank" rel="noopener">
+        <span class="prd-n">03 · Netflix</span>
+        <h3>Tonight<em>One-page PRD</em></h3>
+        <p>Three picks for right now. One press to play; reject and it remembers.</p>
+        <span class="prd-open">Open PRD <i>↗</i></span>
+      </a>
+      <a class="prd-card" style="--bg:#06121E;--c:#1399FF" href="prd/prime-video-prime-mode.pdf" target="_blank" rel="noopener">
+        <span class="prd-n">04 · Prime Video</span>
+        <h3>Prime Mode<em>One-page PRD</em></h3>
+        <p>Included with Prime by default, plain price labels, one bill for extras.</p>
+        <span class="prd-open">Open PRD <i>↗</i></span>
+      </a>
+    </div>
+    <p class="prd-foot">Independent concepts by Nikhil Lohia. Targets and estimates are illustrative. <a href="prd/">Open the PRD page →</a></p>
   </section>
 
   <section class="notes" aria-label="About these prototypes">

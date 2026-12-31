@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-page PRDs — Nikhil Lohia</title>
+<meta name="description" content="One-page PRDs for four product ideas: Airbnb Real Stay, Duolingo Speak Streak, Netflix Tonight and Prime Video Prime Mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#0B0B0D;--ink:#F5F0E7;--mut:#A39C92;--line:rgba(255,255,255,.12)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--ink);background:
+    radial-gradient(700px 420px at 92% -6%,rgba(255,56,92,.14),transparent 62%),
+    radial-gradient(700px 420px at -8% 58%,rgba(19,153,255,.12),transparent 62%),
+    var(--paper);-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:12px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 0;flex-wrap:wrap}
+  .back{font-size:11.5px;font-weight:800;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.04);white-space:nowrap}
+  .back:hover{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.08)}
+  .who{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .who b{color:#fff;font-weight:800;letter-spacing:.02em;text-transform:none;font-size:12.5px}
+  .hero{padding:56px 0 26px;max-width:880px}
+  .eyebrow{font-family:'Manrope',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FFB199}
+  h1{font-size:clamp(42px,6.6vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:800;margin:14px 0 0;text-wrap:balance}
+  h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:#FFB199}
+  .lede{font-size:15.5px;line-height:1.55;font-weight:500;color:#B8B1A7;max-width:650px;margin:18px 0 0}
+  .lede b{color:#fff;font-weight:800}
+  .inside{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .inside span{font-size:10.5px;font-weight:800;letter-spacing:.02em;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 10px;color:#CFC8BE}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0 26px}
+  .card{position:relative;background:var(--bg);border-top:3px solid var(--c);border-radius:20px;padding:24px 24px 20px;display:flex;flex-direction:column;min-height:238px;text-decoration:none;color:#fff;overflow:hidden;border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);transition:transform .2s ease,box-shadow .2s ease}
+  .card:before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%);pointer-events:none}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.42)}
+  .card .n{position:relative;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--c)}
+  .card h2{position:relative;font-size:34px;line-height:1;letter-spacing:-.04em;font-weight:800;margin:10px 0 0;color:#fff}
+  .card h2 em{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:19px;letter-spacing:0;color:rgba(255,255,255,.58);margin-top:4px}
+  .card p{position:relative;font-size:13.5px;line-height:1.5;font-weight:500;color:rgba(255,255,255,.7);margin:12px 0 0;max-width:400px}
+  .card .open{position:relative;margin-top:auto;padding-top:16px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center;color:#fff;letter-spacing:.01em}
+  .card .open i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--c);color:#0A0A0A;display:inline-flex;align-items:center;justify-content:center;font-size:13px;transition:transform .18s ease}
+  .card:hover .open i{transform:translate(2px,-2px)}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 0 8px;border-top:1px solid var(--line);margin-top:8px}
+  .note{padding-top:12px}
+  .note b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#fff}
+  .note span{display:block;font-size:12px;line-height:1.55;font-weight:500;color:#9E978D;margin-top:5px}
+  footer{border-top:1px solid var(--line);margin-top:22px;padding:16px 0 38px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10.5px;line-height:1.55;font-weight:600;color:#837D74}
+  footer a{color:#E9E3DA;font-weight:800;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:2px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}.notes{grid-template-columns:1fr;gap:8px}.hero{padding:40px 0 18px}}
+  @media (max-width:560px){.wrap{padding:0 16px}.card{min-height:0;padding:20px 18px 16px}.card h2{font-size:29px}.top{gap:8px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="../">← Back to prototypes</a>
+    <div class="who"><b>Nikhil Lohia</b> · Product PRDs · 2026</div>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">The PRD · one page each</span>
+    <h1>The spec behind <em>each idea.</em></h1>
+    <p class="lede">Four product ideas, each with <b>one page a team could build from</b>: the problem, goals, requirements, success metrics, rollout gates and kill criteria. Click a card to open the PDF.</p>
+    <div class="inside">
+      <span>Problem &amp; goals</span><span>Users &amp; jobs</span><span>Requirements &amp; acceptance</span><span>Success metrics</span><span>Rollout gates</span><span>Kill criteria</span>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="The four one-page PRDs">
+    <a class="card" style="--bg:#190E11;--c:#FF385C" href="airbnb-real-stay.pdf" target="_blank" rel="noopener">
+      <span class="n">01 · Airbnb</span>
+      <h2>Real Stay<em>One-page PRD</em></h2>
+      <p>Recorded facts about the home before booking, one shared group check, and a fix within 24 hours when a verified fact is wrong.</p>
+      <span class="open">Open PRD (PDF) <i>↗</i></span>
+    </a>
+    <a class="card" style="--bg:#0D190A;--c:#58CC02" href="duolingo-speak-streak.pdf" target="_blank" rel="noopener">
+      <span class="n">02 · Duolingo</span>
+      <h2>Speak Streak<em>One-page PRD</em></h2>
+      <p>An optional 60-second Lily task at the Energy wall for +10 Energy once a day, a parallel Daily Speak Streak and a Can-Do Passport.</p>
+      <span class="open">Open PRD (PDF) <i>↗</i></span>
+    </a>
+    <a class="card" style="--bg:#0A0A0A;--c:#E50914" href="netflix-tonight.pdf" target="_blank" rel="noopener">
+      <span class="n">03 · Netflix</span>
+      <h2>Tonight<em>One-page PRD</em></h2>
+      <p>Three context-aware picks with a reason, runtime and company filters, one press to play, and a rejection memory that learns from “Not for us”.</p>
+      <span class="open">Open PRD (PDF) <i>↗</i></span>
+    </a>
+    <a class="card" style="--bg:#06121E;--c:#1399FF" href="prime-video-prime-mode.pdf" target="_blank" rel="noopener">
+      <span class="n">04 · Prime Video</span>
+      <h2>Prime Mode<em>One-page PRD</em></h2>
+      <p>Included with Prime as the default view, a plain price label before every play, and one “Your Prime” bill for extras.</p>
+      <span class="open">Open PRD (PDF) <i>↗</i></span>
+    </a>
+  </section>
+
+  <section class="notes" aria-label="About these PRDs">
+    <div class="note"><b>One page, buildable</b><span>Problem, users, requirements with acceptance criteria, metrics, rollout gates and kill criteria on one page.</span></div>
+    <div class="note"><b>Grounded, labelled</b><span>Reported figures are cited. Targets, dates, team sizes and thresholds are illustrative estimates for a pilot.</span></div>
+    <div class="note"><b>Independent work</b><span>These are independent concepts by Nikhil Lohia, not affiliated with or endorsed by the brands.</span></div>
+  </section>
+
+  <footer>
+    <span>Independent PRDs by Nikhil Lohia.</span>
+    <span><a href="https://www.linkedin.com/in/nikhil-lohia/" target="_blank" rel="noopener">LinkedIn</a> · <a href="../">Live prototypes</a> · Sample figures.</span>
+  </footer>
+</div>
+</body>
+</html>
